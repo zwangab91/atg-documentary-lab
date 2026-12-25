@@ -82,23 +82,32 @@ The triangle and rulers are examples. The [research guide](RESEARCH.md) supplies
 
 ## The storytelling references
 
-Before judging creative treatments, the executive producer must **watch and analyze these three films end to end with picture and sound**. Complete the study once per production and reuse verified observations across all cuts. The questions suggest what to look for. The director decides what to do with the answers.
+Before judging creative treatments, the executive producer must **watch and analyze all 12 films below end to end with picture and sound**. Complete the study once per production and reuse verified observations across all cuts. The questions suggest what to look for. The director decides what to do with the answers.
 
 | ID | Film | Question to investigate |
 |---|---|---|
-| QUANTA | Quanta · [The Biggest Project in Modern Mathematics](https://www.youtube.com/watch?v=_bJeKUosqoY) | What makes a connection across fields feel concrete? |
-| 3B1B | 3Blue1Brown · [The most unexpected answer to a counting puzzle](https://www.youtube.com/watch?v=HEfHFsfGXjs) | How does the timing of movement, sound and explanation let the viewer make a prediction? |
+| QUANTA | Quanta · [The Biggest Project in Modern Mathematics](https://www.youtube.com/watch?v=_bJeKUosqoY) | How can a viewer see why mathematicians in two fields need the same idea? |
+| QUANTA_RIEMANN | Quanta · [The Riemann Hypothesis, Explained](https://www.youtube.com/watch?v=zlm1aajH6gY) | How does a question about primes give a newcomer a reason to care about the zeros of a function? |
+| QUANTA_2026 | Quanta · [The Year Mathematics Changed Forever](https://www.youtube.com/watch?v=PFJg8_-cTds) | What question carries the viewer from one news event to the next? Which details earn the time they take? |
+| QUANTA_KAKEYA | Quanta · [A Once-in-a-Century Proof: The Kakeya Conjecture](https://www.youtube.com/watch?v=5J3tYU_-IZI) | How far can the image of a turning needle take us toward a problem about waves? Where does the explanation need something new? |
+| QUANTA_MATRIX | Quanta · [How AI Discovered a Faster Matrix Multiplication Algorithm](https://www.youtube.com/watch?v=fDAPJ7rvcUw) | What can a viewer count for themselves? Can they tell which cost went down and what that says about speed? |
+| 3B1B_RIEMANN | 3Blue1Brown · [But what is the Riemann hypothesis?](https://www.youtube.com/watch?v=sD0NjbwqlYw) | What can a viewer predict from the moving picture of the zeta function? Where does the visual intuition stop? |
+| 3B1B_SPIRALS | 3Blue1Brown · [Why do prime numbers make these spirals?](https://www.youtube.com/watch?v=EK32jo7i5LQ) | When does a striking pattern become a question the viewer knows how to investigate? |
+| 3B1B_HAMMING | 3Blue1Brown · [But what are Hamming codes? The origin of error correction](https://www.youtube.com/watch?v=X8jsijhllIA) | How can the viewer discover a way to locate an error before learning the name of the method? |
+| 3B1B_NETWORK | 3Blue1Brown · [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) | When the view expands from one neuron to an entire network, what keeps the small example understandable? |
+| 3B1B_TRANSFORMERS | 3Blue1Brown · [Transformers, the tech behind LLMs](https://www.youtube.com/watch?v=wjZofJX0v4M) | How do motion and visual continuity help us follow a word as its representation changes? |
+| 3B1B_BITCOIN | 3Blue1Brown · [But how does bitcoin actually work?](https://www.youtube.com/watch?v=bBC-nXj3Ng4) | How does a problem with the simplest version of a system motivate the next design choice? |
 | HORIZON | BBC Horizon · [Fermat’s Last Theorem](https://www.dailymotion.com/video/x223gx8) | How do framing, pauses and testimony give a mathematical setback human stakes? |
+
+**A useful comparison.** Both Quanta and 3Blue1Brown tackle the Riemann hypothesis. Compare the first point in each film where a newcomer could explain the question in their own words. What made that possible? Look for a similar opportunity in the ATG story.
 
 Copy the [viewing template](tracking/references-template.csv) to `shared/references.csv`. For each film record the actual source, viewer, coverage and at least one revealing moment (HH:MM:SS). Separate additional timestamps with spaces in `timecode`. Describe what was visible and audible at each, why it worked and a principle to adapt or deliberately depart from. Keep the film’s images, wording and sound original.
 
-Use `FULL_AV` only for complete audiovisual viewing. Mark partial or inaccessible coverage honestly. Transcripts, summaries, screenshots and metadata alone never qualify. Try an authorized copy of the same film first. If unavailable, choose a comparable film by the same creator or series. Keep the ID, update `source` and document the original link, limitation and reason for the substitution in `substitution`. If a role still lacks full viewing, leave craft open, report the gap and continue independent work. Never invent observations or timestamps.
+Use `FULL_AV` only for complete audiovisual viewing. Mark partial or inaccessible coverage honestly. Transcripts, summaries, screenshots and metadata alone never qualify. Try an authorized copy of the same film first. If unavailable, choose a comparable film by the same creator or series that is not already in the study. Keep the ID, update `source` and document the original link, limitation and reason for the substitution in `substitution`. If any entry still lacks full viewing, leave craft open, report the gap and continue independent work. Never invent observations or timestamps.
 
 Before evaluating each cut, the creative reviewer independently watches and listens to the relevant reference passages. Compare equivalent moments in the export and document the decision under [acceptance criteria](ACCEPTANCE.md). The clarity reviewer remains unaware of the reference analysis.
 
-Optional further study includes Quanta’s [Riemann explainer](https://www.youtube.com/watch?v=zlm1aajH6gY), 3Blue1Brown’s [Olympiad problem](https://www.youtube.com/watch?v=Nbwv5wHQoj0) and [Simon Singh’s production account](https://simonsingh.net/books/fermats-last-theorem/fermats-last-theorem-the-tv-documentary/behind-the-scenes/).
-
-The wider reference set includes Quanta’s annual films on [mathematics](https://www.youtube.com/watch?v=PFJg8_-cTds), [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8) and [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), its focused films on [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ), and [3Blue1Brown’s interviews about AI and the Riemann hypothesis](https://www.youtube.com/watch?v=zqzk43bSdDI). Use the strongest qualities of these references as benchmarks. Create original work and use properly licensed assets.
+Optional background includes Quanta’s films on [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8), [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ), plus [Simon Singh’s production account](https://simonsingh.net/books/fermats-last-theorem/fermats-last-theorem-the-tv-documentary/behind-the-scenes/). Use original expression and properly licensed assets.
 
 ## Nine films, three packages, 27 possible combinations
 
@@ -165,7 +174,7 @@ python3 pilot.py check FULL9 --decode
 
 An untouched checkout reports missing deliverables. The final command should fail until production supplies them. The checker validates reference study records, timestamp links, decisions, rights records and technical files. It cannot prove that someone watched a film, authenticate evidence, clear rights, assess the story or verify recovery. See [ACCEPTANCE.md](ACCEPTANCE.md) for the required checks and [RESEARCH.md](RESEARCH.md) for evidence fields.
 
-**Resuming an older project?** Keep original private records. Complete the reference study before reassessing existing cuts. Add `CRAFT` alongside `SCIENCE`, `CLARITY` and `VERDICT` in each review and the handoff. Record `SOURCE` and `COMPARE` in each film review and `RECOVERY` in the handoff. Append `clearance` to older rights registers and recheck every asset. Only record positive decisions after review.
+**Resuming an older project?** Archive the previous private study. Start from the current viewing template and carry forward verified observations only for matching IDs and sources. Retire the old standalone `3B1B` entry and revisit any comparisons that used it. Complete the study before reassessing existing cuts. Add `CRAFT` alongside `SCIENCE`, `CLARITY` and `VERDICT` in each review and the handoff. Record `SOURCE` and `COMPARE` in each film review and `RECOVERY` in the handoff. Append `clearance` to older rights registers and recheck every asset. Only record positive decisions after review.
 
 ## What to release and how to learn from it
 

@@ -12,7 +12,7 @@ Read the [mission](MISSION.md), [film assignments](CREATIVE_BRIEF.md) and [accep
 
 Choose the storytelling, people, visual language, pace, production methods and workflow. Challenge assumptions. Develop an original voice. Aim for the explanatory power of 3Blue1Brown, the reporting of Quanta and the narrative force of an outstanding investigative documentary.
 
-Before judging treatments, watch and analyze the three [reference films](README.md) with sound. Do this once across the production. Apply what you learn about directing attention, revealing an idea and building tension. Every creative technique remains optional.
+Before judging treatments, watch and analyze every required [reference film](README.md) in full with picture and sound. Do this once across the production. Apply what you learn about directing attention, revealing an idea and building tension. Every creative technique remains optional.
 
 Seek original insights across fields. If verified premises imply a conclusion, you may present it even when no source states it explicitly. Verify the premises, independently check the derivation and preserve uncertainty. Never invent evidence. Assume zero prior subject knowledge. Explain every essential idea in everyday language.
 

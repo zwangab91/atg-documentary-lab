@@ -106,10 +106,12 @@ class ProductionTests(unittest.TestCase):
             root = Path(tmp)
             f = self.review_fixture(root, name)
             valid = f.read_text()
-            for ref in ("QUANTA", "3B1B", "HORIZON"):
-                f.write_text(valid.replace("QUANTA", ref))
-                self.assertEqual(p.audit("FULL3", root=root)[0], [])
-            for comparison in ("OTHER@00:01:00 CUT@00:02:08", "QUANTA@00:60:00 CUT@00:02:08",
+            for ref in p.reference_sources():
+                with self.subTest(reference=ref):
+                    f.write_text(valid.replace("QUANTA", ref))
+                    self.assertEqual(p.audit("FULL3", root=root)[0], [])
+            for comparison in ("3B1B@00:01:00 CUT@00:02:08", "OTHER@00:01:00 CUT@00:02:08",
+                               "QUANTA@00:60:00 CUT@00:02:08",
                                "QUANTA@00:01:00 CUT@00:02:99", "QUANTA@00:01:00", "CUT@00:02:08"):
                 with self.subTest(comparison=comparison):
                     f.write_text(valid.replace("QUANTA@00:01:00 CUT@00:02:08", comparison))
@@ -136,9 +138,24 @@ class ProductionTests(unittest.TestCase):
             writer.writeheader()
             writer.writerows((row, *others))
 
+    def test_reference_selection_matches_readme(self):
+        sources = p.reference_sources()
+        youtube = "https://www.youtube.com/watch?v="
+        self.assertEqual(sources["QUANTA"], youtube+"_bJeKUosqoY")
+        self.assertEqual(sources["HORIZON"], "https://www.dailymotion.com/video/x223gx8")
+        for prefix, videos in (
+            ("QUANTA_", "zlm1aajH6gY PFJg8_-cTds 5J3tYU_-IZI fDAPJ7rvcUw"),
+            ("3B1B_", "sD0NjbwqlYw EK32jo7i5LQ X8jsijhllIA aircAruvnKk wjZofJX0v4M bBC-nXj3Ng4"),
+        ):
+            self.assertCountEqual([url for ref, url in sources.items() if ref.startswith(prefix)],
+                                  [youtube+video for video in videos.split()])
+        self.assertEqual(len(sources), 12)
+        readme = (p.ROOT/"README.md").read_text(encoding="utf-8")
+        for ref, url in sources.items():
+            self.assertRegex(readme, rf"(?m)^\|\s*`?{re.escape(ref)}`?\s*\|.*\]\({re.escape(url)}\)")
+
     def reference_fixture(self):
         fields, *rows = self.read("references-template.csv")
-        self.assertCountEqual([row[0] for row in rows], ["QUANTA", "3B1B", "HORIZON"])
         notes = dict(viewer="test fixture", coverage="FULL_AV", timecode="00:01:00",
                      observation="A cue follows the picture.", effect="Attention shifts.",
                      lesson="Test the timing of the cue.")
@@ -149,9 +166,12 @@ class ProductionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=[name]):
             root = Path(tmp)
             (root/"shared").mkdir()
-            first, *others = self.reference_fixture()
-            self.write_rows(root/name, *others)
-            self.assertTrue(p.audit("FULL9", root=root)[0])
+            rows = self.reference_fixture()
+            for i, row in enumerate(rows):
+                with self.subTest(missing=row["reference_id"]):
+                    self.write_rows(root/name, *(rows[:i]+rows[i+1:]))
+                    self.assertTrue(p.audit("FULL9", root=root)[0])
+            first, *others = rows
             self.write_rows(root/name, first, first, *others)
             self.assertTrue(p.audit("FULL9", root=root)[0])
             replacement = "https://example.org/test-video"
@@ -171,7 +191,7 @@ class ProductionTests(unittest.TestCase):
             root = Path(tmp)
             review = self.review_fixture(root, "deliver/O1N1/review.md").read_text()
             rows = self.reference_fixture()
-            rows[0]["timecode"] = "00:00:25 00:01:00"
+            next(row for row in rows if row["reference_id"]=="QUANTA")["timecode"] = "00:00:25 00:01:00"
             study = p.reference_study(rows)
             p.check_review(review, False, root, study, 129)
             with self.assertRaisesRegex(ValueError, "absent"):
