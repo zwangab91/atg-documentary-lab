@@ -82,7 +82,7 @@ The triangle and rulers are examples. The [research guide](RESEARCH.md) supplies
 
 ## The storytelling references
 
-Before judging creative treatments, the executive producer must **watch and analyze all 12 films below end to end with picture and sound**. Complete the study once per production and reuse verified observations across all cuts. The questions suggest what to look for. The director decides what to do with the answers.
+Before judging creative treatments, the executive producer must **watch and analyze all 11 films below end to end with picture and sound**. Study the five Quanta films for how they connect discoveries across fields and the six 3Blue1Brown films for how they make mathematical reasoning visible. Complete the study once per production and reuse verified observations across all cuts. The questions suggest what to look for. The director decides what to do with the answers.
 
 | ID | Film | Question to investigate |
 |---|---|---|
@@ -97,7 +97,6 @@ Before judging creative treatments, the executive producer must **watch and anal
 | 3B1B_NETWORK | 3Blue1Brown · [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) | When the view expands from one neuron to an entire network, what keeps the small example understandable? |
 | 3B1B_TRANSFORMERS | 3Blue1Brown · [Transformers, the tech behind LLMs](https://www.youtube.com/watch?v=wjZofJX0v4M) | How do motion and visual continuity help us follow a word as its representation changes? |
 | 3B1B_BITCOIN | 3Blue1Brown · [But how does bitcoin actually work?](https://www.youtube.com/watch?v=bBC-nXj3Ng4) | How does a problem with the simplest version of a system motivate the next design choice? |
-| HORIZON | BBC Horizon · [Fermat’s Last Theorem](https://www.dailymotion.com/video/x223gx8) | How do framing, pauses and testimony give a mathematical setback human stakes? |
 
 **A useful comparison.** Both Quanta and 3Blue1Brown tackle the Riemann hypothesis. Compare the first point in each film where a newcomer could explain the question in their own words. What made that possible? Look for a similar opportunity in the ATG story.
 
@@ -107,7 +106,7 @@ Use `FULL_AV` only for complete audiovisual viewing. Mark partial or inaccessibl
 
 Before evaluating each cut, the creative reviewer independently watches and listens to the relevant reference passages. Compare equivalent moments in the export and document the decision under [acceptance criteria](ACCEPTANCE.md). The clarity reviewer remains unaware of the reference analysis.
 
-Optional background includes Quanta’s films on [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8), [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ), plus [Simon Singh’s production account](https://simonsingh.net/books/fermats-last-theorem/fermats-last-theorem-the-tv-documentary/behind-the-scenes/). Use original expression and properly licensed assets.
+Optional background includes Quanta’s films on [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8), [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ). Use original expression and properly licensed assets.
 
 ## Nine films, three packages, 27 possible combinations
 
@@ -174,7 +173,7 @@ python3 pilot.py check FULL9 --decode
 
 An untouched checkout reports missing deliverables. The final command should fail until production supplies them. The checker validates reference study records, timestamp links, decisions, rights records and technical files. It cannot prove that someone watched a film, authenticate evidence, clear rights, assess the story or verify recovery. See [ACCEPTANCE.md](ACCEPTANCE.md) for the required checks and [RESEARCH.md](RESEARCH.md) for evidence fields.
 
-**Resuming an older project?** Archive the previous private study. Start from the current viewing template and carry forward verified observations only for matching IDs and sources. Retire the old standalone `3B1B` entry and revisit any comparisons that used it. Complete the study before reassessing existing cuts. Add `CRAFT` alongside `SCIENCE`, `CLARITY` and `VERDICT` in each review and the handoff. Record `SOURCE` and `COMPARE` in each film review and `RECOVERY` in the handoff. Append `clearance` to older rights registers and recheck every asset. Only record positive decisions after review.
+**Resuming an older project?** Archive the previous private study. Start from the current viewing template and carry forward verified observations only for matching IDs and sources. Retire entries absent from the current list and revisit any comparisons that used them. Complete the study before reassessing existing cuts. Add `CRAFT` alongside `SCIENCE`, `CLARITY` and `VERDICT` in each review and the handoff. Record `SOURCE` and `COMPARE` in each film review and `RECOVERY` in the handoff. Append `clearance` to older rights registers and recheck every asset. Only record positive decisions after review.
 
 ## What to release and how to learn from it
 

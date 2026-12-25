@@ -36,7 +36,7 @@ Give the reviewer the relevant reference links and timecodes without the produce
 
 > Before assessing the cut, watch and listen to the relevant reference sequences yourself, with enough surrounding footage to understand the setup and payoff. Record what you observed and how it works. A transcript, isolated frames or someone else’s notes cannot establish timing or audiovisual quality. Disclose what you could actually inspect.
 >
-> Now screen the complete export at normal speed. Aim to equal or exceed the reporting of Quanta, the visual explanation of 3Blue1Brown and the narrative tension of an exceptional investigative documentary. Reward an original voice. Identify the largest gap in quality you can substantiate.
+> Now screen the complete export at normal speed. Does the film connect ideas across fields with the storytelling and cinematic craft of Quanta? Can a newcomer see the mathematics unfold and build intuition as clearly as in 3Blue1Brown’s work? Reward an original voice. Identify the largest gap in quality you can substantiate.
 >
 > What made you curious? Where did you first want to leave? Identify a moment where a viewer gets to discover something. Does the story develop intellectual or emotional tension and earn its resolution? What single connection might someone remember in six months? Which moment would they tell a friend about?
 >

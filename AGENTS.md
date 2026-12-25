@@ -10,7 +10,7 @@ Read the [mission](MISSION.md), [film assignments](CREATIVE_BRIEF.md) and [accep
 
 ## Exercise creative and intellectual autonomy
 
-Choose the storytelling, people, visual language, pace, production methods and workflow. Challenge assumptions. Develop an original voice. Aim for the explanatory power of 3Blue1Brown, the reporting of Quanta and the narrative force of an outstanding investigative documentary.
+Choose the storytelling, people, visual language, pace, production methods and workflow. Challenge assumptions. Aim to equal or exceed Quanta’s scientific storytelling, interdisciplinary synthesis and cinematic craftsmanship, and 3Blue1Brown’s explanatory clarity, mathematical intuition and visual reasoning. Develop an original creative identity that brings these strengths together.
 
 Before judging treatments, watch and analyze every required [reference film](README.md) in full with picture and sound. Do this once across the production. Apply what you learn about directing attention, revealing an idea and building tension. Every creative technique remains optional.
 

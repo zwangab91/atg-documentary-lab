@@ -4,7 +4,7 @@ Each film must earn a stranger’s attention, deliver a discovery they can expla
 
 ## Would you choose to watch it?
 
-Judge the experience against outstanding science reporting, visual explanation and investigative filmmaking. Identify the largest gap and revise while meaningful improvements remain achievable. The director chooses how to meet the standard.
+Use Quanta as the benchmark for telling a compelling scientific story across fields with cinematic craft. Use 3Blue1Brown as the benchmark for making the reasoning clear enough that viewers can anticipate the next step. Identify the largest gap and revise while meaningful improvements remain achievable. The director chooses how to meet the standard.
 
 - **Curiosity and engagement.** What makes the promise irresistible and honest? Where would a stranger lean in, get lost or leave? Does the story sustain a question through its most demanding explanation?
 - **Discovery and resolution.** Identify the moment the viewer can see a second problem differently. Does the ending repay the opening promise? What specific insight would someone share with a friend or come back for?

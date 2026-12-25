@@ -142,15 +142,15 @@ class ProductionTests(unittest.TestCase):
         sources = p.reference_sources()
         youtube = "https://www.youtube.com/watch?v="
         self.assertEqual(sources["QUANTA"], youtube+"_bJeKUosqoY")
-        self.assertEqual(sources["HORIZON"], "https://www.dailymotion.com/video/x223gx8")
         for prefix, videos in (
             ("QUANTA_", "zlm1aajH6gY PFJg8_-cTds 5J3tYU_-IZI fDAPJ7rvcUw"),
             ("3B1B_", "sD0NjbwqlYw EK32jo7i5LQ X8jsijhllIA aircAruvnKk wjZofJX0v4M bBC-nXj3Ng4"),
         ):
             self.assertCountEqual([url for ref, url in sources.items() if ref.startswith(prefix)],
                                   [youtube+video for video in videos.split()])
-        self.assertEqual(len(sources), 12)
+        self.assertEqual(len(sources), 11)
         readme = (p.ROOT/"README.md").read_text(encoding="utf-8")
+        self.assertIn(f"all {len(sources)} films", readme)
         for ref, url in sources.items():
             self.assertRegex(readme, rf"(?m)^\|\s*`?{re.escape(ref)}`?\s*\|.*\]\({re.escape(url)}\)")
 
