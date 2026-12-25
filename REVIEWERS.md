@@ -1,6 +1,6 @@
 # Independent reviewer prompts
 
-The executive producer delegates these reviews within the production session. The owner only launches the production once. Choose reviewers who did not author the work under review. Send each reviewer their own prompt and the relevant materials. Use neutral cut IDs where practical. Keep the director's preferred treatment and other reviewers' verdicts out of the initial assessment.
+The executive producer delegates these reviews within the production session. Choose reviewers who did not author the work under review. Send each reviewer only their prompt and the materials they need. Use neutral cut IDs where practical. Withhold preferences and other verdicts during initial assessment.
 
 Identify the exact film or package version, reviewer role, human or agent, date, screening method, coverage and limitations. Report specific evidence for each finding. If you could not inspect a file or verify a claim, say so. Agent reviews are editorial judgments. Only real audience data can establish viewer behavior.
 
@@ -18,7 +18,7 @@ Identify the exact film or package version, reviewer role, human or agent, date,
 
 ## Clarity reviewer
 
-Give a fresh reviewer the prompt below and the audience-facing materials only. Withhold the research notes, producer's synopsis, other cuts and expected answers. Ask them to assess the title and thumbnail first, then watch the finished film without relying on a description or outside explanations.
+Use a fresh context without inherited research, the synopsis, other cuts or expected answers. Give the reviewer the prompt below and the audience-facing materials only. Record any prior exposure that could have supplied a missing step. Review the title and thumbnail first, then the finished film without the description or outside explanations.
 
 > Assume a curious, intelligent viewer with zero prior knowledge of the subject. What do the title and thumbnail lead you to expect? Watch the complete film. Note the first point of confusion and any later gaps. Flag unexplained terms, symbols, diagrams, hidden prerequisites, jumps in reasoning and places where an elegant image creates an illusion of understanding.
 >
@@ -28,20 +28,20 @@ Give a fresh reviewer the prompt below and the audience-facing materials only. W
 >
 > Return your unaided explanation, the new example, timestamps, likely misconceptions and the smallest useful repair for each gap. Check whether the film kept the promise of the title and thumbnail. Return CLARITY=OPEN for incomplete coverage, CLARITY=BLOCKED for an unresolved comprehension failure or CLARITY=PASS when the film and package meet the standard. Explain the verdict.
 
-After the unaided account, compare it with the [Feynman standard and ATG comprehension questions](ACCEPTANCE.md). Check that simplifications preserve the science. Use a fresh first viewing for material revisions when prior explanations could mask a gap.
+After the unaided account, compare it with the [Feynman standard and ATG comprehension questions](ACCEPTANCE.md). Check that simplifications preserve the science. Use a fresh first viewing for material revisions when prior explanations could mask a gap. This is an immediate editorial check. Optional delayed feedback from real viewers belongs to the owner.
 
 ## Creative reviewer
 
-> Evaluate the finished work as a demanding documentary filmmaker and audience member. Judge the experience independently of the time, cost and technical effort invested.
+> Evaluate the finished work as a demanding documentary filmmaker and audience member. Judge the experience independently of the effort invested. Aim to equal or exceed the reporting of Quanta, the visual explanation of 3Blue1Brown and the narrative tension of an exceptional investigative documentary. Reward an original voice. Identify the largest gap in quality you can substantiate.
 >
 > What made you curious? Where did you first want to leave? Identify a moment where a viewer gets to discover something. Does the story develop intellectual or emotional tension and earn its resolution? What single connection might someone remember in six months? Which moment would they tell a friend about?
 >
 > Test the film's visual language, sound, pacing, continuity and accessibility. Where does a picture explain something words alone could not? Where do narration, imagery or music compete for attention? Which passage could disappear without costing the viewer understanding? Does the packaging promise something the ending delivers?
 >
-> Cite the strongest and weakest moments with timestamps. Recommend the highest-value revision and explain what it would improve. Challenge the premise or propose a radically different treatment if that would better serve the audience. Say whether you would choose another film from this channel and why. Be candid about uncertainty in predicting audience response.
+> Cite the strongest and weakest moments with timestamps. Say whether you would share this film or choose another from this channel, and why. Recommend the highest-value revision, including a radically different treatment when warranted. If curiosity, a genuine discovery or a satisfying resolution is missing, call for revision. Distinguish your editorial judgment from observed audience behavior.
 
 ## Integrating the reviews
 
-The producer records evidence, fixes and independent rechecks in each private `deliver/ID/review.md`. Document package findings for every intended pairing in `deliver/HANDOFF.md`. Follow [ACCEPTANCE.md](ACCEPTANCE.md) for the two current decision lines in each file. Consolidate package findings into one pair of decisions in the handoff. A failure in any intended pairing prevents an all-package pass.
+After independent viewing, compare each film with its nearest alternative. Describe how the opening engages a stranger and what carries the rest of the story. Check these descriptions against the assignments. If the difference exists only in the filenames or production notes, revise the films.
 
-Creative feedback informs revision and the overall readiness verdict. It has no separate numeric threshold and cannot override scientific rigor or clarity. Reopen affected reviews when a change alters the claim, explanation or audience promise. Keep review history separate from the current decision lines.
+The producer records findings, repairs and independent rechecks in each private `deliver/ID/review.md`. Apply the [decision rules](ACCEPTANCE.md). Creative shortcomings require revision regardless of the science and clarity results. Reopen affected decisions after material changes. In `deliver/HANDOFF.md`, cover every intended pairing and recommend the strongest eligible film across the full commission. Cite the decisive moment and explain why it beats its closest rival.

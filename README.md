@@ -6,11 +6,21 @@ This is a production plan for an English-language YouTube documentary about **ar
 
 **Status · 25 December 2026** — Research and production briefs prepared. Nine full-length edits planned. No films rendered, uploads made, audience tests run or winners declared. The production plan ends with a private handoff to the channel owner.
 
-[Research foundation](RESEARCH.md) · [Creative brief](CREATIVE_BRIEF.md) · [Production instructions](AGENTS.md) · [Acceptance criteria](ACCEPTANCE.md) · [Reviewer prompts](REVIEWERS.md) · [Experiment matrix](tracking/matrix.csv) · [YouTube test plan](EXPERIMENTS.md)
+## Where to start
+
+The owner launches one session with the prompt below. The rest of this README explains the editorial strategy and release options. The producer assigns each role the material it needs.
+
+| Who | What to use |
+|---|---|
+| Executive producer | [Mandate and boundaries](AGENTS.md), [mission](MISSION.md), [assignments](CREATIVE_BRIEF.md) and [acceptance criteria](ACCEPTANCE.md) |
+| Filmmakers | [Viewer promise](MISSION.md) and [experimental identities](CREATIVE_BRIEF.md). Choose your own creative direction. |
+| Researchers and scientific reviewers | [Research foundation and evidence records](RESEARCH.md). Verify the sources and welcome valid original deductions. |
+| Independent reviewers | [Role-specific instructions](REVIEWERS.md). Preserve a fresh first viewing for the clarity reviewer. |
+| Owner after handoff | [Possible pairings](tracking/matrix.csv) and [organic YouTube test plan](EXPERIMENTS.md) |
 
 ## Creative freedom and scientific trust
 
-The director chooses the treatment. Our commitments are the audience goal, the quality bar, the safety and publication boundaries, and the experimental variables. All references, suggested scenes, analogies, timing and visual devices are optional. Explore an unconventional tenth idea during development. Bring its strongest elements into the assigned films if they fit. The experiment still has nine edits.
+The director chooses the treatment. All suggested scenes, analogies, timing and visual devices are optional. Challenge the assumptions behind the brief. Each film should earn curiosity, let the viewer discover something and deliver on the promise that earned the click. A forgettable film needs revision even if a fact-checker finds no errors.
 
 **Intellectual autonomy is part of the commission.** Seek original connections and reason beyond the literature. A film may explain a conclusion no source states explicitly when a reviewer can verify the premises and reproduce the deduction. Preserve conditions, distinguish interpretations and hypotheses, and credit sources precisely. See the [worked example about π + e](RESEARCH.md).
 
@@ -77,7 +87,7 @@ The triangle and rulers are examples. The [research guide](RESEARCH.md) supplies
 | [BBC Horizon on Fermat](https://www.dailymotion.com/video/x223gx8) and [Simon Singh’s account](https://simonsingh.net/books/fermats-last-theorem/fermats-last-theorem-the-tv-documentary/behind-the-scenes/) | Find the person who lived through a reversal. Use documented testimony and let the stakes emerge from the event. |
 | [jHan’s Fermat documentary](https://www.youtube.com/watch?v=GY4yN4cROE8) | Research the long history. Retain the turning points that change the viewer’s interpretation of the present. |
 
-The wider reference set includes Quanta’s annual films on [mathematics](https://www.youtube.com/watch?v=PFJg8_-cTds), [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8) and [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), its focused films on [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ), and [3Blue1Brown’s interviews about AI and the Riemann hypothesis](https://www.youtube.com/watch?v=zqzk43bSdDI). All references inform editorial choices. The films require original expression and properly licensed assets.
+The wider reference set includes Quanta’s annual films on [mathematics](https://www.youtube.com/watch?v=PFJg8_-cTds), [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8) and [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), its focused films on [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ), and [3Blue1Brown’s interviews about AI and the Riemann hypothesis](https://www.youtube.com/watch?v=zqzk43bSdDI). Use the strongest qualities of these references as benchmarks. Create original work and use properly licensed assets.
 
 ## Nine films, three packages, 27 possible combinations
 
@@ -95,7 +105,7 @@ Each row changes how the viewer enters the story. Each column changes how the re
 
 Each film can carry one of three title and thumbnail packages. **P1** sells a familiar mystery, **P2** promises an unexpected connection and **P3** foregrounds the unified framework. The [creative brief](CREATIVE_BRIEF.md) defines the promises and leaves the titles and artwork open. The [27-row matrix](tracking/matrix.csv) maps each pairing to a master file. Packaging is metadata, so only nine renders are needed.
 
-Keep the evidence and audience promise consistent across films. Choose the creative treatment freely and preserve the controls for the specific comparison. Record other changes that could affect interpretation.
+Keep the evidence and audience promise consistent across films. Make each edit the strongest story it can be. The 27 pairings are options. There is no commitment to publish or test all of them. Preserve identical sections only for a chosen single-variable study. Document other changes and limit conclusions to what the comparison supports.
 
 ## How to run the production
 
@@ -112,16 +122,24 @@ python3 pilot.py plan FULL9
 Send this once in a single session using the latest `main` checkout. The executive producer delegates the [scientific, clarity and creative reviews](REVIEWERS.md) internally. No attachments or separate sessions are needed.
 
 ```text
-Read AGENTS.md and execute FULL9 as executive producer. Resume from verified work if available.
+Read AGENTS.md and execute FULL9 as executive producer.
 
-Exercise creative and intellectual autonomy. Coordinate parallel subagents, pursue original insights and iterate until the work meets the acceptance criteria.
+Exercise full creative and intellectual autonomy within the mission, acceptance criteria and guardrails.
 
-Commission independent reviews of science, clarity and craft. Every film and package must meet the standards for scientific rigor and Feynman-level clarity.
+Coordinate parallel subagents and iterate until the work meets the required standard of excellence.
 
-Deliver all nine complete films and three title–thumbnail packages privately with the supporting records. Stop before uploads, external outreach or new spending.
+Resume from verified work where available. Deliver privately.
+
+Create something extraordinary.
 ```
 
 Use **FULL3** instead to commission just A, B and C. A later FULL9 run can build from those three. The lead chooses how to organize the team, keeps common evidence current, coordinates production and commissions independent review. The [acceptance criteria](ACCEPTANCE.md) require complete audiovisual exports, timed captions, credits, source and rights records, continuity checks and honest review coverage.
+
+### Private storage and recovery
+
+Use an existing, authorized private location that the owner can access and a subsequent session can reopen. Check capacity and test a small save and restore before relying on it. A checkout of this public repository contains the instructions and templates only. It cannot restore the private films or production state.
+
+Keep `work/`, `shared/`, `deliver/`, `private/` and `PROGRESS.md` recoverable. Record the private location, checkpoints, dependencies, reopen steps and outstanding gaps in the private progress log. Test recovery from the backup, including an editable project and its dependencies. Give the owner retrieval instructions privately. If access or persistence cannot be verified, keep recovery open and continue work that can be safely preserved. Never put private content or credentials in a public commit.
 
 ### Local checks
 
@@ -134,7 +152,9 @@ python3 pilot.py status FULL9
 python3 pilot.py check FULL9 --decode
 ```
 
-An untouched checkout reports missing deliverables. The final command should fail until production supplies them. Validation checks the presence of evidence, recorded science and clarity verdicts and technical files. Software cannot establish the truth of a claim or judge what a visual suggests. See [RESEARCH.md](RESEARCH.md) for the evidence fields, including how to update older private registers.
+An untouched checkout reports missing deliverables. The final command should fail until production supplies them. The checker validates file references, recorded decisions, rights records and technical files. It cannot authenticate evidence, clear rights, assess a story or verify that another session actually restored the backup. See [ACCEPTANCE.md](ACCEPTANCE.md) for the required checks and [RESEARCH.md](RESEARCH.md) for evidence fields.
+
+**Resuming an older project?** Keep the original private records. Append `clearance` to older rights registers and recheck every asset. Each review and the handoff now need an explicit `VERDICT` alongside the existing science and clarity decisions. Add `SOURCE` to each film review and `RECOVERY` to the handoff. Reassess the evidence before recording a positive decision.
 
 ## What to release and how to learn from it
 
@@ -147,7 +167,7 @@ An untouched checkout reports missing deliverables. The final command should fai
 | Which title and thumbnail work together? | On one selected film, test P2, P1 and P3 using [Studio’s packaging test](https://support.google.com/youtube/answer/16391400?hl=en). | The better-performing pair on that upload, subject to the platform’s uncertainty. |
 | How did separate public uploads perform? | Compare the same first 24 hours, 7 days and 28 days for each release. | Actual organic outcomes. Exposure, news timing, audience mix and repeat viewing also vary. |
 
-The [release plan](EXPERIMENTS.md) describes what to do when Studio only offers title and thumbnail testing. Choose the strongest eligible edit on editorial merit before viewing results. Use C only to break a tie. This is an editorial judgment.
+The [release plan](EXPERIMENTS.md) describes how to choose among available tests. Before viewing any results, select the strongest eligible edit from the full commission. A, B and C are candidates for a specific comparison. Any of the nine can earn the editorial recommendation.
 
 A separate upload should give someone who already saw the film a reason to return. If the differences amount to a new opening on the same body, keep the alternatives private. Another way to study the nine approaches is to rotate them across distinct future stories and repeat the comparison. Topic differences still matter. Paid advertising, a mock feed and simulated viewers are outside this pilot.
 
@@ -155,7 +175,7 @@ A separate upload should give someone who already saw the film a reason to retur
 
 1. **Reach.** Use first-week views for real audience reach. Check the source and volume of impressions before attributing a result to the creative choices.
 2. **Attention.** Compare retention at 30 seconds, the first difficult idea, other significant moments and the ending. Seconds watched per counted impression equals 3,600 times watch hours from those impressions divided by their count.
-3. **Understanding.** Ask a viewer later how the story about computers connected to π. Listen for the shared method and its role. A claim that faster matrix multiplication proved something about π reveals a misconception worth fixing.
+3. **Understanding.** The immediate review checks the explanation. The owner can ask real viewers a week later how the story about computers connected to π. Listen for the shared method and its role. A claim that faster matrix multiplication proved something about π reveals a misconception worth fixing. Six-month recall is the ambition.
 4. **Loyalty and economics.** Track subscribers gained per 1,000 views, returning viewers and follow-on watching where available. Compare actual revenue with total production costs and hours across all edits, including unused versions. Revisit at 28 and 90 days.
 
 ### Keep observations private

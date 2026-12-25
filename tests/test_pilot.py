@@ -64,20 +64,138 @@ class ProductionTests(unittest.TestCase):
             bad = {**row, "cut_timecodes":row["cut_timecodes"].replace("O1N1@02:08", ref)}
             self.assertTrue(p.claim_issues([bad], "FULL3"))
 
-    def test_release_needs_science_and_clarity_for_film_and_packaging(self):
+    def review_fixture(self, root, name):
+        (root/"work").mkdir(exist_ok=True)
+        (root/"work/edit.py").write_text("# Test project\n")
+        f = root/name
+        f.parent.mkdir(parents=True, exist_ok=True)
+        extra = "RECOVERY=VERIFIED" if f.name=="HANDOFF.md" else "SOURCE=work/edit.py"
+        f.write_text("Independent review fixture. The animation at 02:08 explains the shared idea.\n"
+                     "SCIENCE=PASS\nCLARITY=PASS\nVERDICT=READY\n"+extra+"\n")
+        return f
+
+    def test_release_needs_consistent_decisions_for_film_and_packaging(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in ("deliver/HANDOFF.md", "deliver/O1N1/review.md"):
-                f = root/name
-                f.parent.mkdir(parents=True, exist_ok=True)
+                f = self.review_fixture(root, name)
+                valid = f.read_text()
                 with patch.object(p, "inventory", return_value=[name]):
-                    for gate,other in (("SCIENCE","CLARITY"),("CLARITY","SCIENCE")):
-                        for status in ("", "OPEN", "BLOCKED", "PASS\n"+gate+"=BLOCKED"):
-                            with self.subTest(name=name, gate=gate, status=status):
-                                f.write_text(other+"=PASS\n"+(gate+"="+status if status else ""))
-                                self.assertTrue(p.audit("FULL3",root=root)[0])
-                    f.write_text("Independent review fixture\nSCIENCE=PASS\nCLARITY=PASS\n")
-                    self.assertFalse(p.audit("FULL3",root=root)[0])
+                    self.assertEqual(p.audit("FULL3", root=root)[0], [])
+                    for line in valid.splitlines()[1:]:
+                        key = line.split("=")[0]
+                        for replacement in ("", key+"=OPEN", key+"=BLOCKED",
+                                            line+"\n"+line, line+"\n"+key+"=BLOCKED"):
+                            with self.subTest(name=name, key=key, replacement=replacement):
+                                f.write_text(valid.replace(line, replacement))
+                                self.assertTrue(p.audit("FULL3", root=root)[0])
+                    for contradiction in ("Blocked", "Needs revision", "Overall verdict: Blocked"):
+                        with self.subTest(name=name, contradiction=contradiction):
+                            f.write_text(contradiction+"\n"+valid)
+                            self.assertTrue(p.audit("FULL3", root=root)[0])
+                    f.write_text(valid.replace("VERDICT=READY", "VERDICT=NEEDS_REVISION"))
+                    self.assertTrue(p.audit("FULL3", root=root)[0])
+                    f.write_text(valid.split("\n", 1)[1])
+                    self.assertTrue(p.audit("FULL3", root=root)[0])
+                    f.write_text(valid.replace("VERDICT=READY", "VERDICT=NEEDS_REVISION"))
+                    self.assertTrue(p.audit("FULL3", root=root)[0])
+
+    def test_source_must_be_a_private_editable_file(self):
+        name = "deliver/O1N1/review.md"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=[name]):
+            root = Path(tmp)
+            f = self.review_fixture(root, name)
+            valid = f.read_text()
+            (root/"work/empty.py").touch()
+            (root/"work/render.mp4").write_bytes(b"export")
+            (root/"elsewhere.py").write_text("# Untracked source outside work\n")
+            for source in ("work/missing.py", "work/empty.py", "work/../elsewhere.py",
+                           "work/render.mp4", "work/", str(root/"work/edit.py")):
+                with self.subTest(source=source):
+                    f.write_text(valid.replace("work/edit.py", source))
+                    self.assertTrue(p.audit("FULL9", root=root)[0])
+
+    def write_row(self, path, row):
+        with path.open("w", newline="", encoding="utf-8-sig") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(row))
+            writer.writeheader()
+            writer.writerow(row)
+
+    def rights_fixture(self, root, references):
+        (root/"private").mkdir(exist_ok=True)
+        (root/"private/proof.md").write_text("Test proof of authorship")
+        row = dict(asset="diagram", origin="original", source_url_or_path="work/edit.py",
+                   permissions_or_license="owned", proof_path="private/proof.md",
+                   credit="team", cut_timecodes=references, disclosure_decision="original art",
+                   clearance="CLEARED")
+        self.assertEqual(self.read("rights-template.csv")[0], list(row))
+        return row
+
+    def test_rights_need_clearance_and_accessible_proof(self):
+        name = "shared/rights.csv"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=[name]):
+            root = Path(tmp)
+            (root/"shared").mkdir()
+            row = self.rights_fixture(root, ", ".join(f+"@02:08" for f in p.TRIO))
+            (root/"private/empty.md").touch()
+            (root/"public.md").write_text("Outside private storage")
+            for folder in ("private", "shared", "work"):
+                proof_path = folder+"/proof.md"
+                (root/folder).mkdir(exist_ok=True)
+                (root/proof_path).write_text("Test proof")
+                self.write_row(root/name, {**row, "proof_path":proof_path})
+                self.assertEqual(p.audit("FULL3", root=root)[0], [])
+            self.write_row(root/name, {**row, "permissions_or_license":"Open Font License"})
+            self.assertEqual(p.audit("FULL3", root=root)[0], [])
+            self.write_row(root/name, {k:v for k,v in row.items() if k!="clearance"})
+            self.assertTrue(p.audit("FULL3", root=root)[0])
+            cases = [(field, " ") for field in row]
+            cases.extend([("clearance", "OPEN"), ("clearance", "BLOCKED"),
+                          ("permissions_or_license", "open"),
+                          ("permissions_or_license", "unresolved"),
+                          ("proof_path", "private/missing.md"), ("proof_path", "private/empty.md"),
+                          ("proof_path", "private/../public.md"),
+                          ("proof_path", str(root/"private/proof.md"))])
+            for field, value in cases:
+                with self.subTest(field=field, value=value):
+                    self.write_row(root/name, {**row, field:value})
+                    self.assertTrue(p.audit("FULL3", root=root)[0])
+
+    def test_private_references_cannot_point_outside_their_folders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"work").mkdir()
+            (root/"public.py").write_text("outside")
+            (root/"work/link.py").symlink_to(root/"public.py")
+            with self.assertRaises(ValueError):
+                p.private_file(root, "work/link.py", ("work",))
+
+    def test_shared_edit_is_valid_for_both_modes_until_removed(self):
+        for mode, cuts in p.MODES.items():
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                refs = ", ".join(f+"@02:08" for f in cuts)
+                for name in p.inventory(mode):
+                    f = root/name
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    if f.name in ("HANDOFF.md", "review.md"):
+                        self.review_fixture(root, name)
+                    elif f.name=="rights.csv":
+                        self.write_row(f, self.rights_fixture(root, refs))
+                    elif f.name=="claims.csv":
+                        row = dict.fromkeys(p.CLAIMS, "fixture")
+                        row.update(review_status="PASS", cut_timecodes=refs)
+                        self.write_row(f, row)
+                    elif f.suffix==".srt":
+                        f.write_text("1\n00:00:00,000 --> 00:00:02,010\nThe two rulers.\n")
+                    else:
+                        f.write_text("Fixture for "+name)
+                with patch.object(p, "read_media", side_effect=lambda f, _: 1500 if f.suffix==".mp4" else None):
+                    self.assertEqual(p.audit(mode, root=root)[0], [])
+                    (root/"work/edit.py").unlink()
+                    errors = p.audit(mode, root=root)[0]
+                    for cut in cuts:
+                        self.assertTrue(any("deliver/"+cut+"/review.md" in s for s in errors), errors)
 
     def test_runtime_is_advisory(self):
         with tempfile.TemporaryDirectory() as tmp:

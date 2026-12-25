@@ -19,6 +19,8 @@ ALL = tuple(a+b for a in OPENINGS for b in STORIES)
 MODES = {"FULL3": TRIO, "FULL9": ALL}
 CLAIMS = ("claim_id", "wording", "source_url", "section_or_theorem", "version_or_date",
           "verified_on", "status", "limits", "cut_timecodes", "review_status", "review_evidence")
+RIGHTS = ("asset", "origin", "source_url_or_path", "permissions_or_license", "proof_path",
+          "credit", "cut_timecodes", "disclosure_decision", "clearance")
 
 def matrix():
     for film in ALL:
@@ -128,6 +130,85 @@ def claim_issues(rows, mode):
             issues.append(f"no timestamped claim for {film}")
     return issues
 
+def private_file(root, value, folders):
+    """Resolve a project-relative reference without following it outside private folders."""
+    path = Path(value)
+    if not path.parts or path.parts[0] not in folders or ".." in path.parts:
+        raise ValueError(f"expected a relative file under {', '.join(folders)}")
+    base = root.resolve()
+    try:
+        target = (base / path).resolve()
+    except (OSError, RuntimeError) as exc:
+        raise ValueError("cannot resolve file reference") from exc
+    if not target.is_relative_to(base / path.parts[0]):
+        raise ValueError("file points outside its private folder")
+    if not target.is_file() or not target.stat().st_size:
+        raise ValueError("missing or empty file")
+    return target
+
+def rights_issues(rows, root):
+    """Check documented clearance and local supporting files. Reviewers assess permission."""
+    issues = []
+    for line, row in enumerate(rows, 2):
+        label = f"row {line}"
+        missing = [k for k in RIGHTS if not (row.get(k) or "").strip()]
+        if missing:
+            issues.append(f"{label} missing {', '.join(missing)}")
+            continue
+        if None in row:
+            issues.append(f"{label} has extra CSV fields")
+        if row["clearance"].strip() != "CLEARED":
+            issues.append(f"{label} needs rights review (expected CLEARED)")
+        license_text = row["permissions_or_license"].strip()
+        if license_text.casefold() == "open" or re.match(
+            r"^(unresolved|pending|unknown|blocked|denied|expired|uncleared|tbd|not cleared)\b",
+            license_text, re.I
+        ):
+            issues.append(f"{label} has unresolved permissions")
+        try:
+            private_file(root, row["proof_path"].strip(), ("private", "shared", "work"))
+        except ValueError as exc:
+            issues.append(f"{label} proof_path: {exc}")
+    return issues
+
+def check_review(data, handoff, root):
+    """Validate current decision lines and references, without grading creative work."""
+    expected = {"SCIENCE": "PASS", "CLARITY": "PASS", "VERDICT": "READY"}
+    if handoff:
+        expected["RECOVERY"] = "VERIFIED"
+    else:
+        expected["SOURCE"] = None
+    fields = {}
+    evidence = []
+    for line in data.splitlines():
+        line = line.strip()
+        if not line or line.startswith("```"):
+            continue
+        key, sep, value = line.partition("=")
+        key = key.strip().upper()
+        if sep and key in expected:
+            if key in fields:
+                raise ValueError(f"duplicate {key} decision or reference")
+            fields[key] = value.strip()
+            continue
+        # A legacy verdict can contradict the current structured decision.
+        if re.match(r"(?:(?:overall )?verdict:\s*)?(blocked|needs[ _]revision)\b",
+                    line.strip("# *_.:"), re.I):
+            raise ValueError("conflicting overall verdict")
+        evidence.append(line)
+    for key, required in expected.items():
+        if required is not None and fields.get(key) != required:
+            raise ValueError(f"expected {key}={required} after review")
+    if not evidence:
+        raise ValueError("review needs evidence beyond decision lines")
+    if not handoff:
+        try:
+            source = private_file(root, fields.get("SOURCE", ""), ("work",))
+        except ValueError as exc:
+            raise ValueError(f"SOURCE: {exc}") from exc
+        if source.suffix.lower() in {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"}:
+            raise ValueError("SOURCE must point to an editable project or build script")
+
 def duration_notes(name, seconds):
     """Runtime is a planning aid. A reviewer assesses whether the film is complete."""
     if 22*60 <= seconds <= 28*60:
@@ -159,21 +240,23 @@ def audit(mode, decode=False, root=ROOT):
                     notes.append(name+" review caption coverage")
             elif f.suffix == ".csv":
                 with f.open(encoding="utf-8-sig",newline="") as stream:
-                    rows = list(csv.DictReader(stream))
+                    reader = csv.DictReader(stream)
+                    headers = reader.fieldnames or []
+                    if len(set(headers)) != len(headers):
+                        raise ValueError("duplicate register fields")
+                    rows = list(reader)
                 if not rows or not any(any((v or "").strip() for v in r.values() if isinstance(v,str)) for r in rows):
                     raise ValueError("empty register")
                 if f.name=="claims.csv":
                     problems.extend(name+" — "+issue for issue in claim_issues(rows, mode))
+                elif f.name=="rights.csv":
+                    problems.extend(name+" — "+issue for issue in rights_issues(rows, root))
             else:
                 data = f.read_text(encoding="utf-8-sig").strip()
                 if not data:
                     raise ValueError("empty text")
                 if f.name in ("review.md", "HANDOFF.md"):
-                    for gate in ("SCIENCE", "CLARITY"):
-                        verdicts = [line.strip() for line in data.splitlines()
-                                    if line.strip().startswith(gate+"=")]
-                        if verdicts != [gate+"=PASS"]:
-                            raise ValueError(f"expected one {gate}=PASS after independent review")
+                    check_review(data, f.name=="HANDOFF.md", root)
                 if f.name=="title.txt":
                     if len(data)>100 or "\n" in data:
                         raise ValueError("expected one title up to 100 characters")
@@ -198,7 +281,7 @@ def main():
     if a.action=="plan":
         for film in MODES[a.mode]:
             print(film,OPENINGS[film[:2]],"+",STORIES[film[2:]],"• full film")
-        print("Initial comparison uses P2 with",", ".join(TRIO))
+        print("Optional whole-film comparison under P2:",", ".join(TRIO))
         print(len(MODES[a.mode])*3,"possible film–package pairs. No upload or test started.")
         return 0
     if a.action=="status":

@@ -1,12 +1,14 @@
 # Owner’s YouTube test plan
 
-**Decision as of 25 December 2026** • Produce complete private films. Check the actual channel’s Studio before assuming it will serve alternative edits. The producer stops at handoff. This guide is for the owner’s subsequent test.
+**For the owner after private handoff.** The producer stops at delivery. Nine cuts and three title–thumbnail packages give you [27 candidate pairings](tracking/matrix.csv). You can learn from a single public release. No upload, audience test or wait for results is part of production.
+
+**Choose your editorial fallback before seeing any traffic.** Consider every eligible cut, including those outside A, B and C. Use the producer’s recommendation and [quality criteria](ACCEPTANCE.md). Which film earns a stranger’s attention, delivers a discovery and makes the connection memorable? Record your choice and why it beats its strongest rival. Every candidate needs independent passes for science and clarity, successful creative review, resolved rights and a finished export.
 
 ## Organic first • The owner’s nine-upload option
 
 No Google Ads or recruitment is needed. **First 7-day views** are a good primary measure of actual reach. Use day 28 to see which uploads keep attracting people. Each upload is a separate release. A high view count can reflect great presentation, high interest, broader recommendations, or all three. This comparison cannot separate those effects by itself.
 
-**My release recommendation.** Use the finished variants as private options and make one public ATG release. Choose a standard long-form upload for title testing. Use Studio’s native test for alternate cuts if the option exists. Across future stories, rotate the opening and narrative choices and compare results over repeated releases. Keeping nine edits in reserve has value even if only one goes public. Nine almost interchangeable films would occupy the page that a new subscriber visits to find a second story.
+**Recommended release.** Publish one excellent ATG film. Use Studio’s native comparison of alternate edits if available and suitable. Rotate promising opening and story choices across future discoveries. A new subscriber should find another story worth watching.
 
 ### If you publish individually
 
@@ -14,7 +16,7 @@ No Google Ads or recruitment is needed. **First 7-day views** are a good primary
 2. **Name the question measured.** If each public cut has its own title and thumbnail, the unit being compared is the whole release. Give genuinely different versions honest, distinct promises. Record the actual title, thumbnail angle, release order and any edits. Avoid cycling packages mid-comparison. Keep the use of other channels, playlists and promotion comparable. Record unusual news events. Staggering cannot eliminate audience overlap or the advantage of breaking news.
 3. **Compare like-aged releases.** Use [YouTube Studio Advanced Mode](https://support.google.com/youtube/answer/16766491?hl=en) to compare the first 24 hours, 7 days or 28 days since each upload. Use 24 hours for diagnostics and 7 days as the preselected decision point. Only fill a window once it is complete. For a second pass, compare Browse with Browse, Suggested with Suggested and Search with Search. Compare new viewers where available. [Audience mix changes CTR and watch duration](https://support.google.com/youtube/answer/7628154?hl=en).
 4. **Read the results.** Put the all-source view count in [Organic-Tracker.html](Organic-Tracker.html). From the same video’s [Reach funnel](https://support.google.com/youtube/answer/9314486?hl=en), copy counted impressions and watch hours generated from those impressions. Seconds watched per impression = 3,600 × those hours ÷ those impressions. Keep total watch time out of this calculation. Use subscribers gained per 1,000 views for a second lens on growth. Missing metrics stay blank. Fewer impressions with stronger rates may reflect a narrower audience. Rates do not remove selection bias.
-5. **Preserve a useful conclusion.** Write “C reached the most people in its first week. B kept viewers through the central explanation. We will test that storytelling choice on another topic.” Use the real letters and evidence. Avoid claims of a universal winning style from a one-topic comparison. If the sample is small or traffic sources barely overlap, say so.
+5. **Preserve a useful conclusion.** Name the film that reached the most viewers, the one that kept viewers through its central explanation and the storytelling choice to try on another topic. If the sample is small or traffic sources barely overlap, say so.
 
 **Example with made-up numbers.** A gets 100,000 impressions, 5,000 views from them and 500 watch hours from them. B gets 20,000, 1,600 and 200 respectively. A generated more views and watch hours. B generated 36 seconds per impression versus A’s 18. Both observations are useful. Different viewers could have been served each film. None of these numbers is a project result.
 
@@ -22,24 +24,24 @@ No Google Ads or recruitment is needed. **First 7-day views** are a good primary
 
 | What the channel offers | What to do | What the result tells you |
 |---|---|---|
-| A video experiment that accepts three long-form files for the same video | Use **A, B and C** with identical P2 packaging. Keep the selected edit and then test packaging separately if supported. | Which complete film best held the audience served in that experiment |
-| Only title and thumbnail A/B testing | Choose the best film editorially. Publish one film and run P2, P1 and P3. Archive the alternate masters. | Which package performed better for this film. No evidence about the other cuts |
-| Neither testing feature | Release one excellent film and examine its retention. Keep the comparison hypotheses for another opportunity. | A descriptive baseline |
+| A video experiment that accepts three eligible long-form files for the same video | Compare **A, B and C** under identical P2 packaging if that study serves your goal. Test packaging separately if supported. | Which of those three complete films best held the audience served under P2 |
+| Only title and thumbnail A/B testing | Publish your editorial choice and test P2, P1 and P3. | Which package performed better for this film. No evidence about the other cuts |
+| Neither testing feature | Release your editorial choice and examine its retention. | A descriptive baseline |
 
-**Nine separate uploads provide a comparison of real outcomes, with important limits.** Time of release, recommendation exposure, audience composition and repeat viewing all differ. Returning viewers may recognize an alternate version. YouTube’s [spam policy](https://support.google.com/youtube/answer/2801973?hl=en) explicitly allows a few variations and prohibits flooding with repetitive AI output. [Monetization review](https://support.google.com/youtube/answer/1311392?hl=en) considers the channel’s content as a whole.
+**Separate uploads have limits.** Release timing, recommendation exposure, audience mix and repeat viewing can all differ. Returning viewers may recognize another version. Before publishing multiple edits, review YouTube’s [spam policy](https://support.google.com/youtube/answer/2801973?hl=en) and [channel monetization rules](https://support.google.com/youtube/answer/1311392?hl=en).
 
 ## Check before release
 
 1. Confirm account eligibility for [uploads longer than 15 minutes](https://support.google.com/youtube/answer/71673?hl=en) and desktop Studio access to advanced features for [title and thumbnail tests](https://support.google.com/youtube/answer/16391400?hl=en).
-2. Read the actual choices in Studio. Title only, thumbnail only or title and thumbnail are packaging tests. Look for an explicit option to supply multiple different video files and compare cuts for this long-form upload. Check the number of edits, allowed differences, length constraints, distribution rules and selection deadline. If the UI does not offer the comparison or rejects the cuts, use a fallback.
+2. Look in Studio for an explicit option to compare different video files. Check the number of edits, allowed differences, length constraints, distribution rules, selection deadline and which cuts you can keep. If you cannot retain your preferred fallback, decide before launching whether the comparison is worth that tradeoff.
 3. YouTube [announced up to three cuts](https://blog.youtube/news-and-events/made-on-youtube-new-tools-power-creation-journey/) and [described retention curves and seven days to choose after results](https://blog.youtube/creator-and-artist-stories/creator-insider-paddy-galloway-youtube-ab-testing-ask-studio/). Its [December 7 article](https://blog.youtube/creator-and-artist-stories/chucky-mrbeast-dynamic-thumbnails-video-ab-youtube-algorithm/) still described the feature as upcoming. The seven days refer to selecting an edit, not necessarily the test duration. No channel access has been verified here.
 4. Review copyrighted assets and credits. Apply the current [AI disclosure rules](https://support.google.com/youtube/answer/14328491?hl=en) to the finished content. Never mark a video incorrectly to obtain test eligibility.
 
 ## Test 1 • Choose a complete movie
 
-**Eligibility.** A film or package with an unresolved scientific error, unexplained prerequisite or other clarity failure is ineligible for release or audience testing. Both independent reviews must pass. Review factual and editorial quality before looking at traffic. If multiple lead films pass and no direct test is available, recommend the strongest by the same criteria, using C only to break an editorial tie. Record the fallback before viewing any test results.
+**Question.** Which complete film works best under P2’s promise of an unexpected connection? Both opening and narrative change. This comparison cannot isolate either effect or rank an untested film or package.
 
-**Hypothesis.** A question spanning two fields may earn enough curiosity to carry viewers through the difficult mathematical bridge. The participatory cut may teach that bridge more clearly. The news cut may establish stakes fastest. Record these predictions in advance, not as evidence.
+**Hypotheses.** A question spanning two fields might sustain curiosity through the difficult explanation. The participatory cut may teach the connection more clearly. The news cut may establish stakes fastest. Keep these predictions separate from observed evidence.
 
 | Arm | File | Opening | Story | Packaging |
 |---|---|---|---|---|
@@ -47,13 +49,13 @@ No Google Ads or recruitment is needed. **First 7-day views** are a good primary
 | B | `deliver/O2N3/film.mp4` | Participation | Framework | P2 |
 | C | `deliver/O3N2/film.mp4` | Investigation | Mystery | P2 |
 
-Use one concurrent native comparison if supported. Keep the description, language, release settings, promotion, audience targeting and ad treatment consistent wherever the tool permits. Do not change packaging during this test. Monitor for factual errors, not for opportunities to stop at an early favorable reading.
+Use one concurrent native comparison if supported. Keep P2 fixed and hold the description, language, release settings, promotion, audience targeting and ad treatment consistent wherever possible. Monitor for factual errors. Avoid stopping early on a favorable reading.
 
-**Before launch**, copy `tracking/results.csv` to `private/results.csv`. Record the primary outcome, window and fallback in that private copy. Use the platform’s watch-time comparison when available. If only per-cut retention curves are available, preselect retention at a common elapsed time of 10 minutes as a descriptive comparison. Use the reported tool uncertainty or verdict when supplied. Avoid declaring statistical significance from two plotted curves. An inconclusive result leaves the editorial fallback in place. A change in direction across cuts is not a general law about viewers.
+**Before launch**, copy `tracking/results.csv` to `private/results.csv`. Record the primary outcome, window and an available fallback there. If Studio limits the final choice to tested cuts, identify the strongest eligible entrant in advance. Use the platform’s watch-time comparison when available. For retention curves alone, preselect a common elapsed time within all cuts, such as 10 minutes when applicable. Treat that comparison as descriptive. Report the tool’s uncertainty or verdict where supplied. An inconclusive result favors the recorded fallback.
 
-**Secondary review.** Compare 30 seconds, 3 minutes, 10 minutes and the final minute. Separately inspect retention around moments the editor identifies as important to understanding each cut. Story beats can occur at different times. Treat apparent drops as editing leads, not causal proof. Inspect new versus returning and organic versus paid where [Studio segments](https://support.google.com/youtube/answer/9314415?hl=en) allow it. Never assign channel-level metrics to arms without an arm-level breakdown.
+**Secondary review.** Compare retention at 30 seconds, 3 minutes and 10 minutes where all cuts reach those points. Compare each final minute separately. Inspect retention around the key explanation in each film, even when the timing differs. Investigate drops without assuming a cause. Compare new versus returning and organic versus paid where [Studio segments](https://support.google.com/youtube/answer/9314415?hl=en) allow it. Never assign channel-level metrics to arms without an arm-level breakdown.
 
-**Understanding.** If gathering direct feedback later, ask unaided, “How would you explain the connection between computers and π to a friend?” Ask where they first needed something the film had not taught them. Give two points for explaining a shared method and the role of size or divisibility in everyday words, one for recognizing a common idea without being able to explain it, zero for misunderstanding or missing the connection. Do not award extra credit for technical vocabulary. Ask again a day later if feasible. Track response counts, missing replies and selection bias. Comments, subscription rates and retention do not measure understanding on their own.
+**Understanding.** Production includes an immediate editorial check. Separately, you can ask real viewers a week later, without hints, “How would you explain the connection between computers and π to a friend?” Give two points for explaining a shared method and the role of size or divisibility in everyday words, one for recognizing a common idea without being able to explain it, zero for missing or misunderstanding the connection. Track response counts, missing replies and selection bias. Retention and subscriptions cannot establish understanding. Six-month memorability remains an ambition.
 
 ## Test 2 • Choose a package for the retained film
 
@@ -63,7 +65,7 @@ A winning pair does not identify whether its words or its image helped. It can b
 
 ## If the goal is to isolate one component
 
-With FULL9, hold P2 fixed and compare one line of the grid. For opening alone, compare O1N2, O2N2 and O3N2, keeping the N2 body identical after the handoff. For structure, compare O3N1, O3N2 and O3N3 with the very same O3 introduction. If other scenes changed, report the wider edit difference. These are alternative studies. Do not assume Studio lets the owner run every follow-up test on an existing upload.
+Only an explicitly chosen single-variable study calls for identical sections. Check the actual edits and audience allocation first. Hold P2 fixed. To test openings, compare O1N2, O2N2 and O3N2 only if the body and ending are identical. To test narrative, compare O3N1, O3N2 and O3N3 only if the opening is identical. If callbacks, pacing or other features differ beyond the variable, describe the result as a comparison of whole edits. Without randomized exposure, limit conclusions to observed outcomes. Check whether Studio permits a follow-up test on an existing upload.
 
 ## After release
 
