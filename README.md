@@ -69,7 +69,7 @@ The director can replace every suggested device, from the triangle to the two ru
 
 ## The storytelling references
 
-The executive producer must **watch and analyze all 11 films end to end with picture and sound** once per production, before formal creative evaluation. Develop ideas while the study is underway. Learn from Quanta’s interdisciplinary storytelling and cinematic craftsmanship and 3Blue1Brown’s visual reasoning and explanatory clarity. The questions below are invitations. Every technique is optional.
+**Pre-production.** The executive producer must **watch and analyze all 11 films end to end with picture and sound** once across the production. Research and explore approaches in parallel. Complete the study before committing to the story or visual direction of any cut. Study how Quanta connects discoveries and how 3Blue1Brown makes reasoning visible. The questions below are invitations. Every technique is optional.
 
 | ID | Film | Question to investigate |
 |---|---|---|
@@ -87,9 +87,13 @@ The executive producer must **watch and analyze all 11 films end to end with pic
 
 **A useful comparison.** Both creators tackle the Riemann hypothesis. When could a newcomer first explain the question in their own words in each film? What made that possible?
 
-In the private copy of the [viewing template](tracking/references-template.csv), record the actual source, viewer, coverage and at least one revealing moment per film. Use space-separated HH:MM:SS positions. Describe what was visible and audible, why it worked and what you might adapt or deliberately change. The creative reviewer independently watches the relevant passages and compares them to the cut.
+In the private copy of the [viewing template](tracking/references-template.csv), record the actual source, viewer, coverage and at least one revealing moment per film. Use space-separated HH:MM:SS positions. Describe what was visible and audible, why it worked and what you might adapt or deliberately change.
 
-Use `FULL_AV` only after complete audiovisual viewing. Disclose partial access. Transcripts, summaries, stills and metadata alone never qualify. Try an authorized copy of the same film first. If unavailable, choose a comparable film by the same creator outside the current study. Keep the ID, update `source` and record the original link, limitation and reason in `substitution`. If coverage remains incomplete, keep craft open, report the gap and continue independent work. Never invent observations or timestamps.
+Use `FULL_AV` only after complete audiovisual viewing. Disclose partial access. Transcripts, summaries, stills and metadata alone never qualify. Try an authorized copy of the same film first. If unavailable, choose a comparable film by the same creator outside the current study. Keep the ID, update `source` and record the original link, limitation and reason in `substitution`. If coverage remains incomplete, report the gap, keep creative choices provisional and continue research and experiments. Never invent observations or timestamps.
+
+**Creative development and production.** Before settling on a treatment, share relevant moments and their effects with each creative subagent. For example, a writer might study how a question builds suspense. An animator might examine how a shape stays recognizable through a transformation. An editor might notice how a pause lets viewers predict the next step. Revisit sequences when useful and adapt the principles in original work. Script reviews, storyboards and animatics are optional ways to test ideas early.
+
+**Final evaluation.** For every finished film, an [independent creative reviewer](REVIEWERS.md) watches the complete export and compares it with relevant reference sequences. Identify the most consequential gaps, revise and recheck. Keep the producer’s conclusions separate from that assessment and all reference material out of the unaided clarity screening.
 
 Optional background includes Quanta’s films on [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8), [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ). Use original expression and properly licensed assets.
 

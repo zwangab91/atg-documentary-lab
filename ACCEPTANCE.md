@@ -31,7 +31,7 @@ Demand exceptional art direction and seamless audiovisual integration. A single 
 - **Animation and continuity.** Can a viewer track what changes and what stays fixed? Check timing, stable labels, readable pauses and continuity across edits. Repair jitter, unexplained jumps and misleading transformations.
 - **Editing and sound.** Do image, voice, sound design and silence work together? Give viewers time to predict, notice and understand. Resolve competing cues and abrupt joins.
 
-Animation and music are optional. Compare equivalent moments in the cut and a [reference](README.md) at normal speed. Cite timestamps, explain the effect, revise while meaningful improvements remain and recheck every material weakness.
+Animation and music are optional. The director chooses how to review work in progress. Final craft approval requires an independent, full screening of each finished export at normal speed and direct comparison with relevant [reference sequences](README.md). Cite timestamps from both, explain the effect on the viewer, revise while meaningful improvements remain and recheck every material weakness.
 
 ## Is it scientifically trustworthy?
 

@@ -26,7 +26,7 @@ Only then compare the recorded account with the [Feynman standard](ACCEPTANCE.md
 
 ## Creative reviewer
 
-Supply reference links and timecodes without the producer’s interpretation. Use Quanta as a benchmark for scientific storytelling across fields and 3Blue1Brown for visual reasoning.
+For each finished film, give the independent reviewer reference links and timecodes. Withhold the creative team’s pre-production notes and conclusions until the reviewer records their own assessment. Use Quanta as a benchmark for scientific storytelling across fields and 3Blue1Brown for visual reasoning.
 
 > Watch and listen to the relevant reference sequences yourself, including setup and payoff. Screen the entire export at normal speed. Where did curiosity turn into genuine discovery? When did attention waver? Did the story earn its resolution? What would you tell a friend six months later?
 >
