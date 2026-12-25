@@ -6,13 +6,15 @@ This is a production plan for an English-language YouTube documentary about **ar
 
 **Status · 25 December 2026** — Research and production briefs prepared. Nine full-length edits planned. No films rendered, uploads made, audience tests run or winners declared. The production plan ends with a private handoff to the channel owner.
 
-[Research foundation](RESEARCH.md) · [Creative brief](CREATIVE_BRIEF.md) · [Production instructions](AGENTS.md) · [Acceptance criteria](ACCEPTANCE.md) · [Experiment matrix](tracking/matrix.csv) · [YouTube test plan](EXPERIMENTS.md)
+[Research foundation](RESEARCH.md) · [Creative brief](CREATIVE_BRIEF.md) · [Production instructions](AGENTS.md) · [Acceptance criteria](ACCEPTANCE.md) · [Reviewer prompts](REVIEWERS.md) · [Experiment matrix](tracking/matrix.csv) · [YouTube test plan](EXPERIMENTS.md)
 
 ## Creative freedom and scientific trust
 
 The director chooses the treatment. Our commitments are the audience goal, the quality bar, the safety and publication boundaries, and the experimental variables. All references, suggested scenes, analogies, timing and visual devices are optional. Explore an unconventional tenth idea during development. Bring its strongest elements into the assigned films if they fit. The experiment still has nine edits.
 
-**Scientific rigor is a release requirement.** Independently check the final films and their packaging against primary evidence. A fabricated detail, unsupported assertion or misleading implication blocks the affected work until corrected and rechecked. A reported finding can be explained with its uncertainty intact. The [review criteria](ACCEPTANCE.md) and [claim register](tracking/claims-template.csv) distinguish what was established from what is being claimed.
+**Intellectual autonomy is part of the commission.** Seek original connections and reason beyond the literature. A film may explain a conclusion no source states explicitly when a reviewer can verify the premises and reproduce the deduction. Preserve conditions, distinguish interpretations and hypotheses, and credit sources precisely. See the [worked example about π + e](RESEARCH.md).
+
+**Scientific rigor is a release requirement.** Independently check the evidence and reasoning in the final films and their packaging. A fabricated detail, unsupported assertion or misleading implication blocks the affected work until corrected and rechecked. A reported finding can be explained with its uncertainty intact. The [review criteria](ACCEPTANCE.md) and [claim register](tracking/claims-template.csv) distinguish what was established from what is being claimed.
 
 **Clarity has equal weight.** Our [Feynman standard](ACCEPTANCE.md) assumes zero prior subject knowledge and permits zero unexplained jargon. A newcomer should be able to teach the central idea to a friend in plain language, use it in a simple case and say where its limits lie. Both scientific accuracy and clarity must pass independently, including for titles and thumbnails.
 
@@ -105,9 +107,19 @@ cd atg-documentary-lab
 python3 pilot.py plan FULL9
 ```
 
-Send this prompt once in the project.
+### Persistent Mode starting prompt
 
-> Read AGENTS.md and execute FULL9 with parallel subagents. Exercise independent creative judgment. Require independent passes for scientific rigor and plain-language clarity on every film and package. Resume from verified work and deliver privately. Stop before uploads, outreach or new spending.
+Send this once in a single session using the latest `main` checkout. The executive producer delegates the [scientific, clarity and creative reviews](REVIEWERS.md) internally. No attachments or separate sessions are needed.
+
+```text
+Read AGENTS.md and execute FULL9 as executive producer. Resume from verified work if available.
+
+Exercise creative and intellectual autonomy. Coordinate parallel subagents, pursue original insights and iterate until the work meets the acceptance criteria.
+
+Commission independent reviews of science, clarity and craft. Every film and package must meet the standards for scientific rigor and Feynman-level clarity.
+
+Deliver all nine complete films and three title–thumbnail packages privately with the supporting records. Stop before uploads, external outreach or new spending.
+```
 
 Use **FULL3** instead to commission just A, B and C. A later FULL9 run can build from those three. The lead chooses how to organize the team, keeps common evidence current, coordinates production and commissions independent review. The [acceptance criteria](ACCEPTANCE.md) require complete audiovisual exports, timed captions, credits, source and rights records, continuity checks and honest review coverage.
 

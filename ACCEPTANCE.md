@@ -23,9 +23,23 @@ Use project-relative paths. Substitute O1N1, O2N3 and O3N2 for ID in FULL3. FULL
 
 **Zero known factual errors, fabricated details, unsupported assertions or misleading representations may remain in a release candidate.** This is a pass or block decision for each film and package. Narrative appeal, editing quality and engagement cannot offset a failure. A film can responsibly explain a disputed result when the evidence supports the attribution and viewers can tell what remains disputed.
 
+### What supports a claim
+
+Use the [reviewer prompts](REVIEWERS.md) to commission separate reviews. Judge each claim by the support it needs. A single passage may combine several kinds of claims.
+
+| Kind | Evidence for acceptance |
+|---|---|
+| Fact, observation or attributed report | Check the primary record in context. Verify what happened, who said it and what was actually checked. |
+| Deduction or calculation | Check the premises and assumptions, then independently reproduce the conclusion and try to find a counterexample. A source stating the conclusion is optional. If a premise is provisional, preserve that condition in the film. |
+| Interpretation or synthesis | Identify the supporting evidence, explain why the interpretation fits and test a credible alternative. Make the editorial judgment clear to the viewer. |
+| Hypothesis or prediction | Mark the uncertainty where the audience encounters it. Explain the basis for the idea, its limits and what could change the assessment. Verify every factual premise. |
+| Analogy, thought experiment or illustration | Check that it preserves the relevant mechanism and that viewers can see where the comparison breaks down. Distinguish a constructed example from an observed event. |
+
+A label such as “perhaps” cannot excuse a fabricated fact. Check assertions of causation, intent, priority and consensus separately. Increase scrutiny with novelty, stakes and the risk of a misleading takeaway.
+
 ### What an independent reviewer must check
 
-1. **Trace the evidence.** Compare every material assertion with an actual source at the cited location. Check the version, date, attribution, assumptions and any correction or withdrawal. Record mathematical deductions with their premises and a reproducible derivation. A plausible URL, a search snippet, model agreement or a generated summary cannot substitute for checking the underlying evidence.
+1. **Trace the evidence.** Compare every factual premise with the record at the cited location. Check the version, date, attribution, assumptions and any correction or withdrawal. For an original deduction, record the premises, reproducible derivation and independent check. A plausible URL, a search snippet, model agreement or a generated summary cannot substitute for checking the underlying evidence.
 2. **Try to falsify the explanation.** Recompute examples. Test edge cases, quantifiers, scale, units, signs and logical direction. Identify where analogies break. Watch for claims that a method shared by two results proves one from the other, or that checking a formal statement certifies the whole manuscript. Preserve the distinction between a conjecture, a reported proof, a verified formal statement and wider acceptance.
 3. **Check what a viewer will actually encounter.** Inspect the final audio, captions, frames, diagrams, equations, labels, transitions, title, thumbnail, credits and description. Check each language version separately. Even a question or an image can imply an unsupported conclusion. Verify quotations in context and attribute paraphrases. Forbid invented sources, data, interviews, motives, dialogue and claims of priority. Identify reconstructions, simulations and synthetic illustrations wherever viewers could mistake them for evidence.
 4. **Challenge the final cut independently.** Use a reviewer who did not author that treatment. Give them access to the original sources and ask them to look for the strongest objection. Record reviewer role, human or agent, coverage, findings and repairs in the private review. Never imply specialist or human endorsement that did not occur. A model reviewing another model still needs primary evidence.

@@ -76,11 +76,21 @@ Copy [the claim template](tracking/claims-template.csv) to `shared/claims.csv`. 
 | Fields | What to record |
 |---|---|
 | `claim_id`, `wording` | A unique identifier and the assertion the audience will take away. Split a compound claim if its parts require different evidence. |
-| `source_url`, `section_or_theorem`, `version_or_date` | Direct source and precise locator. For a derived result, cite the premises and give the calculation or proof in the review. For original evidence, provide a traceable private source reference. |
-| `verified_on`, `status`, `limits` | Date actually checked, nature of the evidence and what cannot be inferred. Examples include a report, an independently checked formal statement, a deduction or a contested interpretation. |
+| `source_url`, `section_or_theorem`, `version_or_date` | Cite the source, location and version of the factual premise. For a conclusion drawn from multiple sources, identify the supporting premises and their locators in the review. For original evidence, provide a traceable private source reference. |
+| `verified_on`, `status`, `limits` | Date actually checked, kind of claim, assumptions and limits. Examples include a report, an independently checked formal statement, a deduction, an interpretation or a hypothesis. |
 | `cut_timecodes` | Identify the film and location for each use, such as `O1N1@02:08`, `O3N2@description` or `P2@thumbnail`. Use the exact uppercase IDs. Include timestamps in every film where the claim appears. |
 | `review_status`, `review_evidence` | Use OPEN until reviewed, BLOCKED if disputed or unsupported as presented, and PASS only after checking the exact presentation. Record what was verified and how, or link to the relevant evidence in the private review. |
 
 A PASS certifies the reviewer's judgment about the accuracy of the presentation. A carefully attributed report can pass even when the underlying mathematics is still under discussion. Keep removed material and its correction history in the private review, outside the active release register. Reopen affected rows if any wording, imagery or sources change. The release check expects all active rows in the submitted register to pass and all requested films to have timestamped evidence.
+
+### How to record an original deduction
+
+Suppose the film asks what follows **if** π and e are algebraically independent over the rational numbers.
+
+- **Premise A.** Record the precise statement about the pair and the evidence for its status. A report that someone checked a formal statement is a separate factual claim.
+- **Conclusion B.** Give “If A holds, π + e is irrational” a separate row with `status` set to `deduction`. Use the premise's source and locator. In `limits`, name A and preserve the condition. No publication needs to state B.
+- **Independent check.** If the sum were a rational number r, the nonzero polynomial X + Y − r would have rational coefficients and vanish at the pair, contradicting A. Use `review_evidence` to point to the private calculation or proof and the reviewer's independent check. Confirm that the narration, visuals and packaging preserve the conditional claim.
+
+For an interpretation or hypothesis, cite the observations it draws on, describe the uncertainty in `limits` and record the strongest competing explanation or a test in `review_evidence`. The review passes when the presentation accurately conveys the evidence and its limits. It cannot establish a conjecture by editorial judgment.
 
 **Example of a failed inference.** [The scope notes](https://github.com/openai/math/blob/main/lean/docs/382.md) and [Sutherland’s report](https://math.mit.edu/~drew/schanuel/) support a claim about checks on particular formal statements. They do not justify a headline saying that MIT certified every step of ATG. Fix that implication wherever it appears, including thumbnails and diagrams, before reconsidering the affected cuts.
