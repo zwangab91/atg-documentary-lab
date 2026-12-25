@@ -26,7 +26,9 @@ The director chooses the treatment. All suggested scenes, analogies, timing and 
 
 **Scientific rigor is a release requirement.** Independently check the evidence and reasoning in the final films and their packaging. A fabricated detail, unsupported assertion or misleading implication blocks the affected work until corrected and rechecked. A reported finding can be explained with its uncertainty intact. The [review criteria](ACCEPTANCE.md) and [claim register](tracking/claims-template.csv) distinguish what was established from what is being claimed.
 
-**Clarity has equal weight.** Our [Feynman standard](ACCEPTANCE.md) assumes zero prior subject knowledge and permits zero unexplained jargon. A newcomer should be able to teach the central idea to a friend in plain language, use it in a simple case and say where its limits lie. Both scientific accuracy and clarity must pass independently, including for titles and thumbnails.
+**Clarity has equal weight.** Our [Feynman standard](ACCEPTANCE.md) assumes zero prior subject knowledge and permits zero unexplained jargon. A newcomer should be able to teach the central idea to a friend in plain language, use it in a simple case and say where its limits lie.
+
+**Cinematic craft also needs an independent pass.** The story, composition, animation where used, editing and sound should work together so the audience can see an idea unfold. All three standards apply to the films and their packaging.
 
 ## Why this project exists
 
@@ -80,12 +82,21 @@ The triangle and rulers are examples. The [research guide](RESEARCH.md) supplies
 
 ## The storytelling references
 
-| Reference | Technique worth exploring |
-|---|---|
-| Quanta’s [Langlands film](https://www.youtube.com/watch?v=_bJeKUosqoY) and [Riemann explainer](https://www.youtube.com/watch?v=zlm1aajH6gY) | Return to one image after the explanation. The viewer should now be able to read it differently. |
-| 3Blue1Brown’s [colliding blocks](https://www.youtube.com/watch?v=HEfHFsfGXjs) and [Olympiad problem](https://www.youtube.com/watch?v=Nbwv5wHQoj0) | Give the viewer a small example, time for a prediction and the pleasure of seeing why it works. |
-| [BBC Horizon on Fermat](https://www.dailymotion.com/video/x223gx8) and [Simon Singh’s account](https://simonsingh.net/books/fermats-last-theorem/fermats-last-theorem-the-tv-documentary/behind-the-scenes/) | Find the person who lived through a reversal. Use documented testimony and let the stakes emerge from the event. |
-| [jHan’s Fermat documentary](https://www.youtube.com/watch?v=GY4yN4cROE8) | Research the long history. Retain the turning points that change the viewer’s interpretation of the present. |
+Before judging creative treatments, the executive producer must **watch and analyze these three films end to end with picture and sound**. Complete the study once per production and reuse verified observations across all cuts. The questions suggest what to look for. The director decides what to do with the answers.
+
+| ID | Film | Question to investigate |
+|---|---|---|
+| QUANTA | Quanta · [The Biggest Project in Modern Mathematics](https://www.youtube.com/watch?v=_bJeKUosqoY) | What makes a connection across fields feel concrete? |
+| 3B1B | 3Blue1Brown · [The most unexpected answer to a counting puzzle](https://www.youtube.com/watch?v=HEfHFsfGXjs) | How does the timing of movement, sound and explanation let the viewer make a prediction? |
+| HORIZON | BBC Horizon · [Fermat’s Last Theorem](https://www.dailymotion.com/video/x223gx8) | How do framing, pauses and testimony give a mathematical setback human stakes? |
+
+Copy the [viewing template](tracking/references-template.csv) to `shared/references.csv`. For each film record the actual source, viewer, coverage and at least one revealing moment (HH:MM:SS). Separate additional timestamps with spaces in `timecode`. Describe what was visible and audible at each, why it worked and a principle to adapt or deliberately depart from. Keep the film’s images, wording and sound original.
+
+Use `FULL_AV` only for complete audiovisual viewing. Mark partial or inaccessible coverage honestly. Transcripts, summaries, screenshots and metadata alone never qualify. Try an authorized copy of the same film first. If unavailable, choose a comparable film by the same creator or series. Keep the ID, update `source` and document the original link, limitation and reason for the substitution in `substitution`. If a role still lacks full viewing, leave craft open, report the gap and continue independent work. Never invent observations or timestamps.
+
+Before evaluating each cut, the creative reviewer independently watches and listens to the relevant reference passages. Compare equivalent moments in the export and document the decision under [acceptance criteria](ACCEPTANCE.md). The clarity reviewer remains unaware of the reference analysis.
+
+Optional further study includes Quanta’s [Riemann explainer](https://www.youtube.com/watch?v=zlm1aajH6gY), 3Blue1Brown’s [Olympiad problem](https://www.youtube.com/watch?v=Nbwv5wHQoj0) and [Simon Singh’s production account](https://simonsingh.net/books/fermats-last-theorem/fermats-last-theorem-the-tv-documentary/behind-the-scenes/).
 
 The wider reference set includes Quanta’s annual films on [mathematics](https://www.youtube.com/watch?v=PFJg8_-cTds), [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8) and [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), its focused films on [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ), and [3Blue1Brown’s interviews about AI and the Riemann hypothesis](https://www.youtube.com/watch?v=zqzk43bSdDI). Use the strongest qualities of these references as benchmarks. Create original work and use properly licensed assets.
 
@@ -152,9 +163,9 @@ python3 pilot.py status FULL9
 python3 pilot.py check FULL9 --decode
 ```
 
-An untouched checkout reports missing deliverables. The final command should fail until production supplies them. The checker validates file references, recorded decisions, rights records and technical files. It cannot authenticate evidence, clear rights, assess a story or verify that another session actually restored the backup. See [ACCEPTANCE.md](ACCEPTANCE.md) for the required checks and [RESEARCH.md](RESEARCH.md) for evidence fields.
+An untouched checkout reports missing deliverables. The final command should fail until production supplies them. The checker validates reference study records, timestamp links, decisions, rights records and technical files. It cannot prove that someone watched a film, authenticate evidence, clear rights, assess the story or verify recovery. See [ACCEPTANCE.md](ACCEPTANCE.md) for the required checks and [RESEARCH.md](RESEARCH.md) for evidence fields.
 
-**Resuming an older project?** Keep the original private records. Append `clearance` to older rights registers and recheck every asset. Each review and the handoff now need an explicit `VERDICT` alongside the existing science and clarity decisions. Add `SOURCE` to each film review and `RECOVERY` to the handoff. Reassess the evidence before recording a positive decision.
+**Resuming an older project?** Keep original private records. Complete the reference study before reassessing existing cuts. Add `CRAFT` alongside `SCIENCE`, `CLARITY` and `VERDICT` in each review and the handoff. Record `SOURCE` and `COMPARE` in each film review and `RECOVERY` in the handoff. Append `clearance` to older rights registers and recheck every asset. Only record positive decisions after review.
 
 ## What to release and how to learn from it
 
@@ -189,6 +200,7 @@ mkdir -p private shared
 cp -n tracking/production.csv tracking/results.csv private/
 cp -n tracking/claims-template.csv shared/claims.csv
 cp -n tracking/rights-template.csv shared/rights.csv
+cp -n tracking/references-template.csv shared/references.csv
 ```
 
 The working folders, rendered films, local progress log and tracker exports are excluded from normal Git staging. Keep a separate private backup. Review staged files before any push.

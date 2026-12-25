@@ -1,6 +1,6 @@
 # What counts as finished
 
-Each film must earn a stranger’s attention, deliver a discovery they can explain and reward their trust. Review the actual exports and all intended title–thumbnail pairings. Use independent [reviewers](REVIEWERS.md) who did not create the work. Science and clarity each have veto power. Passing both still leaves a creative decision.
+Each film must earn a stranger’s attention, deliver a discovery they can explain and reward their trust. Review the actual exports and all intended title–thumbnail pairings. Use independent [reviewers](REVIEWERS.md) who did not create the work. **Science, clarity and cinematic craft each have veto power.**
 
 ## Would you choose to watch it?
 
@@ -8,9 +8,19 @@ Judge the experience against outstanding science reporting, visual explanation a
 
 - **Curiosity and engagement.** What makes the promise irresistible and honest? Where would a stranger lean in, get lost or leave? Does the story sustain a question through its most demanding explanation?
 - **Discovery and resolution.** Identify the moment the viewer can see a second problem differently. Does the ending repay the opening promise? What specific insight would someone share with a friend or come back for?
-- **Originality and craft.** What could only this treatment contribute? How does a picture make a hard step easier to grasp? How do sound and editing guide attention and create momentum? Identify filler, generic visuals, distracting narration, repeated exposition and broken continuity.
+- **Originality.** What could only this treatment contribute? Would replacing its images with generic footage cost the viewer an insight?
 
 Cite timestamps and compare the cut with its closest alternative. **Require revision** if the reviewer cannot identify what earns curiosity, where the viewer discovers the connection or why the payoff matters. A dull, interchangeable or visually generic film needs work even when every fact is correct. No required scene, style, runtime or numerical score.
+
+## Does the filmmaking carry the idea?
+
+Use the [reference study](README.md) before evaluation. Judge the finished sequence at normal speed. Visual sophistication can come from a single precisely composed drawing.
+
+- **Art direction and composition.** Does the film have a coherent visual identity? Framing, scale, color, contrast and typography should guide the eye from the question to the decisive detail, including on a phone.
+- **Animation and continuity.** When things move, can a viewer track what changes and what stays fixed? Look for purposeful timing, stable labels and shapes, readable pauses and continuity across cuts. Repair jitter, unexplained jumps and misleading transformations.
+- **Picture, editing and sound.** Do the image, voice, sound design and silence give the viewer time to predict, notice and understand? Listen for rushed reveals, competing cues, abrupt joins and narration disconnected from the action.
+
+Require revision for material weaknesses in any applicable dimension. Cite a specific reference moment and the corresponding cut moment, explain the effect on the viewer and recheck the repair. A deliberate departure can excel when it serves the story. No animation, music or particular aesthetic is mandatory.
 
 ## Is it scientifically trustworthy?
 
@@ -40,7 +50,7 @@ Check narration, sound, visual production, rendering capacity, storage and autho
 | `deliver/ID/` | Complete `film.mp4` (16:9, square pixels, 1080p or higher, one H.264 picture and one AAC soundtrack), timed English `en.srt`, `description.md` with chapters, sources, credits and disclosures, plus `review.md`. Use each [assigned ID](CREATIVE_BRIEF.md). |
 | `deliver/packages/P1/` through `P3/` | Distinct `title.txt` (one line, up to 100 characters) and original `thumbnail.jpg` (16:9, at least 1280 × 720). |
 | `work/`, `PROGRESS.md` | Editable projects, assets, sound, reproducible render instructions, milestones, verified work and recovery steps. |
-| `shared/` | Common evidence and comparison decisions in `brief.md`, plus private [claims](tracking/claims-template.csv) and [rights](tracking/rights-template.csv) copies named `claims.csv` and `rights.csv`. |
+| `shared/` | Common decisions in `brief.md` and private registers for [references](tracking/references-template.csv), [claims](tracking/claims-template.csv) and [rights](tracking/rights-template.csv) named `references.csv`, `claims.csv` and `rights.csv`. |
 | `deliver/HANDOFF.md` | Versions, durations, package checks, reused material, comparison limits, owner test options, disclosure decisions, remaining risks and private retrieval instructions. Recommend the strongest eligible film across the entire commission and explain why it beats its closest rival. |
 
 Screen each export end to end. Check visual continuity, pronunciation, audio levels, legibility on a phone and muted caption timing. Reject watermarks, internal labels, duplicate masters and incomplete coverage. Check every asset’s rights, credit and disclosure. Complete every rights field, using “none required” where justified. Record a project-relative `proof_path` to private evidence in `private/`, `shared/` or `work/`. Mark `clearance` as OPEN or BLOCKED until verified, then CLEARED.
@@ -52,10 +62,13 @@ In every review and the handoff, include dated evidence, reviewer role, coverage
 ```text
 SCIENCE=OPEN
 CLARITY=OPEN
+CRAFT=OPEN
 VERDICT=OPEN
 ```
 
-Science and clarity each become PASS or BLOCKED. In the handoff they cover all intended pairings. The producer sets VERDICT to NEEDS_REVISION for creative shortcomings, BLOCKED for unresolved barriers or READY for owner review once all requirements pass. Reopen affected decisions after material changes or new contradictory evidence. Keep history separate.
+Each independent decision becomes PASS or BLOCKED. In the handoff they cover all films and intended pairings. The producer sets VERDICT to NEEDS_REVISION for creative shortcomings, BLOCKED for unresolved barriers or READY only once all requirements pass. Reopen affected decisions after material changes or new contradictory evidence. Keep history separate.
+
+Each film review records one principal comparison on its own line, for example `COMPARE=QUANTA@00:01:00 CUT@00:02:08`. Replace both illustrative times with actual HH:MM:SS positions, using the reference ID and time recorded in the study. Include the reviewer’s observations and revision decision in prose.
 
 Each review also needs `SOURCE=work/...` pointing to its nonempty editable project or build script. Shared projects are welcome. In the handoff add `RECOVERY=OPEN` and change it to VERIFIED after the retrieval check. Keep the full set open until every requested cut is ready.
 

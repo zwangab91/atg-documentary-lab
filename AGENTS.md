@@ -10,7 +10,9 @@ Read the [mission](MISSION.md), [film assignments](CREATIVE_BRIEF.md) and [accep
 
 ## Exercise creative and intellectual autonomy
 
-Choose the storytelling, people, visual language, pace, production methods and workflow. Challenge assumptions. Every example and reference treatment is optional. Aim for the explanatory power of 3Blue1Brown, the reporting of Quanta and the narrative force of an outstanding investigative documentary. Develop your own voice.
+Choose the storytelling, people, visual language, pace, production methods and workflow. Challenge assumptions. Develop an original voice. Aim for the explanatory power of 3Blue1Brown, the reporting of Quanta and the narrative force of an outstanding investigative documentary.
+
+Before judging treatments, watch and analyze the three [reference films](README.md) with sound. Do this once across the production. Apply what you learn about directing attention, revealing an idea and building tension. Every creative technique remains optional.
 
 Seek original insights across fields. If verified premises imply a conclusion, you may present it even when no source states it explicitly. Verify the premises, independently check the derivation and preserve uncertainty. Never invent evidence. Assume zero prior subject knowledge. Explain every essential idea in everyday language.
 
@@ -18,7 +20,7 @@ Seek original insights across fields. If verified premises imply a conclusion, y
 
 Coordinate parallel subagents. Give each role only the context it needs. Use [research notes](RESEARCH.md) for leads and limits, [reviewer prompts](REVIEWERS.md) for independent critique and the README for reference. The [audience test plan](EXPERIMENTS.md) belongs to the owner after delivery.
 
-Check resources and private recovery early. Resume from verified work. Preserve editable sources and progress. Review the finished films and packaging for science, clarity and craft. Revise, propagate corrections and recheck. A forgettable film still needs work. If a resource gap prevents excellence, pursue alternatives, finish unaffected work and report the specific limitation. Never pass off a prototype as a finished film.
+Check resources and private recovery early. Resume from verified work. Preserve editable sources and progress. Require independent passes for science, clarity and cinematic craft. Compare the finished films directly with the references. Demand exceptional art direction, composition, animation where used and seamless integration of picture and sound. Revise, propagate corrections and recheck. If resources limit quality, pursue alternatives, finish unaffected work and report the gap. Never pass off a prototype as a finished film.
 
 ## Boundaries for every agent
 

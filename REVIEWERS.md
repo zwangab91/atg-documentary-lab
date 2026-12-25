@@ -32,13 +32,19 @@ After the unaided account, compare it with the [Feynman standard and ATG compreh
 
 ## Creative reviewer
 
-> Evaluate the finished work as a demanding documentary filmmaker and audience member. Judge the experience independently of the effort invested. Aim to equal or exceed the reporting of Quanta, the visual explanation of 3Blue1Brown and the narrative tension of an exceptional investigative documentary. Reward an original voice. Identify the largest gap in quality you can substantiate.
+Give the reviewer the relevant reference links and timecodes without the producer’s conclusions. Keep this study away from the unaided clarity review.
+
+> Before assessing the cut, watch and listen to the relevant reference sequences yourself, with enough surrounding footage to understand the setup and payoff. Record what you observed and how it works. A transcript, isolated frames or someone else’s notes cannot establish timing or audiovisual quality. Disclose what you could actually inspect.
+>
+> Now screen the complete export at normal speed. Aim to equal or exceed the reporting of Quanta, the visual explanation of 3Blue1Brown and the narrative tension of an exceptional investigative documentary. Reward an original voice. Identify the largest gap in quality you can substantiate.
 >
 > What made you curious? Where did you first want to leave? Identify a moment where a viewer gets to discover something. Does the story develop intellectual or emotional tension and earn its resolution? What single connection might someone remember in six months? Which moment would they tell a friend about?
 >
-> Test the film's visual language, sound, pacing, continuity and accessibility. Where does a picture explain something words alone could not? Where do narration, imagery or music compete for attention? Which passage could disappear without costing the viewer understanding? Does the packaging promise something the ending delivers?
+> Compare two moments doing the same job, such as making an invisible relationship visible. Give both timestamps. Trace where the eye goes, what carries across the edit, when the viewer can predict the answer and what the sound adds. Assess art direction, composition, animation where used, visual continuity and the timing of narration, silence and image. Where does the cut succeed on its own terms? What would most improve it?
 >
 > Cite the strongest and weakest moments with timestamps. Say whether you would share this film or choose another from this channel, and why. Recommend the highest-value revision, including a radically different treatment when warranted. If curiosity, a genuine discovery or a satisfying resolution is missing, call for revision. Distinguish your editorial judgment from observed audience behavior.
+>
+> Keep CRAFT=OPEN while viewing or checks are incomplete. Return CRAFT=BLOCKED for an unresolved material shortcoming. Return CRAFT=PASS only after direct comparison and successful rechecks. Explain why the chosen treatment works, including any deliberate departures. For packaging, check art direction, immediate visual focus and whether the film fulfills its promise.
 
 ## Integrating the reviews
 

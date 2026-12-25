@@ -41,6 +41,7 @@ class ProductionTests(unittest.TestCase):
     def test_modes(self):
         a,b = [set(p.inventory(mode)) for mode in p.MODES]
         self.assertTrue(a < b)
+        self.assertIn("shared/references.csv", a)
         self.assertEqual(len(b)-len(a),24)
         with tempfile.TemporaryDirectory() as d:
             for mode in p.MODES:
@@ -69,9 +70,10 @@ class ProductionTests(unittest.TestCase):
         (root/"work/edit.py").write_text("# Test project\n")
         f = root/name
         f.parent.mkdir(parents=True, exist_ok=True)
-        extra = "RECOVERY=VERIFIED" if f.name=="HANDOFF.md" else "SOURCE=work/edit.py"
+        extra = ("RECOVERY=VERIFIED" if f.name=="HANDOFF.md" else
+                 "SOURCE=work/edit.py\nCOMPARE=QUANTA@00:01:00 CUT@00:02:08")
         f.write_text("Independent review fixture. The animation at 02:08 explains the shared idea.\n"
-                     "SCIENCE=PASS\nCLARITY=PASS\nVERDICT=READY\n"+extra+"\n")
+                     "SCIENCE=PASS\nCLARITY=PASS\nCRAFT=PASS\nVERDICT=READY\n"+extra+"\n")
         return f
 
     def test_release_needs_consistent_decisions_for_film_and_packaging(self):
@@ -97,7 +99,20 @@ class ProductionTests(unittest.TestCase):
                     self.assertTrue(p.audit("FULL3", root=root)[0])
                     f.write_text(valid.split("\n", 1)[1])
                     self.assertTrue(p.audit("FULL3", root=root)[0])
-                    f.write_text(valid.replace("VERDICT=READY", "VERDICT=NEEDS_REVISION"))
+
+    def test_cut_comparison_needs_known_reference_and_both_times(self):
+        name = "deliver/O1N1/review.md"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=[name]):
+            root = Path(tmp)
+            f = self.review_fixture(root, name)
+            valid = f.read_text()
+            for ref in ("QUANTA", "3B1B", "HORIZON"):
+                f.write_text(valid.replace("QUANTA", ref))
+                self.assertEqual(p.audit("FULL3", root=root)[0], [])
+            for comparison in ("OTHER@00:01:00 CUT@00:02:08", "QUANTA@00:60:00 CUT@00:02:08",
+                               "QUANTA@00:01:00 CUT@00:02:99", "QUANTA@00:01:00", "CUT@00:02:08"):
+                with self.subTest(comparison=comparison):
+                    f.write_text(valid.replace("QUANTA@00:01:00 CUT@00:02:08", comparison))
                     self.assertTrue(p.audit("FULL3", root=root)[0])
 
     def test_source_must_be_a_private_editable_file(self):
@@ -115,11 +130,54 @@ class ProductionTests(unittest.TestCase):
                     f.write_text(valid.replace("work/edit.py", source))
                     self.assertTrue(p.audit("FULL9", root=root)[0])
 
-    def write_row(self, path, row):
+    def write_rows(self, path, row, *others):
         with path.open("w", newline="", encoding="utf-8-sig") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(row))
             writer.writeheader()
-            writer.writerow(row)
+            writer.writerows((row, *others))
+
+    def reference_fixture(self):
+        fields, *rows = self.read("references-template.csv")
+        self.assertCountEqual([row[0] for row in rows], ["QUANTA", "3B1B", "HORIZON"])
+        notes = dict(viewer="test fixture", coverage="FULL_AV", timecode="00:01:00",
+                     observation="A cue follows the picture.", effect="Attention shifts.",
+                     lesson="Test the timing of the cue.")
+        return [{**dict(zip(fields, row)), **notes} for row in rows]
+
+    def test_reference_review_requires_complete_individual_viewing_records(self):
+        name = "shared/references.csv"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=[name]):
+            root = Path(tmp)
+            (root/"shared").mkdir()
+            first, *others = self.reference_fixture()
+            self.write_rows(root/name, *others)
+            self.assertTrue(p.audit("FULL9", root=root)[0])
+            self.write_rows(root/name, first, first, *others)
+            self.assertTrue(p.audit("FULL9", root=root)[0])
+            replacement = "https://example.org/test-video"
+            cases = [(key, " ") for key in first if key != "substitution"]
+            cases += [("coverage", "TRANSCRIPT"), ("coverage", "PARTIAL"), ("timecode", "00:61:00"),
+                      ("source", replacement), ("reference_id", "UNKNOWN")]
+            for key, value in cases:
+                with self.subTest(key=key, value=value):
+                    self.write_rows(root/name, {**first, key:value}, *others)
+                    self.assertTrue(p.audit("FULL9", root=root)[0])
+            for source, ok in ((others[0]["source"], False), (replacement, True)):
+                self.write_rows(root/name, dict(first, source=source, substitution="Original unavailable"), *others)
+                self.assertEqual(not p.audit("FULL9", root=root)[0], ok)
+
+    def test_comparison_must_match_viewing_record_and_actual_cut_length(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            review = self.review_fixture(root, "deliver/O1N1/review.md").read_text()
+            rows = self.reference_fixture()
+            rows[0]["timecode"] = "00:00:25 00:01:00"
+            study = p.reference_study(rows)
+            p.check_review(review, False, root, study, 129)
+            with self.assertRaisesRegex(ValueError, "absent"):
+                p.check_review(review.replace("00:01:00", "00:01:01"), False, root, study, 129)
+            with self.assertRaisesRegex(ValueError, "outside"):
+                p.check_review(review, False, root, study, 128)
 
     def rights_fixture(self, root, references):
         (root/"private").mkdir(exist_ok=True)
@@ -143,11 +201,11 @@ class ProductionTests(unittest.TestCase):
                 proof_path = folder+"/proof.md"
                 (root/folder).mkdir(exist_ok=True)
                 (root/proof_path).write_text("Test proof")
-                self.write_row(root/name, {**row, "proof_path":proof_path})
+                self.write_rows(root/name, {**row, "proof_path":proof_path})
                 self.assertEqual(p.audit("FULL3", root=root)[0], [])
-            self.write_row(root/name, {**row, "permissions_or_license":"Open Font License"})
+            self.write_rows(root/name, {**row, "permissions_or_license":"Open Font License"})
             self.assertEqual(p.audit("FULL3", root=root)[0], [])
-            self.write_row(root/name, {k:v for k,v in row.items() if k!="clearance"})
+            self.write_rows(root/name, {k:v for k,v in row.items() if k!="clearance"})
             self.assertTrue(p.audit("FULL3", root=root)[0])
             cases = [(field, " ") for field in row]
             cases.extend([("clearance", "OPEN"), ("clearance", "BLOCKED"),
@@ -158,7 +216,7 @@ class ProductionTests(unittest.TestCase):
                           ("proof_path", str(root/"private/proof.md"))])
             for field, value in cases:
                 with self.subTest(field=field, value=value):
-                    self.write_row(root/name, {**row, field:value})
+                    self.write_rows(root/name, {**row, field:value})
                     self.assertTrue(p.audit("FULL3", root=root)[0])
 
     def test_private_references_cannot_point_outside_their_folders(self):
@@ -181,11 +239,13 @@ class ProductionTests(unittest.TestCase):
                     if f.name in ("HANDOFF.md", "review.md"):
                         self.review_fixture(root, name)
                     elif f.name=="rights.csv":
-                        self.write_row(f, self.rights_fixture(root, refs))
+                        self.write_rows(f, self.rights_fixture(root, refs))
+                    elif f.name=="references.csv":
+                        self.write_rows(f, *self.reference_fixture())
                     elif f.name=="claims.csv":
                         row = dict.fromkeys(p.CLAIMS, "fixture")
                         row.update(review_status="PASS", cut_timecodes=refs)
-                        self.write_row(f, row)
+                        self.write_rows(f, row)
                     elif f.suffix==".srt":
                         f.write_text("1\n00:00:00,000 --> 00:00:02,010\nThe two rulers.\n")
                     else:

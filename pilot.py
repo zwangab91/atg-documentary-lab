@@ -21,6 +21,11 @@ CLAIMS = ("claim_id", "wording", "source_url", "section_or_theorem", "version_or
           "verified_on", "status", "limits", "cut_timecodes", "review_status", "review_evidence")
 RIGHTS = ("asset", "origin", "source_url_or_path", "permissions_or_license", "proof_path",
           "credit", "cut_timecodes", "disclosure_decision", "clearance")
+STAMP = r"[0-9]{2}:[0-5][0-9]:[0-5][0-9]"
+
+def reference_sources():
+    with (ROOT/"tracking/references-template.csv").open(encoding="utf-8-sig", newline="") as stream:
+        return {row["reference_id"]:row["source"] for row in csv.DictReader(stream)}
 
 def matrix():
     for film in ALL:
@@ -31,7 +36,7 @@ def matrix():
                    "deliver/"+film+"/film.mp4", "deliver/packages/"+p)
 
 def inventory(mode):
-    yield from ("shared/brief.md", "shared/claims.csv", "shared/rights.csv",
+    yield from ("shared/brief.md", "shared/claims.csv", "shared/rights.csv", "shared/references.csv",
                 "deliver/HANDOFF.md", "PROGRESS.md")
     for name in PACKAGES:
         for suffix in ("title.txt", "thumbnail.jpg"):
@@ -171,13 +176,40 @@ def rights_issues(rows, root):
             issues.append(f"{label} proof_path: {exc}")
     return issues
 
-def check_review(data, handoff, root):
+def reference_study(rows):
+    """Validate records of audiovisual viewing. Only a reviewer can attest to the viewing."""
+    required = reference_sources()
+    fields = ("reference_id", "source", "viewer", "coverage", "timecode", "observation", "effect", "lesson")
+    times, sources = {}, set()
+    for line, row in enumerate(rows, 2):
+        missing = [key for key in fields if not (row.get(key) or "").strip()]
+        if missing:
+            raise ValueError(f"row {line} missing {', '.join(missing)}")
+        ref, source = row["reference_id"].strip(), row["source"].strip()
+        if None in row or ref not in required or ref in times or source in sources:
+            raise ValueError(f"row {line} needs a distinct reference ID and source from the study")
+        if source != required[ref] and not (row.get("substitution") or "").strip():
+            raise ValueError(f"{ref} needs a reason for the substitute source")
+        if row["coverage"].strip() != "FULL_AV":
+            raise ValueError(f"{ref} needs complete audiovisual viewing")
+        stamps = row["timecode"].split()
+        if not all(re.fullmatch(STAMP, t) for t in stamps):
+            raise ValueError(f"{ref} needs HH:MM:SS reference timestamps")
+        times[ref] = set(stamps)
+        sources.add(source)
+    missing = required.keys() - times.keys()
+    if missing:
+        raise ValueError("missing viewing records for " + ", ".join(sorted(missing)))
+    return times
+
+def check_review(data, handoff, root, study=None, duration=None):
     """Validate current decision lines and references, without grading creative work."""
-    expected = {"SCIENCE": "PASS", "CLARITY": "PASS", "VERDICT": "READY"}
+    expected = {"SCIENCE": "PASS", "CLARITY": "PASS", "CRAFT": "PASS", "VERDICT": "READY"}
     if handoff:
         expected["RECOVERY"] = "VERIFIED"
     else:
         expected["SOURCE"] = None
+        expected["COMPARE"] = None
     fields = {}
     evidence = []
     for line in data.splitlines():
@@ -202,6 +234,17 @@ def check_review(data, handoff, root):
     if not evidence:
         raise ValueError("review needs evidence beyond decision lines")
     if not handoff:
+        pair = re.fullmatch(rf"(\w+)@({STAMP}) CUT@({STAMP})", fields.get("COMPARE", ""))
+        if not pair:
+            raise ValueError("expected COMPARE=ID@HH:MM:SS CUT@HH:MM:SS")
+        ref, moment, cut = pair.groups()
+        if ref not in (study if study is not None else reference_sources()):
+            raise ValueError(f"unknown comparison reference {ref}")
+        if study is not None and moment not in study[ref]:
+            raise ValueError(f"{ref}@{moment} absent from the reference study")
+        h, m, s = map(int, cut.split(":"))
+        if duration is not None and 3600*h + 60*m + s >= duration:
+            raise ValueError("comparison falls outside the film")
         try:
             source = private_file(root, fields.get("SOURCE", ""), ("work",))
         except ValueError as exc:
@@ -217,6 +260,7 @@ def duration_notes(name, seconds):
 
 def audit(mode, decode=False, root=ROOT):
     problems, notes, times, seen = [], [], {}, {}
+    study = None
     for name in inventory(mode):
         f = root/name
         try:
@@ -251,12 +295,14 @@ def audit(mode, decode=False, root=ROOT):
                     problems.extend(name+" — "+issue for issue in claim_issues(rows, mode))
                 elif f.name=="rights.csv":
                     problems.extend(name+" — "+issue for issue in rights_issues(rows, root))
+                elif f.name=="references.csv":
+                    study = reference_study(rows)
             else:
                 data = f.read_text(encoding="utf-8-sig").strip()
                 if not data:
                     raise ValueError("empty text")
                 if f.name in ("review.md", "HANDOFF.md"):
-                    check_review(data, f.name=="HANDOFF.md", root)
+                    check_review(data, f.name=="HANDOFF.md", root, study, times.get(f.parent.name))
                 if f.name=="title.txt":
                     if len(data)>100 or "\n" in data:
                         raise ValueError("expected one title up to 100 characters")
@@ -295,7 +341,7 @@ def main():
     for x in notes: print("REVIEW",x)
     for x in failures: print("FAIL",x)
     if failures: return 1
-    print("File and review-record checks passed. Scientific accuracy, clarity and completeness still require independent review. See ACCEPTANCE.md.")
+    print("Files and review records passed. Actual viewing, science, clarity and craft require independent review. See ACCEPTANCE.md.")
     return 0
 
 if __name__=="__main__":
