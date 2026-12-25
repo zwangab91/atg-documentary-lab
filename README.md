@@ -2,64 +2,57 @@
 
 **What could the cost of multiplying matrices possibly have to do with π?**
 
-This is a production plan for an English-language YouTube documentary about **arithmetic tensor geometry (ATG)**. It also describes an experiment in science storytelling. Can a first-time viewer follow a discovery across fields, enjoy the journey and explain the connection a week later?
+This English-language YouTube pilot explores arithmetic tensor geometry (ATG). The ambition is a film a newcomer would finish, share and remember six months later. Can someone who arrived for the news explain the connection between two discoveries to a friend?
 
-**Status · 25 December 2026** — Research and production briefs prepared. Nine full-length edits planned. No films rendered, uploads made, audience tests run or winners declared. The production plan ends with a private handoff to the channel owner.
+**25 December 2026** · Production brief ready. No films rendered, uploads made, audience tests run or winners declared. Production ends at private handoff.
 
 ## Where to start
 
-The owner launches one session with the prompt below. The rest of this README explains the editorial strategy and release options. The producer assigns each role the material it needs.
+### Persistent Mode starting prompt
 
-| Who | What to use |
+Start one [Persistent Mode](https://learn.chatgpt.com/docs/long-running-work) session in the cloud environment with the latest `main` checkout. The producer delegates to [parallel subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents). No attachments or separate sessions are needed.
+
+```text
+Read AGENTS.md and execute FULL9 as executive producer.
+
+Exercise full creative and intellectual autonomy.
+Coordinate parallel subagents and relentlessly pursue excellence.
+
+Resume from verified work where available.
+Deliver privately.
+
+Create something extraordinary.
+```
+
+**FULL9** commissions nine complete films and three title–thumbnail pairs. Three openings cross three narrative approaches. All films have equal standing. A, B and C label optional comparison arms. Use **FULL3** only to commission those three instead. Verified work can carry forward into FULL9.
+
+| Role | What to read |
 |---|---|
-| Executive producer | [Mandate and boundaries](AGENTS.md), [mission](MISSION.md), [assignments](CREATIVE_BRIEF.md) and [acceptance criteria](ACCEPTANCE.md) |
-| Filmmakers | [Viewer promise](MISSION.md) and [experimental identities](CREATIVE_BRIEF.md). Choose your own creative direction. |
-| Researchers and scientific reviewers | [Research foundation and evidence records](RESEARCH.md). Verify the sources and welcome valid original deductions. |
-| Independent reviewers | [Role-specific instructions](REVIEWERS.md). Preserve a fresh first viewing for the clarity reviewer. |
-| Owner after handoff | [Possible pairings](tracking/matrix.csv) and [organic YouTube test plan](EXPERIMENTS.md) |
-
-## Creative freedom and scientific trust
-
-The director chooses the treatment. All suggested scenes, analogies, timing and visual devices are optional. Challenge the assumptions behind the brief. Each film should earn curiosity, let the viewer discover something and deliver on the promise that earned the click. A forgettable film needs revision even if a fact-checker finds no errors.
-
-**Intellectual autonomy is part of the commission.** Seek original connections and reason beyond the literature. A film may explain a conclusion no source states explicitly when a reviewer can verify the premises and reproduce the deduction. Preserve conditions, distinguish interpretations and hypotheses, and credit sources precisely. See the [worked example about π + e](RESEARCH.md).
-
-**Scientific rigor is a release requirement.** Independently check the evidence and reasoning in the final films and their packaging. A fabricated detail, unsupported assertion or misleading implication blocks the affected work until corrected and rechecked. A reported finding can be explained with its uncertainty intact. The [review criteria](ACCEPTANCE.md) and [claim register](tracking/claims-template.csv) distinguish what was established from what is being claimed.
-
-**Clarity has equal weight.** Our [Feynman standard](ACCEPTANCE.md) assumes zero prior subject knowledge and permits zero unexplained jargon. A newcomer should be able to teach the central idea to a friend in plain language, use it in a simple case and say where its limits lie.
-
-**Cinematic craft also needs an independent pass.** The story, composition, animation where used, editing and sound should work together so the audience can see an idea unfold. All three standards apply to the films and their packaging.
+| Executive producer | [Mandate and boundaries](AGENTS.md), [mission](MISSION.md), [assignments](CREATIVE_BRIEF.md) and [quality standards](ACCEPTANCE.md) |
+| Director | [Viewer promise](MISSION.md) and [creative brief](CREATIVE_BRIEF.md). Challenge our framing and choose your own approach. |
+| Research team | [Research foundation](RESEARCH.md), including source limits and a worked example of original deduction |
+| Producer assigning independent reviews | [Role-specific prompts](REVIEWERS.md). Protect the first-time viewer from spoilers. |
+| Production team | [Private setup, recovery, delivery and checks](DELIVERY.md) |
+| Owner after handoff | [Possible pairings](tracking/matrix.csv) and [organic audience experiments](EXPERIMENTS.md) |
 
 ## Why this project exists
 
-A viewer clicks because something surprising just happened. Six months later, what might they still remember?
+A timely discovery brings a new viewer in. A memorable connection gives them a reason to return. Build a knowledge graph in research, then choose the smallest amount of history and theory that lets someone understand what changed, why it matters and where the idea leads. Distinguish a shared method, a logical implication, a historical influence and an analogy.
 
-Our ambition is for each film to give that viewer a mental map. The viewer should understand a question, know enough history and theory to appreciate its answer and see a second problem differently because of a connection. Revisit that connection when the next discovery happens. A newcomer can start anywhere. A returning viewer recognizes more of the map every time.
+A cluster of discoveries can support a single extraordinary film. This pilot puts the shared framework at the center of every treatment. A side story deserves its own episode when it can reward someone who never saw the original.
 
-The original plan explored four channels, with 156 candidate briefs organized into 24 viewing paths. The same editorial principle takes a different form in each one.
+The broader plan explored 156 candidate briefs across 24 viewing paths. Science comes first. These commercial ideas remain hypotheses.
 
 | Channel | A question a newcomer might ask | What the film connects | Commercial idea to test |
 |---|---|---|---|
 | AI economics | If I spend a dollar on AI, who keeps it? | Customer price, inference cost, chip suppliers, electricity and financing. Separate measured costs from estimates. | A sourced cost model readers can update |
-| AI for science | Why would a computer scientist and a number theorist need the same geometry? | A discovery, its mathematical intuition, independent checks and uses in another field | Reader-supported explainers and annotated diagrams |
+| AI for science | How did a geometric idea connect computation with π? | A discovery, its mathematical intuition, independent checks and uses in another field | Reader-supported explainers and annotated diagrams |
 | Entrepreneurship in the age of AI | Will anyone pay before the product exists? | A customer problem, a manual service, automation, margins and the second purchase | Practical operating guides based on observed experiments |
 | Content creation in the age of AI | How did the same letter end up back in the wrong hand after a cut? | A failed scene, continuity, a repair and the cost of getting a usable result | Production tools and templates demonstrated on real work |
 
-The science pilot comes first. The portfolio and commercial ideas are hypotheses for later work. This repository contains the ATG pilot materials and a summary of the broader plan.
-
-## How the editorial plan evolved
-
-1. **Start with a discovery.** “Computational complexity” describes a field. A particular result about matrix multiplication or a question such as VP versus VNP gives a viewer something specific to investigate.
-2. **Build a cluster in research.** For every result, collect the news, the question that motivated it, the crucial visual intuition, related discoveries, consequences and independent checks. Label each connection as a shared method, logical implication, historical influence or analogy. Some edges cross disciplines entirely.
-3. **Choose a film around a payoff.** Early proposals split ATG into many short lessons and later into seven separate documentary subjects. Neither gave the shared framework enough room. The current pilot makes the shared framework central to each treatment. A side story gets its own film only if it can reward a viewer who never saw this one.
-4. **Give the discovery stakes.** A newcomer should understand why it matters now. The earlier 12–16 minute single-puzzle treatment remains useful for a follow-up. About 25 minutes is a planning estimate for a synthesis film. Each cut has to earn its runtime.
-5. **Test whole films.** Opening-only prototypes cannot tell us whether the viewer stays for the hard part or understands the ending. The commission now calls for complete films, with different routes through the same evidence.
-
-A possible follow-up asks how Euler’s identity can connect π and e if they are algebraically independent. Another asks what a formal proof checker actually verified. Each should answer its own question and make the earlier film worth revisiting.
-
 ## The pilot in one picture
 
-The [November and December research chronology](https://github.com/openai/math/blob/main/history.md) describes how work on a geometry for tensors developed into tools for arithmetic. The diagram distinguishes a method’s lineage from the claims made using it. The matrix multiplication theorem is on a separate branch from the results about π.
+The [research chronology](https://github.com/openai/math/blob/main/history.md) traces how a geometry for tensors developed into tools for arithmetic. The matrix multiplication result and the results about π are separate applications. This map illustrates the reported connections. The [research notes](RESEARCH.md) explain what was checked and what still needs verification.
 
 ```mermaid
 flowchart TD
@@ -72,17 +65,11 @@ flowchart TD
     A -->|different arithmetic construction| B["The abc problem"]
 ```
 
-Three optional examples illustrate the science. A director may replace or omit all three.
-
-- **The triangle.** In the paper’s mathematical model, one bit shared at the corners of a 3–4–5 triangle has a price of six, half its perimeter. What could such a price tell us about the cost of building something?
-- **The second ruler.** Which is closer to zero, 3 or 1,024? A ruler based on factors of two reverses the familiar ranking. One simple constraint survives. Every nonzero integer divisible by 1,024 has ordinary magnitude at least 1,024.
-- **The apparent contradiction.** A polynomial could detect a simple relationship such as one number being twice another. Euler’s identity puts π in an exponent. That difference gives the audience a way to understand what algebraic independence means.
-
-The triangle and rulers are examples. The [research guide](RESEARCH.md) supplies the additional mathematical steps, sources and limits, including the separate route to abc. [Andrew Sutherland’s checks](https://math.mit.edu/~drew/schanuel/) concern specific formal statements. The [formal scope notes](https://github.com/openai/math/blob/main/lean/docs/382.md) identify intermediate results outside those challenges. Recheck manuscript versions and independent evidence before scripting and again before release.
+The director can replace every suggested device, from the triangle to the two rulers. The audience should come away understanding how the framework connects the problems and where the explanation stops. Original deductions are welcome when an independent reviewer can verify the premises and reproduce the reasoning.
 
 ## The storytelling references
 
-Before judging creative treatments, the executive producer must **watch and analyze all 11 films below end to end with picture and sound**. Study the five Quanta films for how they connect discoveries across fields and the six 3Blue1Brown films for how they make mathematical reasoning visible. Complete the study once per production and reuse verified observations across all cuts. The questions suggest what to look for. The director decides what to do with the answers.
+The executive producer must **watch and analyze all 11 films end to end with picture and sound** once per production, before formal creative evaluation. Develop ideas while the study is underway. Learn from Quanta’s interdisciplinary storytelling and cinematic craftsmanship and 3Blue1Brown’s visual reasoning and explanatory clarity. The questions below are invitations. Every technique is optional.
 
 | ID | Film | Question to investigate |
 |---|---|---|
@@ -98,123 +85,32 @@ Before judging creative treatments, the executive producer must **watch and anal
 | 3B1B_TRANSFORMERS | 3Blue1Brown · [Transformers, the tech behind LLMs](https://www.youtube.com/watch?v=wjZofJX0v4M) | How do motion and visual continuity help us follow a word as its representation changes? |
 | 3B1B_BITCOIN | 3Blue1Brown · [But how does bitcoin actually work?](https://www.youtube.com/watch?v=bBC-nXj3Ng4) | How does a problem with the simplest version of a system motivate the next design choice? |
 
-**A useful comparison.** Both Quanta and 3Blue1Brown tackle the Riemann hypothesis. Compare the first point in each film where a newcomer could explain the question in their own words. What made that possible? Look for a similar opportunity in the ATG story.
+**A useful comparison.** Both creators tackle the Riemann hypothesis. When could a newcomer first explain the question in their own words in each film? What made that possible?
 
-Copy the [viewing template](tracking/references-template.csv) to `shared/references.csv`. For each film record the actual source, viewer, coverage and at least one revealing moment (HH:MM:SS). Separate additional timestamps with spaces in `timecode`. Describe what was visible and audible at each, why it worked and a principle to adapt or deliberately depart from. Keep the film’s images, wording and sound original.
+In the private copy of the [viewing template](tracking/references-template.csv), record the actual source, viewer, coverage and at least one revealing moment per film. Use space-separated HH:MM:SS positions. Describe what was visible and audible, why it worked and what you might adapt or deliberately change. The creative reviewer independently watches the relevant passages and compares them to the cut.
 
-Use `FULL_AV` only for complete audiovisual viewing. Mark partial or inaccessible coverage honestly. Transcripts, summaries, screenshots and metadata alone never qualify. Try an authorized copy of the same film first. If unavailable, choose a comparable film by the same creator or series that is not already in the study. Keep the ID, update `source` and document the original link, limitation and reason for the substitution in `substitution`. If any entry still lacks full viewing, leave craft open, report the gap and continue independent work. Never invent observations or timestamps.
-
-Before evaluating each cut, the creative reviewer independently watches and listens to the relevant reference passages. Compare equivalent moments in the export and document the decision under [acceptance criteria](ACCEPTANCE.md). The clarity reviewer remains unaware of the reference analysis.
+Use `FULL_AV` only after complete audiovisual viewing. Disclose partial access. Transcripts, summaries, stills and metadata alone never qualify. Try an authorized copy of the same film first. If unavailable, choose a comparable film by the same creator outside the current study. Keep the ID, update `source` and record the original link, limitation and reason in `substitution`. If coverage remains incomplete, keep craft open, report the gap and continue independent work. Never invent observations or timestamps.
 
 Optional background includes Quanta’s films on [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8), [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ). Use original expression and properly licensed assets.
 
-## Nine films, three packages, 27 possible combinations
+## Local checks
 
-Each row changes how the viewer enters the story. Each column changes how the rest of the film develops. Bold cells mark the three lead cuts.
-
-| Opening ↓ / Story → | N1 · News-driven | N2 · Mystery-driven | N3 · Framework-driven |
-|---|---|---|---|
-| O1 · A reported discovery | **O1N1 · A** | O1N2 | O1N3 |
-| O2 · Viewer participation | O2N1 | O2N2 | **O2N3 · B** |
-| O3 · Investigation | O3N1 | **O3N2 · C** | O3N3 |
-
-- **A** uses reporting to explain what changed and how we know.
-- **B** involves the viewer in developing an intuition for the framework.
-- **C** investigates the mystery of a connection across fields.
-
-Each film can carry one of three title and thumbnail packages. **P1** sells a familiar mystery, **P2** promises an unexpected connection and **P3** foregrounds the unified framework. The [creative brief](CREATIVE_BRIEF.md) defines the promises and leaves the titles and artwork open. The [27-row matrix](tracking/matrix.csv) maps each pairing to a master file. Packaging is metadata, so only nine renders are needed.
-
-Keep the evidence and audience promise consistent across films. Make each edit the strongest story it can be. The 27 pairings are options. There is no commitment to publish or test all of them. Preserve identical sections only for a chosen single-variable study. Document other changes and limit conclusions to what the comparison supports.
-
-## How to run the production
-
-In a cloud environment with the repository checked out, use its current project files directly. For a local start, clone the repository and open the directory in Codex. Choose GPT-6.3 Astra with [Persistent mode](https://learn.chatgpt.com/docs/long-running-work) if available. One lead session coordinates [parallel subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) in waves as capacity allows.
-
-```sh
-git clone https://github.com/zwangab91/atg-documentary-lab.git
-cd atg-documentary-lab
-python3 pilot.py plan FULL9
-```
-
-### Persistent Mode starting prompt
-
-Send this once in a single session using the latest `main` checkout. The executive producer delegates the [scientific, clarity and creative reviews](REVIEWERS.md) internally. No attachments or separate sessions are needed.
-
-```text
-Read AGENTS.md and execute FULL9 as executive producer.
-
-Exercise full creative and intellectual autonomy within the mission, acceptance criteria and guardrails.
-
-Coordinate parallel subagents and iterate until the work meets the required standard of excellence.
-
-Resume from verified work where available. Deliver privately.
-
-Create something extraordinary.
-```
-
-Use **FULL3** instead to commission just A, B and C. A later FULL9 run can build from those three. The lead chooses how to organize the team, keeps common evidence current, coordinates production and commissions independent review. The [acceptance criteria](ACCEPTANCE.md) require complete audiovisual exports, timed captions, credits, source and rights records, continuity checks and honest review coverage.
-
-### Private storage and recovery
-
-Use an existing, authorized private location that the owner can access and a subsequent session can reopen. Check capacity and test a small save and restore before relying on it. A checkout of this public repository contains the instructions and templates only. It cannot restore the private films or production state.
-
-Keep `work/`, `shared/`, `deliver/`, `private/` and `PROGRESS.md` recoverable. Record the private location, checkpoints, dependencies, reopen steps and outstanding gaps in the private progress log. Test recovery from the backup, including an editable project and its dependencies. Give the owner retrieval instructions privately. If access or persistence cannot be verified, keep recovery open and continue work that can be safely preserved. Never put private content or credentials in a public commit.
-
-### Local checks
-
-Python 3.9+ runs the inventory and tests. Media inspection uses FFprobe and FFmpeg. The media test needs an FFmpeg build with libx264 and AAC. The utility is read-only. It does not generate films or access a channel.
+Use Python 3.9+ and FFprobe/FFmpeg with libx264 and AAC for media tests. From a local checkout or the cloud environment, the following commands run tests, show the commission and inventory the files.
 
 ```sh
 python3 -m unittest discover -s tests -v
+python3 pilot.py plan FULL9
 python3 pilot.py status FULL9
-# Run after the films and accompanying files have been produced
-python3 pilot.py check FULL9 --decode
 ```
 
-An untouched checkout reports missing deliverables. The final command should fail until production supplies them. The checker validates reference study records, timestamp links, decisions, rights records and technical files. It cannot prove that someone watched a film, authenticate evidence, clear rights, assess the story or verify recovery. See [ACCEPTANCE.md](ACCEPTANCE.md) for the required checks and [RESEARCH.md](RESEARCH.md) for evidence fields.
+See [delivery](DELIVERY.md) before preparing reviews or resuming older work. Only `prepare` writes review drafts. The final check will fail on a fresh checkout because production files and evidence are private. Keep a separate, tested backup.
 
-**Resuming an older project?** Archive the previous private study. Start from the current viewing template and carry forward verified observations only for matching IDs and sources. Retire entries absent from the current list and revisit any comparisons that used them. Complete the study before reassessing existing cuts. Add `CRAFT` alongside `SCIENCE`, `CLARITY` and `VERDICT` in each review and the handoff. Record `SOURCE` and `COMPARE` in each film review and `RECOVERY` in the handoff. Append `clearance` to older rights registers and recheck every asset. Only record positive decisions after review.
+## After private handoff
 
-## What to release and how to learn from it
+**Organic YouTube traffic is the default.** The owner chooses what to publish. The [27 candidate pairings](tracking/matrix.csv) need only nine renders. Select the strongest eligible film before seeing traffic. A separate public upload should reward someone who already watched another version.
 
-**Organic YouTube traffic is the default.** The owner controls the release. Producing nine edits preserves nine options. There is no commitment to publish all nine.
+Use the [experiment plan](EXPERIMENTS.md) to choose among whole-film comparisons, packaging tests and separate releases. Compare like-aged uploads and disclose differences in audience and exposure. Look at first-week reach, retention through the difficult idea, subscribers per 1,000 views and whether viewers can explain the connection a week later. Revisit revenue, total production cost and time at 28 and 90 days.
 
-| Decision | Recommended test | What the evidence supports |
-|---|---|---|
-| Which complete film works best? | If Studio offers comparable long-form cut testing, run A, B and C together under P2. | A comparison of the complete films. Both the opening and the narrative vary. |
-| Does a particular opening help? | Hold N2 and P2 fixed. Compare O1N2, O2N2 and O3N2 with the same body after the handoff. | An opening effect if allocation is randomized and the later content is genuinely identical. |
-| Which title and thumbnail work together? | On one selected film, test P2, P1 and P3 using [Studio’s packaging test](https://support.google.com/youtube/answer/16391400?hl=en). | The better-performing pair on that upload, subject to the platform’s uncertainty. |
-| How did separate public uploads perform? | Compare the same first 24 hours, 7 days and 28 days for each release. | Actual organic outcomes. Exposure, news timing, audience mix and repeat viewing also vary. |
+[Organic-Tracker.html](Organic-Tracker.html) runs locally. Save results as JSON before closing. Keep exports and working copies of [production](tracking/production.csv) and [results](tracking/results.csv) in `private/`. The public files are blank templates.
 
-The [release plan](EXPERIMENTS.md) describes how to choose among available tests. Before viewing any results, select the strongest eligible edit from the full commission. A, B and C are candidates for a specific comparison. Any of the nine can earn the editorial recommendation.
-
-A separate upload should give someone who already saw the film a reason to return. If the differences amount to a new opening on the same body, keep the alternatives private. Another way to study the nine approaches is to rotate them across distinct future stories and repeat the comparison. Topic differences still matter. Paid advertising, a mock feed and simulated viewers are outside this pilot.
-
-### What counts as success
-
-1. **Reach.** Use first-week views for real audience reach. Check the source and volume of impressions before attributing a result to the creative choices.
-2. **Attention.** Compare retention at 30 seconds, the first difficult idea, other significant moments and the ending. Seconds watched per counted impression equals 3,600 times watch hours from those impressions divided by their count.
-3. **Understanding.** The immediate review checks the explanation. The owner can ask real viewers a week later how the story about computers connected to π. Listen for the shared method and its role. A claim that faster matrix multiplication proved something about π reveals a misconception worth fixing. Six-month recall is the ambition.
-4. **Loyalty and economics.** Track subscribers gained per 1,000 views, returning viewers and follow-on watching where available. Compare actual revenue with total production costs and hours across all edits, including unused versions. Revisit at 28 and 90 days.
-
-### Keep observations private
-
-Open [Organic-Tracker.html](Organic-Tracker.html) locally from the clone or download it from GitHub. It is a standalone browser file with manual entry. Save results as JSON before closing, then reopen the JSON to resume. No analytics credentials are required.
-
-Keep [production](tracking/production.csv) and [experiment results](tracking/results.csv) as public templates. Put working copies in an ignored directory, alongside private exports from the tracker. Use the [claim](tracking/claims-template.csv) and [rights](tracking/rights-template.csv) templates for the production records.
-
-```sh
-mkdir -p private shared
-cp -n tracking/production.csv tracking/results.csv private/
-cp -n tracking/claims-template.csv shared/claims.csv
-cp -n tracking/rights-template.csv shared/rights.csv
-cp -n tracking/references-template.csv shared/references.csv
-```
-
-The working folders, rendered films, local progress log and tracker exports are excluded from normal Git staging. Keep a separate private backup. Review staged files before any push.
-
-## After the pilot
-
-Use the English YouTube film as the main edition. A Chinese RedNote carousel could turn the ruler puzzle or Euler’s identity into a sequence of predictions and reveals. A localized full video is another candidate when movement carries the proof intuition. A Substack companion can preserve the sources, worked examples, corrections and links to adjacent questions. Dedicated publications for each channel remain an option.
-
-The next decision depends on evidence. Which approach attracts newcomers, keeps them through the explanation and leaves them able to describe the connection? Repeat a promising finding on a different discovery before making it a channel convention.
+Possible extensions include a Chinese RedNote carousel, a localized full film and a Substack essay with sources, examples and corrections. Test a promising storytelling choice on another discovery before adopting it across a channel.

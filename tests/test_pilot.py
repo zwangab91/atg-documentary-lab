@@ -1,4 +1,6 @@
 import csv
+from contextlib import redirect_stdout
+import io
 import re
 import shutil
 import subprocess
@@ -65,6 +67,42 @@ class ProductionTests(unittest.TestCase):
             bad = {**row, "cut_timecodes":row["cut_timecodes"].replace("O1N1@02:08", ref)}
             self.assertTrue(p.claim_issues([bad], "FULL3"))
 
+    def test_each_claim_location_must_be_valid_even_with_full_coverage(self):
+        row = dict.fromkeys(p.CLAIMS, "fixture")
+        row.update(review_status="PASS", cut_timecodes="O1N1@00:00 O2N3@01:00:00; O3N2@2:08")
+        times = {"O1N1": 128, "O2N3": 3600.5, "O3N2": 129}
+        extra = dict(row, claim_id="second", cut_timecodes=(
+            "O1N1@description, O1N1@captions | P2@title P3@thumbnail, O1N1@00:02:07"))
+        self.assertEqual(p.claim_issues([row, extra], "FULL3", times), [])
+        for ref in ("O1N1@02:08", "O1N1@00:02:08", "O2N3@01:00:01", "O3N2@50:00",
+                    "O4N1@00:10", "P1@02:08", "O3N2@00:60:00", "O1N1@02:08bad"):
+            with self.subTest(ref=ref):
+                bad = dict(extra, cut_timecodes=extra["cut_timecodes"]+", "+ref)
+                errors = p.claim_issues([row, bad], "FULL3", times)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(ref, errors[0])
+
+    def test_audit_checks_claims_after_measuring_all_films(self):
+        names = ["shared/claims.csv"] + [f"deliver/{film}/film.mp4" for film in p.ALL]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=names), \
+             patch.object(p, "read_media", return_value=1500):
+            root = Path(tmp)
+            for name in names:
+                path = root/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+            row = dict.fromkeys(p.CLAIMS, "fixture")
+            for stamp in ("24:59", "25:00", "50:00"):
+                row.update(review_status="PASS", cut_timecodes=", ".join(f+"@"+stamp for f in p.ALL))
+                self.write_rows(root/names[0], row)
+                errors = p.audit("FULL9", root=root)[0]
+                issues = [e for e in errors if "shared/claims.csv" in e]
+                if stamp=="24:59":
+                    self.assertEqual(issues, [])
+                else:
+                    for film in p.ALL:
+                        self.assertTrue(any(f"{film}@{stamp} falls outside" in e for e in issues))
+
     def review_fixture(self, root, name):
         (root/"work").mkdir(exist_ok=True)
         (root/"work/edit.py").write_text("# Test project\n")
@@ -80,57 +118,49 @@ class ProductionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in ("deliver/HANDOFF.md", "deliver/O1N1/review.md"):
-                f = self.review_fixture(root, name)
-                valid = f.read_text()
-                with patch.object(p, "inventory", return_value=[name]):
-                    self.assertEqual(p.audit("FULL3", root=root)[0], [])
-                    for line in valid.splitlines()[1:]:
-                        key = line.split("=")[0]
-                        for replacement in ("", key+"=OPEN", key+"=BLOCKED",
-                                            line+"\n"+line, line+"\n"+key+"=BLOCKED"):
-                            with self.subTest(name=name, key=key, replacement=replacement):
-                                f.write_text(valid.replace(line, replacement))
-                                self.assertTrue(p.audit("FULL3", root=root)[0])
-                    for contradiction in ("Blocked", "Needs revision", "Overall verdict: Blocked"):
-                        with self.subTest(name=name, contradiction=contradiction):
-                            f.write_text(contradiction+"\n"+valid)
-                            self.assertTrue(p.audit("FULL3", root=root)[0])
-                    f.write_text(valid.replace("VERDICT=READY", "VERDICT=NEEDS_REVISION"))
-                    self.assertTrue(p.audit("FULL3", root=root)[0])
-                    f.write_text(valid.split("\n", 1)[1])
-                    self.assertTrue(p.audit("FULL3", root=root)[0])
+                valid = self.review_fixture(root, name).read_text()
+                def verify(text):
+                    p.check_review(text, name.endswith("HANDOFF.md"), root)
+                verify(valid)
+                for line in valid.splitlines()[1:]:
+                    key = line.split("=")[0]
+                    for replacement in ("", key+"=OPEN", key+"=BLOCKED",
+                                        line+"\n"+line, line+"\n"+key+"=BLOCKED"):
+                        with self.subTest(name=name, key=key, replacement=replacement):
+                            with self.assertRaises(ValueError):
+                                verify(valid.replace(line, replacement))
+                for contradiction in ("Blocked", "Needs revision", "Overall verdict: Blocked"):
+                    with self.assertRaises(ValueError):
+                        verify(contradiction+"\n"+valid)
+                with self.assertRaises(ValueError):
+                    verify(valid.replace("VERDICT=READY", "VERDICT=NEEDS_REVISION"))
+                with self.assertRaises(ValueError):
+                    verify(valid.split("\n", 1)[1])
 
     def test_cut_comparison_needs_known_reference_and_both_times(self):
-        name = "deliver/O1N1/review.md"
-        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=[name]):
+        with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            f = self.review_fixture(root, name)
-            valid = f.read_text()
+            valid = self.review_fixture(root, "deliver/O1N1/review.md").read_text()
             for ref in p.reference_sources():
                 with self.subTest(reference=ref):
-                    f.write_text(valid.replace("QUANTA", ref))
-                    self.assertEqual(p.audit("FULL3", root=root)[0], [])
+                    p.check_review(valid.replace("QUANTA", ref), False, root)
             for comparison in ("3B1B@00:01:00 CUT@00:02:08", "OTHER@00:01:00 CUT@00:02:08",
-                               "QUANTA@00:60:00 CUT@00:02:08",
-                               "QUANTA@00:01:00 CUT@00:02:99", "QUANTA@00:01:00", "CUT@00:02:08"):
-                with self.subTest(comparison=comparison):
-                    f.write_text(valid.replace("QUANTA@00:01:00 CUT@00:02:08", comparison))
-                    self.assertTrue(p.audit("FULL3", root=root)[0])
+                               "QUANTA@00:60:00 CUT@00:02:08", "QUANTA@00:01:00 CUT@00:02:99",
+                               "QUANTA@00:01:00", "CUT@00:02:08"):
+                with self.subTest(comparison=comparison), self.assertRaises(ValueError):
+                    p.check_review(valid.replace("QUANTA@00:01:00 CUT@00:02:08", comparison), False, root)
 
     def test_source_must_be_a_private_editable_file(self):
-        name = "deliver/O1N1/review.md"
-        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=[name]):
+        with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            f = self.review_fixture(root, name)
-            valid = f.read_text()
+            valid = self.review_fixture(root, "deliver/O1N1/review.md").read_text()
             (root/"work/empty.py").touch()
             (root/"work/render.mp4").write_bytes(b"export")
             (root/"elsewhere.py").write_text("# Untracked source outside work\n")
             for source in ("work/missing.py", "work/empty.py", "work/../elsewhere.py",
                            "work/render.mp4", "work/", str(root/"work/edit.py")):
-                with self.subTest(source=source):
-                    f.write_text(valid.replace("work/edit.py", source))
-                    self.assertTrue(p.audit("FULL9", root=root)[0])
+                with self.subTest(source=source), self.assertRaises(ValueError):
+                    p.check_review(valid.replace("work/edit.py", source), False, root)
 
     def write_rows(self, path, row, *others):
         with path.open("w", newline="", encoding="utf-8-sig") as stream:
@@ -248,48 +278,147 @@ class ProductionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.private_file(root, "work/link.py", ("work",))
 
+    def production_fixture(self, root, mode):
+        refs = ", ".join(f+"@02:08" for f in p.MODES[mode])
+        for name in p.inventory(mode):
+            f = root/name
+            f.parent.mkdir(parents=True, exist_ok=True)
+            if f.name in ("HANDOFF.md", "review.md"):
+                continue
+            if f.name=="rights.csv":
+                self.write_rows(f, self.rights_fixture(root, refs))
+            elif f.name=="references.csv":
+                self.write_rows(f, *self.reference_fixture())
+            elif f.name=="claims.csv":
+                row = dict.fromkeys(p.CLAIMS, "fixture")
+                row.update(review_status="PASS", cut_timecodes=refs)
+                self.write_rows(f, row)
+            elif f.suffix==".srt":
+                f.write_text("1\n00:00:00,000 --> 00:00:02,010\nThe two rulers.\n")
+            else:
+                f.write_text("Fixture for "+name)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(p.prepare(mode, root), [])
+        self.assertTrue(p.audit(mode, root=root)[0])
+        for name in p.inventory(mode):
+            f = root/name
+            if f.name in ("HANDOFF.md", "review.md"):
+                version = f.read_text().split("SCIENCE=")[0]
+                self.review_fixture(root, name)
+                f.write_text(version+f.read_text())
+        self.assertEqual(p.audit(mode, root=root)[0], [])
+
+    @staticmethod
+    def simulated_media(path, decode):
+        return 1500 if path.suffix==".mp4" else None
+
     def test_shared_edit_is_valid_for_both_modes_until_removed(self):
         for mode, cuts in p.MODES.items():
-            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp, \
+                 patch.object(p, "read_media", self.simulated_media):
                 root = Path(tmp)
-                refs = ", ".join(f+"@02:08" for f in cuts)
-                for name in p.inventory(mode):
-                    f = root/name
-                    f.parent.mkdir(parents=True, exist_ok=True)
-                    if f.name in ("HANDOFF.md", "review.md"):
-                        self.review_fixture(root, name)
-                    elif f.name=="rights.csv":
-                        self.write_rows(f, self.rights_fixture(root, refs))
-                    elif f.name=="references.csv":
-                        self.write_rows(f, *self.reference_fixture())
-                    elif f.name=="claims.csv":
-                        row = dict.fromkeys(p.CLAIMS, "fixture")
-                        row.update(review_status="PASS", cut_timecodes=refs)
-                        self.write_rows(f, row)
-                    elif f.suffix==".srt":
-                        f.write_text("1\n00:00:00,000 --> 00:00:02,010\nThe two rulers.\n")
-                    else:
-                        f.write_text("Fixture for "+name)
-                with patch.object(p, "read_media", side_effect=lambda f, _: 1500 if f.suffix==".mp4" else None):
-                    self.assertEqual(p.audit(mode, root=root)[0], [])
-                    (root/"work/edit.py").unlink()
-                    errors = p.audit(mode, root=root)[0]
-                    for cut in cuts:
-                        self.assertTrue(any("deliver/"+cut+"/review.md" in s for s in errors), errors)
+                self.production_fixture(root, mode)
+                (root/"work/edit.py").unlink()
+                errors = p.audit(mode, root=root)[0]
+                for cut in cuts:
+                    self.assertTrue(any("deliver/"+cut+"/review.md" in s for s in errors), errors)
 
-    def test_runtime_is_advisory(self):
+    def test_changes_invalidate_only_affected_approvals(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "read_media", self.simulated_media):
+            root = Path(tmp)
+            self.production_fixture(root, "FULL9")
+            for name in (*p.film_files("O1N1"), *(f for pkg in p.PACKAGES for f in p.package_files(pkg))):
+                with self.subTest(file=name):
+                    f = root/name
+                    original = f.read_bytes()
+                    f.write_bytes(original[:-1]+b"X")
+                    issues = p.audit("FULL9", root=root)[0]
+                    self.assertTrue(any("HANDOFF.md" in e and "stale" in e for e in issues), issues)
+                    affected = [s.split("/")[1] for s in issues if "/review.md" in s and "stale" in s]
+                    self.assertEqual(affected, ["O1N1"] if "/O1N1/" in name else [])
+                    f.write_bytes(original)
+            self.assertEqual(p.audit("FULL9", root=root)[0], [])
+            for name in ("deliver/O1N1/review.md", "deliver/HANDOFF.md"):
+                f = root/name
+                original = f.read_text()
+                version = original.splitlines()[0]
+                for bad in ("", version+"\n"+version):
+                    f.write_text(original.replace(version, bad))
+                    self.assertTrue(p.audit("FULL9", root=root)[0])
+                f.write_text(original)
+
+    def test_prepare_preserves_unchanged_work_and_archives_superseded_review(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "read_media", self.simulated_media), \
+             redirect_stdout(io.StringIO()):
+            root = Path(tmp)
+            self.production_fixture(root, "FULL3")
+            cut = root/"deliver/O1N1/review.md"
+            other = root/"deliver/O2N3/review.md"
+            prior, untouched = cut.read_bytes(), other.read_bytes()
+            self.assertEqual(p.prepare("FULL3", root), [])
+            self.assertEqual(p.audit("FULL3", root=root)[0], [])
+            self.assertFalse(list(root.rglob("*-previous-*.md")))
+            (cut.parent/"film.mp4").write_bytes(b"new master")
+            self.assertEqual(p.prepare("FULL3", root), [])
+            self.assertIn("VERDICT=OPEN", cut.read_text())
+            self.assertIn("VERDICT=OPEN", (root/"deliver/HANDOFF.md").read_text())
+            self.assertEqual(other.read_bytes(), untouched)
+            self.assertIn(prior, [f.read_bytes() for f in root.rglob("*-previous-*.md")])
+            self.assertTrue(p.audit("FULL3", root=root)[0])
+
+    def test_prepare_reuses_exact_cuts_across_modes_and_blocks_redirected_writes(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "read_media", self.simulated_media), \
+             redirect_stdout(io.StringIO()):
+            root = Path(tmp)
+            self.production_fixture(root, "FULL9")
+            film = root/"deliver/O1N1/review.md"
+            prior = film.read_bytes()
+            self.assertEqual(p.prepare("FULL3", root), [])
+            self.assertEqual(film.read_bytes(), prior)
+            self.assertIn("VERDICT=OPEN", (root/"deliver/HANDOFF.md").read_text())
+            external = root/"elsewhere.md"
+            external.write_bytes(prior)
+            film.unlink()
+            film.symlink_to(external)
+            self.assertTrue(p.prepare("FULL9", root))
+            self.assertEqual(external.read_bytes(), prior)
+
+    def test_edit_during_decode_invalidates_the_check(self):
         with tempfile.TemporaryDirectory() as tmp:
-            name = "deliver/O2N3/film.mp4"
-            path = Path(tmp)/name
-            path.parent.mkdir(parents=True)
-            path.write_bytes(b"test fixture")
-            for minutes in (14, 15, 25, 32):
-                with patch.object(p, "inventory", return_value=[name]), \
-                     patch.object(p, "read_media", return_value=minutes*60):
-                    errors, notes, times = p.audit("FULL3", root=Path(tmp))
-                self.assertFalse(errors)
-                self.assertEqual(bool(notes), minutes != 25)
-                self.assertEqual(times["O2N3"], minutes*60)
+            root = Path(tmp)
+            with patch.object(p, "read_media", self.simulated_media):
+                self.production_fixture(root, "FULL9")
+            def concurrent_edit(path, decode):
+                if path.parent.name == p.ALL[-1] and decode:
+                    (root/"deliver/packages/P1/title.txt").write_text("Changed while decoding")
+                return self.simulated_media(path, decode)
+            with patch.object(p, "read_media", concurrent_edit):
+                errors = p.audit("FULL9", decode=True, root=root)[0]
+                self.assertTrue(any("P1/title.txt" in e and "changed during" in e for e in errors), errors)
+
+    def test_missing_input_never_grants_or_erases_approval(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "read_media", self.simulated_media), \
+             redirect_stdout(io.StringIO()):
+            root = Path(tmp)
+            self.production_fixture(root, "FULL3")
+            handoff = root/"deliver/HANDOFF.md"
+            before = handoff.read_bytes()
+            (root/"deliver/packages/P3/title.txt").unlink()
+            self.assertIn("P3/title.txt", p.prepare("FULL3", root)[0])
+            self.assertEqual(handoff.read_bytes(), before)
+            self.assertTrue(p.audit("FULL3", root=root)[0])
+
+    def test_no_runtime_target_or_spread_warning(self):
+        names = ["deliver/"+film+"/film.mp4" for film in p.TRIO]
+        seconds = [14*60, 25*60, 38*60]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "inventory", return_value=names), \
+             patch.object(p, "read_media", side_effect=seconds):
+            root = Path(tmp)
+            for name in names:
+                path=root/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+            self.assertEqual(p.audit("FULL3", root=root), ([], [], dict(zip(p.TRIO, seconds))))
 
     def test_production_labels(self):
         prod = self.read("production.csv")[1:]

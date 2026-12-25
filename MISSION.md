@@ -1,21 +1,19 @@
 # What will a viewer tell a friend?
 
-A computer scientist wants to know how much work it takes to multiply matrices. A number theorist wonders whether π and e share a hidden relationship. Can a recipe using fractions, addition, subtraction and multiplication yield exactly zero for this pair without doing so for every pair? **Why would the same geometry appear in both investigations?**
+What could the cost of multiplying matrices have to do with π? One researcher asks how much work a computer must do. Another wonders whether π and e share a hidden relationship. How did a geometric idea from one investigation become useful in the other?
 
-Make a standalone documentary that someone with no background in mathematics would choose to finish, share and remember six months later. Give them a reason to care about the news today and the pleasure of discovering a connection they can explain for themselves. That experience should earn their trust and bring them back for the next discovery.
+That is one way into the story. Find the question that makes a newcomer care about the recent discoveries. Give them just enough history and intuition to experience the connection for themselves.
 
-## The connection worth remembering
+## The discovery at the heart of every cut
 
-- Geometry gives researchers a way to measure the cost of sharing information. That helps them study how much work a computation requires.
+- Euclidean tensor geometry puts a mathematical price on sharing information. Researchers use this to study the cost of computation.
 - Arithmetic tensor geometry extends the idea to account for divisibility alongside ordinary size.
-- Further results about integrals help connect that geometry to questions about π and e. The two investigations share a method. The matrix multiplication result alone cannot establish a conclusion about π and e.
+- Further results about integrals connect this geometry to questions about π and e. The investigations share a method. The matrix multiplication result alone cannot establish a conclusion about π and e.
 
-Help viewers see what the shared idea makes possible in each field. Let them distinguish what researchers announced, which statements independent checks covered and which steps the film actually demonstrates. Explain what changes if the claims hold and where uncertainty remains.
+Make the framework understandable as a whole. Show how the shared idea changes what researchers can ask or conclude in each field. Distinguish what was announced, what independent checks covered and what viewers actually saw demonstrated. Explain the stakes and the uncertainty.
 
 ## The Feynman standard
 
-Assume curiosity and zero prior subject knowledge. Even π or a matrix may be unfamiliar. Explain every idea, symbol and term needed to follow the argument in everyday language. Give background only when it helps unlock the next insight. Preserve the conditions that make the explanation true.
+Assume curiosity and zero prior subject knowledge. Even π or a matrix may be unfamiliar. Give each essential idea a meaning and a purpose in everyday language. Keep the conditions that make the explanation true.
 
-Immediately after watching, could a newcomer explain the connection in their own words, reason through a simple new case and say where the explanation stops? Use the [independent review](ACCEPTANCE.md) to test that now. The owner can ask real viewers again a week later. Six-month recall is the ambition.
-
-Each [experimental treatment](CREATIVE_BRIEF.md) should be the best film it can be. The experiment helps us learn which storytelling choices serve that audience.
+Could a newcomer explain the connection in their own words, use it in a new case and say where the explanation stops? Test that immediately through [independent review](REVIEWERS.md). A week later the owner can ask real viewers. Six-month recall is the ambition.

@@ -41,7 +41,7 @@ The decisive fact is even simpler. A nonzero integer divisible by 1,024 must hav
 
 ### 3 • What ATG adds
 
-The arithmetic manuscript allows two error terms, one small under the ordinary Euclidean norm and a second highly divisible by two. **Those are distinct pieces of error.** The paper still obtains a geometric lower bound in an asymptotic regime. For a binary shared index at three planar sites the familiar half-perimeter factor reappears. Here is the point of keeping the same picture throughout.
+The arithmetic manuscript allows two error terms, one small under the ordinary Euclidean norm and a second highly divisible by two. **Those are distinct pieces of error.** The paper still obtains a geometric lower bound in an asymptotic regime. For a binary shared index at three planar sites the familiar half-perimeter factor reappears. A repeated picture could help viewers recognize the shared factor.
 
 For an expert review, check the exact hypotheses, size limits and normalizations in the paper before animating a quantitative claim. The integer example motivates the challenge. It cannot by itself prove uniform bounds as the tensors grow.
 
@@ -78,7 +78,7 @@ Copy [the claim template](tracking/claims-template.csv) to `shared/claims.csv`. 
 | `claim_id`, `wording` | A unique identifier and the assertion the audience will take away. Split a compound claim if its parts require different evidence. |
 | `source_url`, `section_or_theorem`, `version_or_date` | Cite the source, location and version of the factual premise. For a conclusion drawn from multiple sources, identify the supporting premises and their locators in the review. For original evidence, provide a traceable private source reference. |
 | `verified_on`, `status`, `limits` | Date actually checked, kind of claim, assumptions and limits. Examples include a report, an independently checked formal statement, a deduction, an interpretation or a hypothesis. |
-| `cut_timecodes` | Identify the film and location for each use, such as `O1N1@02:08`, `O3N2@description` or `P2@thumbnail`. Use the exact uppercase IDs. Include timestamps in every film where the claim appears. |
+| `cut_timecodes` | Separate uses with commas. Use an exact ID and MM:SS or HH:MM:SS within that film, e.g. `O1N1@02:08`. Also mark uses such as `O3N2@description`, `O3N2@captions`, `P2@title` or `P2@thumbnail`. Include a timestamp in every film where the claim appears. |
 | `review_status`, `review_evidence` | Use OPEN until reviewed, BLOCKED if disputed or unsupported as presented, and PASS only after checking the exact presentation. Record what was verified and how, or link to the relevant evidence in the private review. |
 
 A PASS certifies the reviewer's judgment about the accuracy of the presentation. A carefully attributed report can pass even when the underlying mathematics is still under discussion. Keep removed material and its correction history in the private review, outside the active release register. Reopen affected rows if any wording, imagery or sources change. The release check expects all active rows in the submitted register to pass and all requested films to have timestamped evidence.

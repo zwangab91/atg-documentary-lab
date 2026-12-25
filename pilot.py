@@ -1,4 +1,4 @@
-"""Read-only production inventory. Run in the project with Python 3.9+."""
+"""Private delivery checks. Only prepare writes review drafts. Requires Python 3.9+."""
 import argparse
 import csv
 import hashlib
@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
 OPENINGS = {"O1": "Reported discovery", "O2": "Viewer participation", "O3": "Investigation"}
@@ -35,15 +36,21 @@ def matrix():
                    "ABC"[TRIO.index(film)] if film in TRIO and p=="P2" else "",
                    "deliver/"+film+"/film.mp4", "deliver/packages/"+p)
 
+def film_files(film):
+    return tuple(f"deliver/{film}/{s}" for s in ("film.mp4", "en.srt", "description.md"))
+
+def package_files(package):
+    return tuple(f"deliver/packages/{package}/{s}" for s in ("title.txt", "thumbnail.jpg"))
+
 def inventory(mode):
     yield from ("shared/brief.md", "shared/claims.csv", "shared/rights.csv", "shared/references.csv",
-                "deliver/HANDOFF.md", "PROGRESS.md")
+                "PROGRESS.md")
     for name in PACKAGES:
-        for suffix in ("title.txt", "thumbnail.jpg"):
-            yield "deliver/packages/"+name+"/"+suffix
+        yield from package_files(name)
     for name in MODES[mode]:
-        for suffix in ("film.mp4", "en.srt", "description.md", "review.md"):
-            yield "deliver/"+name+"/"+suffix
+        yield from film_files(name)
+        yield f"deliver/{name}/review.md"
+    yield "deliver/HANDOFF.md"
 
 def timing(srt):
     blocks = re.split(r"\n\s*\n", srt.lstrip("\ufeff").strip().replace("\r\n","\n"))
@@ -110,8 +117,8 @@ def read_media(path, decode):
             raise ValueError("decode failed "+p.stderr[:200])
     return duration
 
-def claim_issues(rows, mode):
-    """Check review records, not the truth of the claims."""
+def claim_issues(rows, mode, durations=None):
+    """Check each claim location against the available film durations."""
     issues, identifiers, covered = [], set(), set()
     for line, row in enumerate(rows, 2):
         fields = {key: (row.get(key) or "").strip() for key in CLAIMS}
@@ -127,9 +134,22 @@ def claim_issues(rows, mode):
         identifiers.add(key)
         if fields["review_status"] != "PASS":
             issues.append(f"{label} {key} needs scientific review (expected PASS)")
-        covered.update(re.findall(
-            r"\b(O[1-3]N[1-3])@(?:\d{1,2}:)?[0-5]?\d:[0-5]\d\b(?!:\d)",
-            fields["cut_timecodes"]))
+        locations = re.split(r"[\s,;|]+", fields["cut_timecodes"].strip(" ,;|\n\t"))
+        for location in locations:
+            target, _, value = location.partition("@")
+            if target in PACKAGES and value in ("title", "thumbnail"):
+                continue
+            if target in ALL and value in ("description", "captions"):
+                continue
+            stamp = re.fullmatch(r"(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)", value)
+            if target not in ALL or not stamp:
+                issues.append(f"{label} {key} invalid claim location {location!r}")
+                continue
+            h, m, s = map(int, stamp.groups("0"))
+            if durations and target in durations and h*3600 + m*60 + s >= durations[target]:
+                issues.append(f"{label} {key} {location} falls outside the film")
+                continue
+            covered.add(target)
     for film in MODES[mode]:
         if film not in covered:
             issues.append(f"no timestamped claim for {film}")
@@ -202,9 +222,68 @@ def reference_study(rows):
         raise ValueError("missing viewing records for " + ", ".join(sorted(missing)))
     return times
 
-def check_review(data, handoff, root, study=None, duration=None):
+def review_metadata(mode, film, digests, times):
+    """A cut survives a change of scope. The joint decision covers all selected pairings."""
+    def fingerprint(paths):
+        entries = [(name, digests[name]) for name in paths]
+        return hashlib.sha256(json.dumps(entries).encode()).hexdigest()
+
+    if film:
+        files = film_files(film)
+        return {"VERSION": fingerprint(files), "MASTER_SHA256": digests[files[0]],
+                "SECONDS": f"{times[film]:.6f}"}
+    return {"VERSION": fingerprint(name for cut in MODES[mode] for name in film_files(cut)),
+            **{p+"_SHA256": fingerprint(package_files(p)) for p in PACKAGES}}
+
+def open_review(root, name, metadata):
+    """Preserve current work, including superseded reviews. Never grant approval."""
+    path = root/name
+    if path.is_symlink() or path.parent.resolve() != root.resolve()/Path(name).parent:
+        raise ValueError("review drafts require a local, non-symlinked delivery path")
+    old = path.read_bytes() if path.exists() else b""
+    if old:
+        lines = old.decode("utf-8-sig").splitlines()
+        if all(lines.count(f"{k}={v}") == 1 for k, v in metadata.items()):
+            return "unchanged"
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.stem+"-previous-",
+                                         suffix=".md", delete=False) as backup:
+            backup.write(old)
+    fields = dict(metadata, SCIENCE="OPEN", CLARITY="OPEN", CRAFT="OPEN", VERDICT="OPEN")
+    if path.name == "HANDOFF.md":
+        fields["RECOVERY"] = "OPEN"
+    else:
+        fields.update(SOURCE="", COMPARE="")
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as draft:
+        draft.write("".join(f"{k}={v}\n" for k, v in fields.items()).encode())
+    Path(draft.name).replace(path)
+    return "reopened" if old else "created"
+
+def prepare(mode, root=ROOT):
+    """Prepare each available cut independently, then the shared package review."""
+    digests, times, problems = {}, {}, []
+    for film in (*MODES[mode], None):
+        name = f"deliver/{film}/review.md" if film else "deliver/HANDOFF.md"
+        if not film and problems:
+            break
+        item = name
+        try:
+            inputs = film_files(film) if film else [f for p in PACKAGES for f in package_files(p)]
+            for item in inputs:
+                path = private_file(root, item, ("deliver",))
+                digests[item] = hash_file(path)
+                if item.endswith(".mp4"):
+                    times[film] = read_media(path, False)
+            item = name
+            state = open_review(root, name, review_metadata(mode, film, digests, times))
+            print(state, name)
+        except (OSError, ValueError, TypeError, KeyError) as e:
+            problems.append(f"{item} — {e}")
+    return problems
+
+def check_review(data, handoff, root, study=None, duration=None, metadata=None):
     """Validate current decision lines and references, without grading creative work."""
     expected = {"SCIENCE": "PASS", "CLARITY": "PASS", "CRAFT": "PASS", "VERDICT": "READY"}
+    expected.update(metadata or {})
     if handoff:
         expected["RECOVERY"] = "VERIFIED"
     else:
@@ -230,6 +309,8 @@ def check_review(data, handoff, root, study=None, duration=None):
         evidence.append(line)
     for key, required in expected.items():
         if required is not None and fields.get(key) != required:
+            if metadata and key in metadata:
+                raise ValueError(f"missing or stale {key}. Run prepare and recheck affected decisions")
             raise ValueError(f"expected {key}={required} after review")
     if not evidence:
         raise ValueError("review needs evidence beyond decision lines")
@@ -252,29 +333,31 @@ def check_review(data, handoff, root, study=None, duration=None):
         if source.suffix.lower() in {".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"}:
             raise ValueError("SOURCE must point to an editable project or build script")
 
-def duration_notes(name, seconds):
-    """Runtime is a planning aid. A reviewer assesses whether the film is complete."""
-    if 22*60 <= seconds <= 28*60:
-        return []
-    return [f"{name} outside the usual 22–28 min. Review completeness and pacing."]
+def file_state(path):
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
 def audit(mode, decode=False, root=ROOT):
     problems, notes, times, seen = [], [], {}, {}
+    digests, states = {}, {}
     study = None
+    claims = None
     for name in inventory(mode):
         f = root/name
         try:
             if not f.is_file() or f.stat().st_size==0:
                 raise ValueError("missing or empty")
+            states[name] = file_state(f)
+            if f.name in ("film.mp4", "en.srt", "description.md", "title.txt", "thumbnail.jpg"):
+                digests[name] = hash_file(f)
             if f.suffix in (".jpg",".mp4"):
                 d = read_media(f,decode)
-                digest = hash_file(f)
+                digest = digests[name]
                 if digest in seen:
                     raise ValueError("byte-identical to "+seen[digest])
                 seen[digest]=name
                 if d is not None:
                     times[f.parent.name]=d
-                    notes.extend(duration_notes(name, d))
             elif f.suffix == ".srt":
                 count, stop = timing(f.read_text(encoding="utf-8-sig"))
                 runtime = times.get(f.parent.name)
@@ -292,7 +375,7 @@ def audit(mode, decode=False, root=ROOT):
                 if not rows or not any(any((v or "").strip() for v in r.values() if isinstance(v,str)) for r in rows):
                     raise ValueError("empty register")
                 if f.name=="claims.csv":
-                    problems.extend(name+" — "+issue for issue in claim_issues(rows, mode))
+                    claims = rows
                 elif f.name=="rights.csv":
                     problems.extend(name+" — "+issue for issue in rights_issues(rows, root))
                 elif f.name=="references.csv":
@@ -302,7 +385,12 @@ def audit(mode, decode=False, root=ROOT):
                 if not data:
                     raise ValueError("empty text")
                 if f.name in ("review.md", "HANDOFF.md"):
-                    check_review(data, f.name=="HANDOFF.md", root, study, times.get(f.parent.name))
+                    film = f.parent.name if f.name=="review.md" else None
+                    try:
+                        metadata = review_metadata(mode, film, digests, times)
+                    except KeyError as exc:
+                        raise ValueError(f"cannot verify version without {exc}") from exc
+                    check_review(data, film is None, root, study, times.get(film), metadata)
                 if f.name=="title.txt":
                     if len(data)>100 or "\n" in data:
                         raise ValueError("expected one title up to 100 characters")
@@ -312,13 +400,22 @@ def audit(mode, decode=False, root=ROOT):
                     seen[key]=name
         except (OSError,ValueError,TypeError,KeyError,csv.Error) as e:
             problems.append(name+" — "+str(e))
-    if times and max(times.values())-min(times.values())>120:
-        notes.append("Duration spread exceeds two minutes. Document comparability.")
+    # Inventory lists the claims register before the exported films.
+    if claims is not None:
+        problems.extend("shared/claims.csv — "+issue for issue in claim_issues(claims, mode, times))
+    # Another editor can replace an already checked file during a long decode.
+    for name, previous in states.items():
+        try:
+            if file_state(root/name) == previous:
+                continue
+        except OSError:
+            pass
+        problems.append(name+" — changed during the check. Recheck a stable copy")
     return problems,notes,times
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("plan","status","check"))
+    p.add_argument("action",choices=("plan","status","prepare","check"))
     p.add_argument("mode",choices=tuple(MODES))
     p.add_argument("--decode",action="store_true",help="Fully decode media in check mode")
     a=p.parse_args()
@@ -330,6 +427,10 @@ def main():
         print("Optional whole-film comparison under P2:",", ".join(TRIO))
         print(len(MODES[a.mode])*3,"possible film–package pairs. No upload or test started.")
         return 0
+    if a.action=="prepare":
+        problems = prepare(a.mode)
+        for error in problems: print("PENDING", error)
+        return int(bool(problems))
     if a.action=="status":
         paths=list(inventory(a.mode))
         missing=[x for x in paths if not (ROOT/x).is_file() or not (ROOT/x).stat().st_size]
@@ -341,7 +442,7 @@ def main():
     for x in notes: print("REVIEW",x)
     for x in failures: print("FAIL",x)
     if failures: return 1
-    print("Files and review records passed. Actual viewing, science, clarity and craft require independent review. See ACCEPTANCE.md.")
+    print("Files and review records passed. Independent judgments and recovery still require evidence. See DELIVERY.md.")
     return 0
 
 if __name__=="__main__":
