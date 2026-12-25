@@ -22,7 +22,7 @@ Arrange one fresh full viewing per cut. Use a separate context with no inherited
 >
 > Try the idea in a simple new case. Identify the moments that enabled each step. Did the film keep its promise? Give timestamps, likely misconceptions and the smallest repair for each gap. Disclose any prior exposure that helped you.
 
-Then compare the recorded account with the Feynman standard and the mission. Repeat compromised reviews in a fresh context. Request another fresh viewing when a revision, different promise or unresolved issue could materially affect understanding.
+Only then compare the recorded account with the [Feynman standard](ACCEPTANCE.md) and the [intended viewer experience](CREATIVE_BRIEF.md). Repeat compromised reviews in a fresh context. Request another fresh viewing when a revision, different promise or unresolved issue could materially affect understanding.
 
 ## Creative reviewer
 
@@ -38,4 +38,4 @@ Supply reference links and timecodes without the producer’s interpretation. Us
 
 Have the reviewers check every intended film and package pairing separately for accuracy, clarity, visual craft, phone legibility and whether the film fulfills its promise. These checks can use the completed screenings.
 
-Compare each cut with its closest alternative. Can a viewer distinguish the opening and what sustains the story? Revise interchangeable cuts. Reopen affected decisions after changes and obtain independent rechecks. Recommend the strongest eligible film across the commission and explain the decisive advantage over its closest rival.
+Use the [lasting understanding questions](ACCEPTANCE.md) to weigh each cut’s contribution to the [channel mission](MISSION.md). Compare it with its closest alternative. Can a viewer distinguish the opening and what sustains the story? Revise interchangeable cuts. Reopen affected decisions after changes and obtain independent rechecks. Recommend the strongest eligible film across the commission and explain the decisive advantage over its closest rival.

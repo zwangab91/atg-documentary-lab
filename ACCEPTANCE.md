@@ -1,26 +1,37 @@
 # What makes a film extraordinary?
 
-Judge the actual exports and their packaging. **Science, clarity and cinematic craft each have independent veto power.** Use the [reviewer prompts](REVIEWERS.md) and record decisions under [private delivery](DELIVERY.md). The director chooses how to meet the standard. No required scene, aesthetic, runtime or numerical score.
+Judge the exports and packaging. **Science, clarity and cinematic craft each have independent veto power.** Use [independent reviewers](REVIEWERS.md) and [record decisions privately](DELIVERY.md). No prescribed scene, aesthetic, runtime or numerical score.
 
 ## Would a stranger choose to watch it?
 
-Aim to equal or exceed Quanta’s scientific storytelling, interdisciplinary synthesis and cinematic craftsmanship, and 3Blue1Brown’s explanatory clarity, mathematical intuition and visual reasoning. Develop an original identity. A departure that serves the viewer better is a success.
+Aim to equal or exceed Quanta’s scientific storytelling, interdisciplinary synthesis and cinematic craftsmanship, and 3Blue1Brown’s explanatory clarity, mathematical intuition and visual reasoning. Reward an original approach that serves viewers better.
 
-- **Curiosity.** What makes the promise irresistible and honest? Does it sustain interest through the hardest idea? Where would a stranger leave?
-- **Discovery.** When can the viewer anticipate something for themselves? What makes them see a second problem differently? Does the resolution repay the opening promise?
+- **Curiosity.** Is the promise irresistible and honest? Does interest survive the hardest idea? Where might viewers leave?
+- **Discovery.** What can viewers anticipate for themselves? Does the resolution repay the opening promise?
 - **Originality.** What could only this treatment contribute? Which moment would someone share with a friend?
 
-Require revision if curiosity, genuine discovery or payoff is missing. A dull, generic or interchangeable film needs work even when every fact is correct.
+Revise dull or interchangeable films and any cut lacking curiosity, genuine discovery or payoff.
+
+## Does the film build lasting understanding?
+
+Judge the film against the [channel mission](MISSION.md). There is no quota for connections.
+
+- Why would a first-time viewer care enough to watch?
+- Where does this discovery fit in a larger field or story?
+- What familiar idea or earlier discovery can the viewer now see differently?
+- Why does the result matter, and what does it make possible?
+- What might someone still remember six months later?
+- What would earn their trust and make them seek out the next film?
 
 ## Does the filmmaking carry the idea?
 
-Demand exceptional art direction and seamless integration of picture and sound. A single precisely composed drawing can be visually sophisticated.
+Demand exceptional art direction and seamless audiovisual integration. A single well-composed drawing can be visually sophisticated.
 
 - **Composition.** Do framing, scale, color, contrast and typography guide the eye to the decisive detail, even on a phone? Is the visual identity coherent?
 - **Animation and continuity.** Can a viewer track what changes and what stays fixed? Check timing, stable labels, readable pauses and continuity across edits. Repair jitter, unexplained jumps and misleading transformations.
 - **Editing and sound.** Do image, voice, sound design and silence work together? Give viewers time to predict, notice and understand. Resolve competing cues and abrupt joins.
 
-Neither animation nor music is mandatory. Compare equivalent moments in the finished cut and a [reference](README.md) at normal speed. Use timestamps to explain the effect. Address the largest gap, revise while meaningful improvements remain achievable and recheck every material weakness.
+Animation and music are optional. Compare equivalent moments in the cut and a [reference](README.md) at normal speed. Cite timestamps, explain the effect, revise while meaningful improvements remain and recheck every material weakness.
 
 ## Is it scientifically trustworthy?
 
@@ -39,4 +50,4 @@ Never fabricate evidence, quotations, dialogue, reactions, sources, audience dat
 
 Assume zero prior subject knowledge. Allow no unexplained jargon. Explain each essential term, symbol, axis and visual cue by first use. Build from simple parts and show how they interact. Cut detours. Preserve the conditions that make the account true. Show where a demonstration ends and further results are taken on trust.
 
-Only after the unaided account is recorded, compare it with the [mission](MISSION.md). Could the viewer explain the stakes, how a measure of shared information helps, what divisibility adds and one step connecting the geometry to π? Could they reason through a new example and say what remains uncertain? Locate where the film taught each step. A hidden prerequisite or misconception requires revision.
+Compare the recorded unaided explanation with the [intended viewer experience](CREATIVE_BRIEF.md). Can the reviewer apply the idea to a new case and describe its limits? Locate where the film taught each step. Revise the film if it assumes prior knowledge or leaves a misconception.

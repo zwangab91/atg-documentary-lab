@@ -1,8 +1,30 @@
-# Nine ways into one story
+# Arithmetic tensor geometry · Nine ways into one story
 
-Make exceptional, standalone English documentaries. Keep the [viewer promise](MISSION.md), scientific scope, evidence cutoff, factual conclusions and [standards](ACCEPTANCE.md) consistent. Choose the strongest creative approach for each assignment. About 25 minutes is a planning estimate. Use the time the story earns.
+## The intellectual opportunity
 
-## What draws someone in?
+What could the cost of multiplying matrices have to do with π? The [recent research](RESEARCH.md) shows how a geometric idea used to study computation found a second use in number theory.
+
+Choose your own way in. What makes a newcomer care about this news?
+
+## The central discovery
+
+- Euclidean tensor geometry puts a mathematical price on sharing information. Researchers use this to study the cost of computation.
+- Arithmetic tensor geometry (ATG) extends the idea to account for divisibility alongside ordinary size.
+- Further results about integrals connect this geometry to questions about π and e. The investigations share a method. The matrix multiplication result alone cannot establish a conclusion about π and e.
+
+Explain the framework as a whole and its payoff in each field. Distinguish announcements, independent checks and what viewers saw demonstrated.
+
+## The intended viewer experience
+
+Even π or a matrix may be unfamiliar. Let newcomers discover for themselves how these problems fit together.
+
+After the [clarity reviewer](REVIEWERS.md) records an unaided account, check whether it explains the stakes, how measuring shared information helps, what divisibility adds and one step connecting the geometry to π.
+
+## The experimental assignments
+
+Make standalone English documentaries. Keep scientific scope, evidence cutoff, factual conclusions and [standards](ACCEPTANCE.md) consistent. About 25 minutes is a planning estimate. Use the time the story earns.
+
+### What draws someone in?
 
 | Opening | First impression |
 |---|---|
@@ -10,7 +32,7 @@ Make exceptional, standalone English documentaries. Keep the [viewer promise](MI
 | O2 · Viewer participation | I can try this myself. What happens if I do? |
 | O3 · Investigation | These discoveries seem unrelated. What connects them? |
 
-## What keeps them watching?
+### What keeps them watching?
 
 | Narrative | Sustained interest |
 |---|---|
@@ -24,9 +46,9 @@ Make exceptional, standalone English documentaries. Keep the [viewer promise](MI
 | O2 · Viewer participation | O2N1 | O2N2 | O2N3 · B |
 | O3 · Investigation | O3N1 | O3N2 · C | O3N3 |
 
-**FULL9** delivers all nine complete, individually reviewed films on equal footing. A, B and C identify optional comparison arms. **FULL3** delivers just those three when explicitly requested. Share footage where it helps. A stranger should be able to distinguish each opening and story without seeing its code.
+**FULL9** (default) delivers all nine complete, individually reviewed films on equal footing. A, B and C are optional comparison arms. **FULL3** delivers only those three on explicit request. Share footage freely. Each opening and story should be distinguishable without labels.
 
-## What earns the click?
+### What earns the click?
 
 Create one original title and thumbnail pair for each promise.
 
@@ -36,8 +58,8 @@ Create one original title and thumbnail pair for each promise.
 | P2 · Unexpected connection | I’ll discover why two distant subjects belong together. |
 | P3 · Unified framework | I’ll learn one idea that explains progress on several problems. |
 
-Make each pair truthful for every commissioned film, understandable to a newcomer and legible on a phone. Keep codes private. The [matrix](tracking/matrix.csv) maps each pairing. The owner decides which to test.
+Each pair must be truthful for every film, clear to newcomers and legible on a phone. Keep codes private. The owner chooses which [pairings](tracking/matrix.csv) to test.
 
-## Protect the whole story
+### Protect the whole story
 
-Give each cut the transitions, callbacks and ending it needs. Record material differences. Only a single-variable study calls for identical sections. If controlling a variable would weaken the film, keep the stronger edit and describe the comparison as one between whole films.
+Give each film the transitions, callbacks and ending it needs. Record material differences. Only a single-variable study requires identical sections. If that weakens the film, keep the stronger edit and compare whole films.

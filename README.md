@@ -28,8 +28,8 @@ Create something extraordinary.
 
 | Role | What to read |
 |---|---|
-| Executive producer | [Mandate and boundaries](AGENTS.md), [mission](MISSION.md), [assignments](CREATIVE_BRIEF.md) and [quality standards](ACCEPTANCE.md) |
-| Director | [Viewer promise](MISSION.md) and [creative brief](CREATIVE_BRIEF.md). Challenge our framing and choose your own approach. |
+| Executive producer | [Mandate and boundaries](AGENTS.md). Read the [enduring mission](MISSION.md) first, then the [ATG commission](CREATIVE_BRIEF.md) and [quality standards](ACCEPTANCE.md). |
+| Director | [Channel philosophy](MISSION.md) and [ATG story and assignments](CREATIVE_BRIEF.md). Challenge our framing and choose your own approach. |
 | Research team | [Research foundation](RESEARCH.md), including source limits and a worked example of original deduction |
 | Producer assigning independent reviews | [Role-specific prompts](REVIEWERS.md). Protect the first-time viewer from spoilers. |
 | Production team | [Private setup, recovery, delivery and checks](DELIVERY.md) |
@@ -37,7 +37,7 @@ Create something extraordinary.
 
 ## Why this project exists
 
-A timely discovery brings a new viewer in. A memorable connection gives them a reason to return. Build a knowledge graph in research, then choose the smallest amount of history and theory that lets someone understand what changed, why it matters and where the idea leads. Distinguish a shared method, a logical implication, a historical influence and an analogy.
+Our [editorial mission](MISSION.md) spans all four channels. Use a timely discovery to draw viewers in and a memorable connection to deepen their understanding over time. In each film, distinguish a shared method, a logical implication, a historical influence and an analogy.
 
 A cluster of discoveries can support a single extraordinary film. This pilot puts the shared framework at the center of every treatment. A side story deserves its own episode when it can reward someone who never saw the original.
 
