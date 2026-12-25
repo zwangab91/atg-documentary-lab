@@ -18,7 +18,7 @@ Explain the framework as a whole and its payoff in each field. Distinguish annou
 
 Even π or a matrix may be unfamiliar. Let newcomers discover for themselves how these problems fit together.
 
-After the [clarity reviewer](REVIEWERS.md) records an unaided account, check whether it explains the stakes, how measuring shared information helps, what divisibility adds and one step connecting the geometry to π.
+After all three [clarity reviewers](REVIEWERS.md) have independently recorded their unaided explanations, check each for the stakes, how measuring shared information helps, what divisibility adds and one step connecting the geometry to π.
 
 ## The experimental assignments
 

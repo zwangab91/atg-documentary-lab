@@ -1,6 +1,14 @@
 # What makes a film extraordinary?
 
-Judge the exports and packaging. **Science, clarity and cinematic craft each have independent veto power.** Use [independent reviewers](REVIEWERS.md) and [record decisions privately](DELIVERY.md). No prescribed scene, aesthetic, runtime or numerical score.
+Judge the exports and packaging. **Science, clarity and cinematic craft each have independent veto power.** For each film, collect three independent full-film assessments per dimension from [nine reviewers](REVIEWERS.md). [Record decisions privately](DELIVERY.md). No prescribed scene, aesthetic, runtime or numerical score.
+
+## How do we resolve disagreement?
+
+- **Science.** Resolve objections against evidence and reproducible reasoning. A majority cannot establish truth.
+- **Clarity.** Weigh the majority assessment against what each viewer could explain and apply unaided. Investigate even one credible misunderstanding.
+- **Craft.** Consider blind preferences, reasons and tradeoffs. The producer makes the artistic decision and explains any departure from the majority.
+
+No tally can clear a material failure. Keep unresolved decisions open or blocked. Investigate consequential minority objections, seek further independent review when needed and verify the resolution. Check significant revisions for losses as well as gains.
 
 ## Would a stranger choose to watch it?
 
@@ -31,7 +39,7 @@ Demand exceptional art direction and seamless audiovisual integration. A single 
 - **Animation and continuity.** Can a viewer track what changes and what stays fixed? Check timing, stable labels, readable pauses and continuity across edits. Repair jitter, unexplained jumps and misleading transformations.
 - **Editing and sound.** Do image, voice, sound design and silence work together? Give viewers time to predict, notice and understand. Resolve competing cues and abrupt joins.
 
-Animation and music are optional. The director chooses how to review work in progress. Final craft approval requires an independent, full screening of each finished export at normal speed and direct comparison with relevant [reference sequences](README.md). Cite timestamps from both, explain the effect on the viewer, revise while meaningful improvements remain and recheck every material weakness.
+Animation and music are optional. The director chooses how to review work in progress. Each craft reviewer screens the finished export at normal speed and directly compares it with relevant [reference sequences](README.md). Cite timestamps from both, explain the effect on the viewer, revise while meaningful improvements remain and recheck every material weakness.
 
 ## Is it scientifically trustworthy?
 
@@ -50,4 +58,4 @@ Never fabricate evidence, quotations, dialogue, reactions, sources, audience dat
 
 Assume zero prior subject knowledge. Allow no unexplained jargon. Explain each essential term, symbol, axis and visual cue by first use. Build from simple parts and show how they interact. Cut detours. Preserve the conditions that make the account true. Show where a demonstration ends and further results are taken on trust.
 
-Compare the recorded unaided explanation with the [intended viewer experience](CREATIVE_BRIEF.md). Can the reviewer apply the idea to a new case and describe its limits? Locate where the film taught each step. Revise the film if it assumes prior knowledge or leaves a misconception.
+Compare each recorded unaided explanation with the [intended viewer experience](CREATIVE_BRIEF.md). Can the reviewer apply the idea to a new case and describe its limits? Locate where the film taught each step. Revise the film if it assumes prior knowledge or leaves a misconception.

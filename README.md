@@ -31,7 +31,7 @@ Create something extraordinary.
 | Executive producer | [Mandate and boundaries](AGENTS.md). Read the [enduring mission](MISSION.md) first, then the [ATG commission](CREATIVE_BRIEF.md) and [quality standards](ACCEPTANCE.md). |
 | Director | [Channel philosophy](MISSION.md) and [ATG story and assignments](CREATIVE_BRIEF.md). Challenge our framing and choose your own approach. |
 | Research team | [Research foundation](RESEARCH.md), including source limits and a worked example of original deduction |
-| Producer assigning independent reviews | [Role-specific prompts](REVIEWERS.md). Protect the first-time viewer from spoilers. |
+| Producer assigning independent reviews | [Nine reviewer perspectives](REVIEWERS.md) and [decision rules](ACCEPTANCE.md). Protect first-time viewers from spoilers. |
 | Production team | [Private setup, recovery, delivery and checks](DELIVERY.md) |
 | Owner after handoff | [Possible pairings](tracking/matrix.csv) and [organic audience experiments](EXPERIMENTS.md) |
 
@@ -93,7 +93,9 @@ Use `FULL_AV` only after complete audiovisual viewing. Disclose partial access. 
 
 **Creative development and production.** Before settling on a treatment, share relevant moments and their effects with each creative subagent. For example, a writer might study how a question builds suspense. An animator might examine how a shape stays recognizable through a transformation. An editor might notice how a pause lets viewers predict the next step. Revisit sequences when useful and adapt the principles in original work. Script reviews, storyboards and animatics are optional ways to test ideas early.
 
-**Final evaluation.** For every finished film, an [independent creative reviewer](REVIEWERS.md) watches the complete export and compares it with relevant reference sequences. Identify the most consequential gaps, revise and recheck. Keep the producer’s conclusions separate from that assessment and all reference material out of the unaided clarity screening.
+**Final evaluation.** Each film gets nine [independent full-film reviews](REVIEWERS.md), three each for science, clarity and cinematic craft. That means 81 screenings per FULL9 round or 27 for FULL3. Run in waves as needed. Each craft reviewer compares the film directly with reference sequences. Keep all reference material out of the three unaided clarity screenings.
+
+Collect every report before discussing results. Use evidence for scientific disputes, demonstrated comprehension for clarity and blind comparisons for artistic choices. Compare significant revisions with the strongest earlier cut. Resolve material objections and recheck. Editorial preferences and actual [audience results](EXPERIMENTS.md) are separate.
 
 Optional background includes Quanta’s films on [biology](https://www.youtube.com/watch?v=LOCBfZJY0f8), [physics](https://www.youtube.com/watch?v=qM_x2I6Bxm8), [quantum computers](https://www.youtube.com/watch?v=jHoEjvuPoB8) and [four dimensions](https://www.youtube.com/watch?v=MURzTFRRuJQ). Use original expression and properly licensed assets.
 

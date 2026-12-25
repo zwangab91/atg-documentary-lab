@@ -33,17 +33,33 @@ python3 pilot.py prepare FULL9
 
 Run this before independent review and again after changing viewer-facing files. It creates OPEN drafts for available films, records durations and hashes, and prepares the handoff once all cuts and packages are present. Missing inputs return a nonzero exit. Treat any previous handoff as stale until preparation and checks succeed. Unchanged reviews survive. A superseded draft is saved beside its replacement as `*-previous-*.md`. Keep those records private and separate from current decisions.
 
-A changed master, caption file or description reopens that cut and the joint decision. A changed title or thumbnail reopens the joint decision. Recheck the affected pairings and repeat the fresh viewing if the promise changes comprehension. Changing scope reopens the joint decision while preserving unchanged film reviews. The command never grants approval. Keep generated metadata intact.
+Back up the strongest export and its reports before replacing files. `prepare` archives review text only. A changed master, caption file or description reopens that cut and the joint decision. A changed title or thumbnail reopens the joint decision. Recheck affected pairings and repeat fresh clarity screenings if the promise could change comprehension. Changing scope reopens the joint decision while preserving unchanged film reviews. The command never grants approval. Keep generated metadata intact.
 
 ## Screen and decide
 
-Use [independent reviewers](REVIEWERS.md). Screen every export end to end. Check pronunciation, levels, visual continuity, phone legibility and muted caption timing. Reject duplicate masters, watermarks, internal labels and incomplete coverage.
+For each export, collect [nine independent reports](REVIEWERS.md) privately before combining them in that cut’s `review.md`. Only the producer edits the combined record. Check pronunciation, levels, visual continuity, phone legibility and muted caption timing. Reject duplicate masters, watermarks, internal labels and incomplete coverage.
 
-- Record dated evidence, reviewer roles, coverage, fixes and rechecks. In each film review fill `SOURCE=work/...` with a nonempty editable project or build script. Shared projects are welcome.
-- Record one principal reference comparison as `COMPARE=QUANTA@00:01:00 CUT@00:02:08`. Replace the example ID and times with actual HH:MM:SS positions. Use a reference time in the viewing register and explain the comparison.
-- Keep one current line per decision. `SCIENCE`, `CLARITY` and `CRAFT` start OPEN. Each independent reviewer returns PASS after successful checks or BLOCKED for a material failure. The producer sets `VERDICT` to NEEDS_REVISION for creative shortcomings, BLOCKED for unresolved barriers or READY only when all requirements pass. Reopen affected decisions whenever new evidence or a changed presentation warrants it.
+### Individual findings
 
-In the handoff, cover all requested films and every package pairing. Include versions, reuse, comparison limits, disclosure decisions and owner test options. Explain why the strongest eligible film beats its closest rival. Verify retrieval from backup and reopen an editable project with its dependencies before setting `RECOVERY=VERIFIED`. Keep the full set open until every cut is ready.
+`prepare` creates three numbered lines each for `SCIENCE`, `CLARITY` and `CRAFT`, in the order of perspectives in the reviewer prompts. Use distinct subagent IDs within the film. Leave incomplete reports OPEN. Replace the placeholders below with real findings.
+
+```text
+SCIENCE_1=<reviewer ID> | FULL_AV | PASS | <evidence or private report reference>
+CLARITY_2=<reviewer ID> | FULL_AV | CONCERN | <specific objection and location>
+RECHECK_CLARITY_2=RESOLVED | <independent reviewer ID> | <resolution and supporting evidence>
+```
+
+Use `FULL_AV` only for complete audiovisual screening. Preserve initial concerns. Add a matching `RECHECK_` line only after a different independent reviewer verifies the resolution. Another panel member can do this. Keep creative preferences in the comparison notes. Record dated reports, evidence, overall reactions, fixes and rechecks in prose or linked private records.
+
+After collecting fresh blind reports, revisit open objections from prior versions. Trace each to a verified resolution in the current review before approval.
+
+### Decisions
+
+- Fill `SOURCE=work/...` with a nonempty editable project or build script. Shared projects are welcome.
+- Keep all three craft comparisons. Summarize one as `COMPARE=QUANTA@00:01:00 CUT@00:02:08` using actual HH:MM:SS positions, a recorded reference moment and an explanation. For blind comparisons, retain individual preferences, ties, reasons, regressions and the producer’s decision.
+- Apply the [decision rules](ACCEPTANCE.md). Each dimension has one aggregate line, OPEN while incomplete, BLOCKED for an unresolved material failure and PASS only after successful checks. Set `VERDICT` to NEEDS_REVISION for creative shortcomings, BLOCKED for unresolved barriers or READY only when all requirements pass. Reopen affected decisions when new evidence warrants it.
+
+The handoff uses aggregate decisions only. Cover all requested films and every package pairing. Include versions, reuse, comparison limits, disclosure decisions and owner test options. Explain why the strongest eligible film beats its closest rival. Verify retrieval from backup and reopen an editable project with its dependencies before setting `RECOVERY=VERIFIED`. Keep the full set open until every cut is ready.
 
 ## Final check
 
@@ -51,6 +67,6 @@ In the handoff, cover all requested films and every package pairing. Include ver
 python3 pilot.py check FULL9 --decode
 ```
 
-Check a stable copy while edits are paused. This read-only check validates records, file versions, timestamps and decoding. Reviewers remain responsible for truth, actual viewing, rights, recoverability and the viewer experience. Stop before release.
+Check a stable copy while edits are paused. The read-only check validates file versions, timestamps, decoding, distinct reviewer IDs and recorded resolutions. Reviewers remain responsible for actual viewing, independence, evidence, rights, recovery and the viewer experience. Stop before release.
 
-**Older work.** Archive the previous private study. Carry forward verified observations only for matching IDs and sources in the current template. Revisit comparisons using retired entries. Update older claims and rights registers to the current headers. Run `prepare` and independently recheck any unversioned decisions before approval.
+**Older work.** Archive the previous private study. Carry forward verified observations only for matching IDs and sources in the current template. Revisit comparisons using retired entries. Update older claims and rights registers to the current headers. Run `prepare` to archive earlier review formats and open fresh drafts. Complete the nine reviews before approving a film.

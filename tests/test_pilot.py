@@ -110,9 +110,49 @@ class ProductionTests(unittest.TestCase):
         f.parent.mkdir(parents=True, exist_ok=True)
         extra = ("RECOVERY=VERIFIED" if f.name=="HANDOFF.md" else
                  "SOURCE=work/edit.py\nCOMPARE=QUANTA@00:01:00 CUT@00:02:08")
+        if f.name == "review.md":
+            extra += "".join(f"\n{slot}=agent-{i} | FULL_AV | PASS | Test report {i} at 02:08"
+                             for i, slot in enumerate(p.PANEL, 1))
         f.write_text("Independent review fixture. The animation at 02:08 explains the shared idea.\n"
                      "SCIENCE=PASS\nCLARITY=PASS\nCRAFT=PASS\nVERDICT=READY\n"+extra+"\n")
         return f
+
+    def test_independent_full_screenings_per_film(self):
+        self.assertEqual(set(p.PANEL), {f"{dim}_{i}" for dim in ("SCIENCE", "CLARITY", "CRAFT")
+                                       for i in range(1, 4)})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = self.review_fixture(root, "deliver/O1N1/review.md").read_text()
+            for before, after in (("agent-9", "AGENT-1"), ("agent-7", " "), ("FULL_AV", "PARTIAL"),
+                                  ("agent-8", "<reviewer ID>"), ("Test report 4 at 02:08", "<evidence>"),
+                                  ("FULL_AV", "TRANSCRIPT"), ("PASS | Test report 1 at 02:08", "PASS | "),
+                                  ("SCIENCE_1", "CRAFT_4"), ("CLARITY_2", "CLARITY_3")):
+                with self.subTest(invalid=after), self.assertRaises(ValueError):
+                    p.check_review(data.replace(before, after, 1), False, root)
+            handoff = self.review_fixture(root, "deliver/HANDOFF.md").read_text()
+            p.check_review(handoff, True, root)
+            with self.assertRaises(ValueError):
+                p.check_review(handoff+"SCIENCE_1=OPEN\n", True, root)
+
+    def test_minority_concerns_require_evidence_even_with_aggregate_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = self.review_fixture(root, "deliver/O1N1/review.md").read_text()
+            for index, slot in enumerate(p.PANEL, 1):
+                line = next(s for s in data.splitlines() if s.startswith(slot+"="))
+                objection = data.replace(line, line.replace("PASS", "CONCERN"))
+                recheck = f"RECHECK_{slot}=RESOLVED | independent-verifier | Test evidence\n"
+                for note in ("", recheck.replace("RESOLVED", "OPEN"), recheck.replace("Test evidence", ""),
+                             recheck.replace("independent-verifier", f"AGENT-{index}"),
+                             recheck.replace("Test evidence", "<resolution and supporting evidence>"),
+                             recheck.replace("independent-verifier", ""), recheck+recheck):
+                    with self.subTest(slot=slot, note=note), self.assertRaises(ValueError):
+                        p.check_review(objection+note, False, root)
+                p.check_review(objection+recheck, False, root)
+                other_member = f"agent-{index % 9 + 1}"
+                p.check_review(objection+recheck.replace("independent-verifier", other_member), False, root)
+            with self.assertRaises(ValueError):
+                p.check_review(objection+recheck.replace("CRAFT_3", "CRAFT_2"), False, root)
 
     def test_release_needs_consistent_decisions_for_film_and_packaging(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -361,10 +401,31 @@ class ProductionTests(unittest.TestCase):
             (cut.parent/"film.mp4").write_bytes(b"new master")
             self.assertEqual(p.prepare("FULL3", root), [])
             self.assertIn("VERDICT=OPEN", cut.read_text())
+            for slot in p.PANEL:
+                self.assertIn(slot+"=OPEN", cut.read_text().splitlines())
             self.assertIn("VERDICT=OPEN", (root/"deliver/HANDOFF.md").read_text())
             self.assertEqual(other.read_bytes(), untouched)
             self.assertIn(prior, [f.read_bytes() for f in root.rglob("*-previous-*.md")])
             self.assertTrue(p.audit("FULL3", root=root)[0])
+
+    def test_prepare_archives_legacy_approvals_and_opens_only_film_panels(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(p, "read_media", self.simulated_media), \
+             redirect_stdout(io.StringIO()):
+            root = Path(tmp)
+            self.production_fixture(root, "FULL3")
+            film, handoff = root/"deliver/O1N1/review.md", root/"deliver/HANDOFF.md"
+            for path in (film, handoff):
+                lines = [line for line in path.read_text().splitlines()
+                         if not line.startswith("REVIEW_FORMAT=") and line.partition("=")[0] not in p.PANEL]
+                path.write_text("\n".join(lines)+"\n")
+            previous = {path.read_bytes() for path in (film, handoff)}
+            self.assertTrue(p.audit("FULL3", root=root)[0])
+            self.assertEqual(p.prepare("FULL3", root), [])
+            self.assertEqual(previous, {f.read_bytes() for f in root.rglob("*-previous-*.md")})
+            self.assertIn("VERDICT=OPEN", handoff.read_text())
+            for slot in p.PANEL:
+                self.assertIn(slot+"=OPEN", film.read_text().splitlines())
+                self.assertNotIn(slot+"=", handoff.read_text())
 
     def test_prepare_reuses_exact_cuts_across_modes_and_blocks_redirected_writes(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(p, "read_media", self.simulated_media), \

@@ -1,41 +1,65 @@
 # Independent reviewer prompts
 
-The producer assigns each role to someone who did not create the work. Give every cut equal consideration. Send only the relevant prompt and materials, with neutral filenames. Withhold preferences, experimental labels and other verdicts.
+For final acceptance of **each film**, assign nine distinct reviewer subagents who did not create the work. Run them in parallel or in waves. Give each one a fresh context, one perspective below and only the materials needed. Vary models when available and authorized. Use neutral filenames. Collect all nine independent reports before sharing opinions, votes or the producer’s preferences. Reviewers may flag issues outside their specialty.
 
-Record the exact versions, date, role, human or agent, screening method, coverage and limits. Cite evidence for each finding. Return an independent `SCIENCE`, `CLARITY` or `CRAFT` verdict with reasons under the [quality standards](ACCEPTANCE.md) and [decision rules](DELIVERY.md). Agent judgments cannot establish audience behavior.
+Every reviewer watches the complete export with picture and sound at normal speed. Ask all nine for a judgment of the whole film alongside their specialist findings.
+
+> Would you finish, share or subscribe after this film? Why? Which moments carried the story or lost you? Cite timestamps. What single change would most improve the experience?
+
+Ask each reviewer to report PASS or CONCERN with reasons. Keep incomplete assessments OPEN. Record identity, perspective, version, date, coverage, limitations and evidence under [private delivery](DELIVERY.md). Agents can share blind spots. Their judgments cannot establish real audience behavior.
 
 ## Scientific reviewer
 
-> Challenge the central explanation. Check the final film, captions, description and packaging against the claim register and primary sources. What might a viewer infer from a diagram, an edit or a question? Verify scope, units, attribution, dates, versions and corrections. Distinguish announcements, proposed proofs, checked formal statements and wider acceptance.
+Assign one perspective to each reviewer.
+
+- **Subject expert.** Are the definitions, assumptions, scope and scientific context correct?
+- **Adversarial fact-checker.** What is the strongest objection to the central claim or its framing?
+- **Independent verifier.** Can you reproduce the reasoning, calculations and novel deductions?
+
+> Check the film, captions, description and packaging against the claim register and primary evidence. Verify units, attribution, dates, versions and corrections. Distinguish announcements, proposed proofs, checked formal statements and wider acceptance.
 >
-> For an original deduction, independently verify each premise, reproduce the reasoning and test for counterexamples, missing assumptions and reversed implications. A sound conclusion can pass even if no source states it. Check that attribution and certainty match the evidence.
->
-> Test the strongest alternative interpretation. Where might a viewer mistake a shared method for an implication, correlation for causation or analogy for evidence? For each issue give the claim ID, location, severity, supporting evidence and needed correction.
+> Verify premises independently. Look for counterexamples, missing assumptions, reversed implications and stronger alternative explanations. A sound deduction can pass even if no source states it. Could a diagram, question or edit imply more than the evidence supports? Give the claim ID, location, severity, evidence and needed correction for each issue.
 
 ## Clarity reviewer
 
-Arrange one fresh full viewing per cut. Use a separate context with no inherited conversation or project material. Supply only the quoted prompt, one selected title and thumbnail, then the film. Withhold the description, other cuts, references and all project documents until the reviewer records their unaided account.
+Give three fresh viewers the same selected title and thumbnail, then the film. Assign each a perspective in plain language. Withhold inherited conversation, project documents, other cuts, references and the description until each unaided account is recorded.
 
-> Assume curiosity and zero prior subject knowledge. Before viewing, what do the title and thumbnail promise? Watch the entire film. Where did you first get lost? Flag unexplained words, symbols, diagrams or steps you had to supply yourself.
->
-> Using only what the film taught you, explain the discovery to a friend in everyday words. Why did the question matter? What changed? How do the ideas fit together? What can you conclude, and what remains uncertain?
->
-> Try the idea in a simple new case. Identify the moments that enabled each step. Did the film keep its promise? Give timestamps, likely misconceptions and the smallest repair for each gap. Disclose any prior exposure that helped you.
+- **Complete newcomer.** Where did you first need knowledge the film never supplied?
+- **Curious general viewer.** What made the question worth following, and when did the thread become hard to follow?
+- **Feynman-style educator.** Which step is hardest to teach in ordinary words using only this film?
 
-Only then compare the recorded account with the [Feynman standard](ACCEPTANCE.md) and the [intended viewer experience](CREATIVE_BRIEF.md). Repeat compromised reviews in a fresh context. Request another fresh viewing when a revision, different promise or unresolved issue could materially affect understanding.
+> Before viewing, what does the package promise? Assume zero prior subject knowledge. After watching, explain the discovery to a friend. Why did the question matter? What changed? How do the ideas fit together? What remains uncertain?
+>
+> Apply the idea to a simple new case. Locate where the film taught each step. Identify unexplained words, symbols, diagrams, likely misconceptions and the smallest helpful repair. Disclose any prior exposure that helped you.
+
+Only then check each account against the [intended viewer experience](CREATIVE_BRIEF.md). Replace compromised assessments with fresh screenings. If two viewers miss the same step, prioritize revising it. Investigate a credible gap even if the other two understood.
 
 ## Creative reviewer
 
-For each finished film, give the independent reviewer reference links and timecodes. Withhold the creative team’s pre-production notes and conclusions until the reviewer records their own assessment. Use Quanta as a benchmark for scientific storytelling across fields and 3Blue1Brown for visual reasoning.
+Give each reviewer the relevant reference links and timecodes. Withhold the creative team’s interpretations.
 
-> Watch and listen to the relevant reference sequences yourself, including setup and payoff. Screen the entire export at normal speed. Where did curiosity turn into genuine discovery? When did attention waver? Did the story earn its resolution? What would you tell a friend six months later?
->
-> Compare a reference moment and a cut moment doing the same job. Give both timestamps. Trace how composition, animation where used, continuity, editing, narration, sound and silence direct attention. What can the viewer anticipate or figure out for themselves?
->
-> Identify the strongest and weakest moments. Reward an original voice and explain where a departure improves on the reference. Recommend the most valuable revision, even a radical rethink. Require revision if curiosity, discovery or payoff is missing.
+- **Documentary director.** Does the film turn curiosity into discovery and earn its resolution?
+- **Art and animation director.** How do composition, visual identity and movement guide the eye and reveal the idea?
+- **Story, editing and sound specialist.** How do pacing, continuity, narration, sound and silence help the viewer think?
+
+> Watch and listen to the relevant Quanta or 3Blue1Brown passages yourself, including setup and payoff. Compare a reference moment with a moment serving the same purpose in the finished film. Give both timestamps. What can viewers anticipate or discover? Where does an original choice improve on the reference? Identify the strongest and weakest moments and recommend the most valuable revision.
+
+## Blind pairwise voting and iteration
+
+Use lighter reviews during development as needed. Save the strongest verified cut. Compare each significant revision with that version and each finalist with its closest alternative. Keep these comparisons separate from first-view clarity assessments. Earlier comparisons of openings, explanations or treatments are optional.
+
+Have the three craft reviewers vote independently before discussion. Use fresh voters if earlier exposure would reveal the versions. Label the cuts X and Y, conceal authorship, chronology, cost and preferences, and randomize viewing order where practical.
+
+> Which would you finish, recommend or subscribe for? Which teaches the idea more clearly? Vote X, Y or tie overall. Cite moments that gained or lost impact.
+
+Record each vote and reason, then tally X, Y and ties separately. Reveal the identities afterward. Investigate split judgments and regressions even when one cut wins. Keep the strongest verified version unless a change earns its place. The producer explains the choice, including any departure from the majority.
 
 ## Producer follow-through
 
-Have the reviewers check every intended film and package pairing separately for accuracy, clarity, visual craft, phone legibility and whether the film fulfills its promise. These checks can use the completed screenings.
+- **Science.** Resolve disagreements with primary evidence and reproducible reasoning. Votes cannot settle a factual dispute.
+- **Clarity.** Weigh majority judgment alongside the three unaided explanations and new examples. Investigate even one credible misconception.
+- **Craft.** Weigh blind preferences alongside specific criticism. The producer makes the artistic choice within the [quality standards](ACCEPTANCE.md).
 
-Use the [lasting understanding questions](ACCEPTANCE.md) to weigh each cut’s contribution to the [channel mission](MISSION.md). Compare it with its closest alternative. Can a viewer distinguish the opening and what sustains the story? Revise interchangeable cuts. Reopen affected decisions after changes and obtain independent rechecks. Recommend the strongest eligible film across the commission and explain the decisive advantage over its closest rival.
+Document each consequential objection, including minority findings, its resolution and independent recheck. Seek further review when needed. No vote overrides an unresolved material failure. Correct regressions and reassess affected decisions.
+
+Check every intended pairing for accuracy, clarity, visual craft, phone legibility and promise using completed screenings. Repeat fresh screenings when a change could alter comprehension. Give all cuts equal consideration. Compare each with its closest alternative, revise interchangeable cuts and explain why the recommended film best serves the [mission](MISSION.md).

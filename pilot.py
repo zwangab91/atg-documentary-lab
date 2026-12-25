@@ -18,6 +18,10 @@ PACKAGES = {"P1": "Familiar mystery", "P2": "Unexpected connection", "P3": "Unif
 TRIO = ("O1N1", "O2N3", "O3N2")
 ALL = tuple(a+b for a in OPENINGS for b in STORIES)
 MODES = {"FULL3": TRIO, "FULL9": ALL}
+DIMENSIONS = ("SCIENCE", "CLARITY", "CRAFT")
+PANEL = tuple(f"{dimension}_{n}" for dimension in DIMENSIONS for n in range(1, 4))
+PANEL_PREFIXES = tuple(d+"_" for d in DIMENSIONS) + ("RECHECK_",)
+REVIEW_FORMAT = "2"
 CLAIMS = ("claim_id", "wording", "source_url", "section_or_theorem", "version_or_date",
           "verified_on", "status", "limits", "cut_timecodes", "review_status", "review_evidence")
 RIGHTS = ("asset", "origin", "source_url_or_path", "permissions_or_license", "proof_path",
@@ -230,9 +234,10 @@ def review_metadata(mode, film, digests, times):
 
     if film:
         files = film_files(film)
-        return {"VERSION": fingerprint(files), "MASTER_SHA256": digests[files[0]],
+        return {"VERSION": fingerprint(files), "REVIEW_FORMAT": REVIEW_FORMAT, "MASTER_SHA256": digests[files[0]],
                 "SECONDS": f"{times[film]:.6f}"}
     return {"VERSION": fingerprint(name for cut in MODES[mode] for name in film_files(cut)),
+            "REVIEW_FORMAT": REVIEW_FORMAT,
             **{p+"_SHA256": fingerprint(package_files(p)) for p in PACKAGES}}
 
 def open_review(root, name, metadata):
@@ -253,6 +258,7 @@ def open_review(root, name, metadata):
         fields["RECOVERY"] = "OPEN"
     else:
         fields.update(SOURCE="", COMPARE="")
+        fields.update(dict.fromkeys(PANEL, "OPEN"))
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as draft:
         draft.write("".join(f"{k}={v}\n" for k, v in fields.items()).encode())
     Path(draft.name).replace(path)
@@ -280,15 +286,42 @@ def prepare(mode, root=ROOT):
             problems.append(f"{item} — {e}")
     return problems
 
+def check_panel(fields):
+    """Check independent-report records. Do not calculate a winner or grant approval."""
+    def complete(parts, count):
+        return len(parts) == count and all(v and not re.fullmatch(r"<[^>]+>", v) for v in parts)
+
+    reviewers = set()
+    for slot in PANEL:
+        record = [v.strip() for v in fields.get(slot, "").split("|", 3)]
+        if not complete(record, 4):
+            raise ValueError(f"{slot} needs a reviewer ID, FULL_AV, finding and evidence")
+        reviewer, coverage, finding, _ = record
+        if reviewer.casefold() in reviewers:
+            raise ValueError(f"{slot} repeats reviewer {reviewer} on this film")
+        reviewers.add(reviewer.casefold())
+        if coverage != "FULL_AV" or finding not in ("PASS", "CONCERN"):
+            raise ValueError(f"{slot} needs a complete screening and PASS or CONCERN")
+        recheck = "RECHECK_"+slot
+        if finding == "CONCERN" or recheck in fields:
+            result = [v.strip() for v in fields.get(recheck, "").split("|", 2)]
+            if not complete(result, 3) or result[0] != "RESOLVED":
+                raise ValueError(f"{recheck} needs RESOLVED, independent reviewer ID and evidence")
+            if result[1].casefold() == reviewer.casefold():
+                raise ValueError(f"{recheck} needs a different independent reviewer")
+
 def check_review(data, handoff, root, study=None, duration=None, metadata=None):
     """Validate current decision lines and references, without grading creative work."""
-    expected = {"SCIENCE": "PASS", "CLARITY": "PASS", "CRAFT": "PASS", "VERDICT": "READY"}
+    expected = dict.fromkeys(DIMENSIONS, "PASS")
+    expected["VERDICT"] = "READY"
     expected.update(metadata or {})
     if handoff:
         expected["RECOVERY"] = "VERIFIED"
     else:
         expected["SOURCE"] = None
         expected["COMPARE"] = None
+        expected.update(dict.fromkeys(PANEL))
+        expected.update(dict.fromkeys("RECHECK_"+slot for slot in PANEL))
     fields = {}
     evidence = []
     for line in data.splitlines():
@@ -297,6 +330,8 @@ def check_review(data, handoff, root, study=None, duration=None, metadata=None):
             continue
         key, sep, value = line.partition("=")
         key = key.strip().upper()
+        if sep and key not in expected and key.startswith(PANEL_PREFIXES):
+            raise ValueError(f"unexpected review field {key}")
         if sep and key in expected:
             if key in fields:
                 raise ValueError(f"duplicate {key} decision or reference")
@@ -315,6 +350,7 @@ def check_review(data, handoff, root, study=None, duration=None, metadata=None):
     if not evidence:
         raise ValueError("review needs evidence beyond decision lines")
     if not handoff:
+        check_panel(fields)
         pair = re.fullmatch(rf"(\w+)@({STAMP}) CUT@({STAMP})", fields.get("COMPARE", ""))
         if not pair:
             raise ValueError("expected COMPARE=ID@HH:MM:SS CUT@HH:MM:SS")
@@ -424,6 +460,8 @@ def main():
     if a.action=="plan":
         for film in MODES[a.mode]:
             print(film,OPENINGS[film[:2]],"+",STORIES[film[2:]],"• full film")
+        print(len(MODES[a.mode])*len(PANEL), "independent full-film reviews per final round",
+              "(3 science, 3 clarity and 3 craft per film).")
         print("Optional whole-film comparison under P2:",", ".join(TRIO))
         print(len(MODES[a.mode])*3,"possible film–package pairs. No upload or test started.")
         return 0
