@@ -1,0 +1,29 @@
+# Private film production, review, and local observations
+/work/
+/shared/
+/deliver/
+/private/
+/PROGRESS.md
+ATG-organic-results*.json
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.aiff
+*.mp3
+*.webm
+*.flac
+*.zip
+
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

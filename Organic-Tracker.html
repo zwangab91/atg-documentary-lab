@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATG · Organic YouTube results</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#152f38;background:#f6f5f0;line-height:1.45;font-size:15px;--accent:#006b63;--line:#d4deda}*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:auto;padding:36px 36px 48px}header,nav,.buttons,.row,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #9aafab}.brand{font-weight:720;letter-spacing:.15em;font-size:12px;color:var(--accent)}button,.btn{cursor:pointer;font:inherit;font-size:13px;font-weight:600;border:1px solid #b8c8c6;color:inherit;background:#fff;padding:8px 14px;border-radius:6px}button:hover,.btn:hover{border-color:var(--accent)}button[aria-pressed=true],#save{background:#123943;color:#fff;border-color:#123943}h1{font-family:Georgia,serif;font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:28px 0 10px}p{margin:5px 0;color:#465d66}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:15px 20px}article b{display:block;line-height:1.3;font-size:24px;margin-top:6px;color:var(--accent);font-variant-numeric:tabular-nums}small{color:#546973;font-size:12px}nav{margin-top:25px}nav .buttons{gap:6px}.scroll{overflow-x:auto;border-radius:9px;border:1px solid var(--line);background:white;margin-top:14px}table{border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:13px;min-width:1000px}td,th{text-align:right;border-bottom:1px solid #e6ebe8;padding:9px 8px}th{font-size:12px;line-height:1.35;font-weight:600;background:#e8eeea;color:#304952}th:first-child,td:first-child{padding-left:14px;text-align:left;min-width:190px}tr:last-child td{border-bottom:0}td:last-child,th:last-child{padding-right:14px}td b{color:#184e55}td small{display:block}td.out{background:#f1f8f5;color:var(--accent);font-weight:650;width:76px}tr:hover td{background-color:#faf9f3}input,textarea{font:inherit;color:#123943;background:#fbfcfb;border:1px solid #d7e1df;border-radius:4px;padding:6px}td input{width:100%;min-width:60px;text-align:right;font-size:13px}input::-webkit-inner-spin-button{appearance:none}input:invalid{background:#fce8db}input:focus,textarea:focus,button:focus{outline:2px solid #149686;outline-offset:1px}.note{margin-top:14px;font-size:13px}textarea{width:100%;resize:vertical}details{margin-top:16px;background:#fff;border-radius:7px;padding:13px 16px;border:1px solid var(--line)}summary{cursor:pointer;font-weight:600}details p{font-size:14px;margin-top:12px}footer{font-size:12px;color:#526461;margin-top:20px}a{color:var(--accent)}.mini{height:3px;background:#e7eee9;max-width:100%;margin-top:4px}.mini i{display:block;background:#31877d;height:100%;width:0}#notice{color:#13675e;font-size:13px}
+@media(max-width:750px){main{padding:18px 14px}.summary{grid-template-columns:1fr}article{padding:10px 14px}article b{font-size:20px}p{font-size:14px}.scroll{max-width:100%}td:first-child{position:sticky;left:0;background:white}th:first-child{position:sticky;left:0}.buttons{gap:5px}button,.btn{padding:8px 10px}}
+</style></head>
+<body><main>
+<header><span class="brand">ATG &nbsp; / &nbsp; YOUTUBE FIELD NOTES</span><div class="buttons"><span id="notice" role="status"></span><button id="load">Open results</button><input id="file" type="file" accept=".json" hidden><button id="save">Save results</button></div></header>
+<h1>How did the nine films travel?</h1>
+<p>Compare organic releases at the same age. Views measure reach. The two rates describe how viewers responded.</p>
+<nav><div class="buttons" id="tabs"><button data-window="24h">First 24 hours</button><button data-window="7d">First 7 days</button><button data-window="28d">First 28 days</button></div><small id="count"></small></nav>
+<section class="summary">
+<article>Most views<b id="views">—</b><small>Total views in this window</small></article>
+<article>Most watch time per impression<b id="spi">—</b><small>Seconds from counted impressions</small></article>
+<article>Most subscribers per 1,000 views<b id="spv">—</b><small>Subscribers gained, normalized by views</small></article>
+</section>
+<div class="row"><strong>Organic performance</strong><small>Enter completed windows only. Blank means unavailable. Green columns are calculated.</small></div>
+<div class="scroll"><table><thead><tr><th>Film<br>Opening · Structure</th><th title="Total views for the selected window">Total<br>views</th><th>Thumbnail<br>impressions</th><th>Impression<br>CTR %</th><th title="Use only watch time from thumbnail impressions in the Reach funnel, in hours">Hours from<br>impressions</th><th>At 30s<br>% left</th><th>At 10m<br>% left</th><th>Subscribers<br>gained</th><th>Sec per<br>impr.</th><th>Subs per<br>1k views</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Use <strong>watch hours from impressions</strong> from the Reach funnel. Total watch hours include other sources and would distort the rate. Enter 6.5 for 6.5%. A, B and C mark the three primary cuts.</p>
+<details open><summary>Release context and observations</summary>
+<p><label for="notes">Record each cut’s release date, packaging, traffic mix, promotion or news events. Keep notes for each time window.</label></p><textarea rows="3" id="notes" placeholder="O3N2 · Date · Actual title · Main traffic source · What changed near the reveal?"></textarea></details>
+<details><summary>Reading the numbers</summary><p>In YouTube Studio Advanced Mode, match the time since publication. Compare Browse traffic with Browse and Search with Search. For each film, use one consistent reporting window. Leave a metric blank when the report is unavailable.</p><p>Seconds per impression = 3,600 × hours attributed to impressions ÷ counted impressions. Subscribers per 1,000 views = 1,000 × subscribers gained ÷ total views. A zero denominator yields no estimate. Leaders use only recorded data, even if the sample is small. Audience selection and release order can affect every figure.</p><p>Separate public uploads give observational results. Only a randomized experiment can isolate an edit effect reliably. On a single-upload packaging test, record the platform’s result separately in a private copy of tracking/results.csv. Do not assign the entire upload’s views to one title.</p></details>
+<footer><span>Offline only. Save results as a JSON file before closing. Open that file to resume.</span><a href="https://support.google.com/youtube/answer/16766491?hl=en" target="_blank" rel="noreferrer">YouTube comparison guide ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const names=['Report','Prediction','Investigation'], structures=['News','Mystery','Framework'], letters={O1N1:'A',O2N3:'B',O3N2:'C'};
+const ids=names.flatMap((x,i)=>structures.map((y,j)=>'O'+(i+1)+'N'+(j+1)));
+const fields=['views','impressions','CTR','hours from impressions','30s','10m','subscribers'];
+const spans=['24h','7d','28d'];
+let win='7d',dirty=false;
+function clean(){return Object.fromEntries(spans.map(s=>[s,{notes:'',rows:ids.map(()=>fields.map(()=>''))}]))}
+let data=clean();
+const format=(n,dec=1)=>n==null?'—':n.toLocaleString('en-US',{maximumFractionDigits:dec});
+function read(x){return x.value===''||!x.validity.valid?null:Number(x.value)}
+function update(){
+ const summaries=[[],[],[]],bar=[];
+ $$('tbody tr').forEach((tr,i)=>{
+ const [v,imp,ctr,h,ret,late,sub]=Array.from(tr.querySelectorAll('input')).map(read);
+ const m=[v,imp>0&&h!=null?h*3600/imp:null,v>0&&sub!=null?sub*1000/v:null];
+ const out=tr.querySelectorAll('.out');out[0].textContent=format(m[1]);out[1].textContent=format(m[2]);
+ m.forEach((n,j)=>{if(n!==null)summaries[j].push([n,ids[i]])});bar.push(v||0);
+ });
+ $$('.mini i').forEach((b,i)=>{b.style.width=100*bar[i]/Math.max(1,...bar)+'%'});
+ ['views','spi','spv'].forEach((key,i)=>{
+ const arr=summaries[i].sort((a,b)=>b[0]-a[0]);const el=$('#'+key);
+ if(arr.length===0){el.textContent='—';return}
+ const top=arr.filter(a=>a[0]===arr[0][0]);el.textContent=(top.length===1?top[0][1]:top.length+' tied')+' · '+format(arr[0][0],i===0?0:1)+(i===1?' s':'');
+ });
+ $('#count').textContent=summaries[0].length+' / 9 films with views entered';
+}
+function changed(){dirty=true;$('#notice').textContent='Unsaved changes'}
+function render(){
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(win===b.dataset.window)));
+ const body=$('tbody');body.replaceChildren();
+ ids.forEach((id,i)=>{
+ let row=body.insertRow();const cell=row.insertCell();
+ cell.innerHTML='<b>'+id+(letters[id]?' · '+letters[id]:'')+'</b><small>'+names[Math.floor(i/3)]+' · '+structures[i%3]+'</small><div class="mini"><i></i></div>';
+ fields.forEach((f,j)=>{
+ const x=document.createElement('input');x.type='number';x.min='0';x.step=[0,1,6].includes(j)?'1':'any';if(j===2)x.max='100';
+ x.setAttribute('aria-label',id+' '+f);x.placeholder='–';x.value=data[win].rows[i][j];x.addEventListener('input',()=>{data[win].rows[i][j]=x.value;changed();update()});row.insertCell().append(x);
+ });
+ row.insertCell().className='out';row.insertCell().className='out';
+ });
+ $('#notes').value=data[win].notes;update();
+}
+function valid(d){
+ return spans.every(s=>typeof d?.[s]?.notes==='string' && Array.isArray(d[s].rows)&&d[s].rows.length===9 && d[s].rows.every(a=>Array.isArray(a)&&a.length===7&&a.every((v,j)=>typeof v==='string'&&(v===''||v.trim()!==''&&Number.isFinite(+v)&&+v>=0&&(j!==2||+v<=100)&&(![0,1,6].includes(j)||Number.isInteger(+v))))));
+}
+$('#notes').oninput=e=>{data[win].notes=e.target.value;changed()};
+$$('#tabs button').forEach(b=>b.onclick=()=>{win=b.dataset.window;render()});
+$('#save').onclick=()=>{
+ if(!valid(data)){ $('#notice').textContent='Check invalid inputs in all windows';return}
+ const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,ids,data},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='ATG-organic-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);dirty=false;$('#notice').textContent='Results exported';
+};
+$('#load').onclick=()=>{if(!dirty||confirm('Replace unsaved entries with a saved file?'))$('#file').click()};
+$('#file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const result=JSON.parse(await f.text());if(result.schema!==1||JSON.stringify(result.ids)!==JSON.stringify(ids)||!valid(result.data))throw Error();
+ data=result.data;dirty=false;render();$('#notice').textContent='Saved results opened'}
+ catch(err){$('#notice').textContent='Choose a valid ATG results file'}e.target.value='';
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+render();
+</script></body></html>

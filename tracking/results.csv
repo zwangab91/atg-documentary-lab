@@ -1,0 +1,7 @@
+﻿test_id,route,arm,film,package,start_date,end_date,primary_metric,unit,reported_value,uncertainty_or_tool_verdict,exposures_if_reported,views_if_reported,retention_30s_pct,retention_3min_pct,retention_10min_pct,retention_final_minute_pct,new_viewer_breakdown_if_available,organic_or_paid,spend_usd_if_applicable,source_export,limitations,decision
+film-01,Studio if available,A,O1N1,P2,,,,,,,,,,,,,,,,,,
+film-01,Studio if available,B,O2N3,P2,,,,,,,,,,,,,,,,,,
+film-01,Studio if available,C,O3N2,P2,,,,,,,,,,,,,,,,,,
+package-01,Studio packaging,1,,P2,,,,,,,,,,,,,,,,,,
+package-01,Studio packaging,2,,P1,,,,,,,,,,,,,,,,,,
+package-01,Studio packaging,3,,P3,,,,,,,,,,,,,,,,,,
