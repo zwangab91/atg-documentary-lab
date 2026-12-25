@@ -2,24 +2,28 @@
 
 A computer scientist wants to know how many steps are needed to multiply matrices. A number theorist wants to know whether π and e satisfy a polynomial equation together. **Why would the same geometry appear in both investigations?**
 
-Make one exceptional documentary experience per cut, for somebody who can follow a really good puzzle and has never studied tensors. Give the viewer a reason to care in the first few seconds. Let the dated discovery establish stakes. Explain the underlying framework with a concrete demonstration, then make the viewer recognize it when it comes back in a new setting.
+Make an exceptional standalone film for someone who enjoys a good puzzle but has never studied tensors. Give that viewer a compelling reason to care about the news and enough context to understand a surprising connection. Choose the form that serves them best.
 
-## The memory test
+## The Feynman standard
 
-A week later, could a viewer draw the fork in the story?
+Assume curiosity and zero prior knowledge of the subject. A first-time viewer owes us no homework. They may have never heard of a matrix, a proof checker or the number e. They may have seen π without knowing what it means. Meet them there.
 
-- A mathematical rule can put a price on sharing information across positions. It helps researchers compare an object with ways of building it, including in work on computation.
-- In the arithmetic extension, divisibility matters alongside everyday size. Controlling both kinds of error helps establish bounds in number theory.
-- Getting from this idea to π and e takes additional results about integrals. A short example should make one of those extra steps visible. The computation result itself is on the other branch.
+The test of a good explanation is what someone can do with it. Could they tell a friend what the problem was, reason through a simple case, explain why an idea from another field helped and say what remains uncertain? A viewer who forgets the name of the framework but can explain its use has learned something valuable. A viewer who remembers the name alone still needs an explanation.
 
-Give the viewer a second way to use the intuition, such as seeing why the prime factors in 1 + 8 = 9 matter. Keep that example brief. The emotional payoff is discovering how one idea travels. A catalogue of famous conjectures will bury it.
+Use the simplest accurate account that will get them there. Leave out side topics that demand more background than they give back. Where the full proof exceeds the film's scope, say which step the audience has seen, which result they are being asked to accept and why that result matters.
 
-## The human stakes
+## What should last
 
-A formal proof checker and a person trying to explain a discovery have different jobs. The strongest ending lets the viewer distinguish what a computer has checked from what they can now explain to another person. Tell the history only where it changes how someone understands the puzzle. Leave room to acknowledge independent work, human judgment and unresolved questions of interpretation.
+A week later, could the viewer explain these ideas to a friend in their own words?
 
-## Editorial standard
+- A geometric way to measure shared information helps researchers reason about the resources needed for computation.
+- Its arithmetic extension brings constraints from divisibility into the picture alongside ordinary size.
+- Additional results about integrals help connect that geometry to questions about π and e. The work on matrix multiplication shares a method with this story. The matrix multiplication result itself does not establish the result about π and e.
 
-Plain English before terminology. Show each surprising assertion operating on something the viewer can see. Label a model, an analogy, a consequence and a verified statement accurately. Feature specific people only through documented work, permitted source material or attributed text. Do not fabricate interviews, reactions or priority claims.
+The viewer should recognize where the connection is powerful, where an analogy stops and what evidence supports the claims. How they arrive at that understanding is an open creative question.
 
-All creative approaches must earn the same title and thumbnail. The objective is to attract a first-time viewer who will also want the next documentary.
+## What earns trust
+
+Let newcomers distinguish a research announcement, what a formal checker verified and what people can explain about the result. Use plain language for unfamiliar ideas and retain the conditions that make a statement true. Explain why the discovery matters without inventing applications or promising a societal impact that the evidence cannot support.
+
+All films should deliver on the common audience promise and make a newcomer want to follow another discovery. Examples in [RESEARCH.md](RESEARCH.md) are resources for the director. The [scientific and editorial criteria](ACCEPTANCE.md) govern the finished work.

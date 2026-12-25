@@ -37,21 +37,23 @@ No Google Ads or recruitment is needed. **First 7-day views** are a good primary
 
 ## Test 1 • Choose a complete movie
 
-**Hypothesis.** A question spanning two fields may earn enough curiosity to carry viewers through the difficult mathematical bridge. The prediction-led cut may teach that bridge more clearly. The news cut may establish stakes fastest. Record these predictions in advance, not as evidence.
+**Eligibility.** A film or package with an unresolved scientific error, unexplained prerequisite or other clarity failure is ineligible for release or audience testing. Both independent reviews must pass. Review factual and editorial quality before looking at traffic. If multiple lead films pass and no direct test is available, recommend the strongest by the same criteria, using C only to break an editorial tie. Record the fallback before viewing any test results.
+
+**Hypothesis.** A question spanning two fields may earn enough curiosity to carry viewers through the difficult mathematical bridge. The participatory cut may teach that bridge more clearly. The news cut may establish stakes fastest. Record these predictions in advance, not as evidence.
 
 | Arm | File | Opening | Story | Packaging |
 |---|---|---|---|---|
 | A | `deliver/O1N1/film.mp4` | Dated report | News | P2 |
-| B | `deliver/O2N3/film.mp4` | Prediction | Framework | P2 |
-| C | `deliver/O3N2/film.mp4` | Two puzzles | Mystery | P2 |
+| B | `deliver/O2N3/film.mp4` | Participation | Framework | P2 |
+| C | `deliver/O3N2/film.mp4` | Investigation | Mystery | P2 |
 
 Use one concurrent native comparison if supported. Keep the description, language, release settings, promotion, audience targeting and ad treatment consistent wherever the tool permits. Do not change packaging during this test. Monitor for factual errors, not for opportunities to stop at an early favorable reading.
 
 **Before launch**, copy `tracking/results.csv` to `private/results.csv`. Record the primary outcome, window and fallback in that private copy. Use the platform’s watch-time comparison when available. If only per-cut retention curves are available, preselect retention at a common elapsed time of 10 minutes as a descriptive comparison. Use the reported tool uncertainty or verdict when supplied. Avoid declaring statistical significance from two plotted curves. An inconclusive result leaves the editorial fallback in place. A change in direction across cuts is not a general law about viewers.
 
-**Secondary review.** Compare 30 seconds, 3 minutes, 10 minutes and the final minute. Separately inspect retention around each cut’s first technical term, reveal and return to the original puzzle. Story beats can occur at different times. Treat apparent drops as editing leads, not causal proof. Inspect new versus returning and organic versus paid where [Studio segments](https://support.google.com/youtube/answer/9314415?hl=en) allow it. Never assign channel-level metrics to arms without an arm-level breakdown.
+**Secondary review.** Compare 30 seconds, 3 minutes, 10 minutes and the final minute. Separately inspect retention around moments the editor identifies as important to understanding each cut. Story beats can occur at different times. Treat apparent drops as editing leads, not causal proof. Inspect new versus returning and organic versus paid where [Studio segments](https://support.google.com/youtube/answer/9314415?hl=en) allow it. Never assign channel-level metrics to arms without an arm-level breakdown.
 
-**Understanding.** If gathering direct feedback later, ask unaided, “How did the story about computers connect to the story about π?” Give two points for identifying a shared tool and explaining a role for size or divisibility, one for merely naming the common method, zero for saying a matrix multiplication theorem proved the result on π. Ask again a day later if feasible. Track response counts, missing replies and selection bias. Comments, subscription rates and retention do not measure understanding on their own.
+**Understanding.** If gathering direct feedback later, ask unaided, “How would you explain the connection between computers and π to a friend?” Ask where they first needed something the film had not taught them. Give two points for explaining a shared method and the role of size or divisibility in everyday words, one for recognizing a common idea without being able to explain it, zero for misunderstanding or missing the connection. Do not award extra credit for technical vocabulary. Ask again a day later if feasible. Track response counts, missing replies and selection bias. Comments, subscription rates and retention do not measure understanding on their own.
 
 ## Test 2 • Choose a package for the retained film
 

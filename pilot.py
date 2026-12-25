@@ -11,14 +11,14 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-OPENINGS = {"O1": "Reported discovery", "O2": "Prediction puzzle", "O3": "Two investigations"}
+OPENINGS = {"O1": "Reported discovery", "O2": "Viewer participation", "O3": "Investigation"}
 STORIES = {"N1": "News", "N2": "Mystery", "N3": "Framework"}
 PACKAGES = {"P1": "Familiar mystery", "P2": "Unexpected connection", "P3": "Unified framework"}
 TRIO = ("O1N1", "O2N3", "O3N2")
 ALL = tuple(a+b for a in OPENINGS for b in STORIES)
 MODES = {"FULL3": TRIO, "FULL9": ALL}
 CLAIMS = ("claim_id", "wording", "source_url", "section_or_theorem", "version_or_date",
-          "verified_on", "status", "limits", "cut_timecodes")
+          "verified_on", "status", "limits", "cut_timecodes", "review_status", "review_evidence")
 
 def matrix():
     for film in ALL:
@@ -103,6 +103,37 @@ def read_media(path, decode):
             raise ValueError("decode failed "+p.stderr[:200])
     return duration
 
+def claim_issues(rows, mode):
+    """Check review records, not the truth of the claims."""
+    issues, identifiers, covered = [], set(), set()
+    for line, row in enumerate(rows, 2):
+        fields = {key: (row.get(key) or "").strip() for key in CLAIMS}
+        label = f"row {line}"
+        missing = [k for k, v in fields.items() if not v]
+        if missing:
+            issues.append(f"{label} missing {', '.join(missing)}")
+        if None in row:
+            issues.append(f"{label} has extra CSV fields")
+        key = fields["claim_id"]
+        if key and key in identifiers:
+            issues.append(f"{label} duplicates claim ID {key}")
+        identifiers.add(key)
+        if fields["review_status"] != "PASS":
+            issues.append(f"{label} {key} needs scientific review (expected PASS)")
+        covered.update(re.findall(
+            r"\b(O[1-3]N[1-3])@(?:\d{1,2}:)?[0-5]?\d:[0-5]\d\b(?!:\d)",
+            fields["cut_timecodes"]))
+    for film in MODES[mode]:
+        if film not in covered:
+            issues.append(f"no timestamped claim for {film}")
+    return issues
+
+def duration_notes(name, seconds):
+    """Runtime is a planning aid. A reviewer assesses whether the film is complete."""
+    if 22*60 <= seconds <= 28*60:
+        return []
+    return [f"{name} outside the usual 22–28 min. Review completeness and pacing."]
+
 def audit(mode, decode=False, root=ROOT):
     problems, notes, times, seen = [], [], {}, {}
     for name in inventory(mode):
@@ -118,10 +149,7 @@ def audit(mode, decode=False, root=ROOT):
                 seen[digest]=name
                 if d is not None:
                     times[f.parent.name]=d
-                    if not 22*60 <= d <= 28*60:
-                        notes.append(name+" outside target 22–28 min. Require editorial justification.")
-                    if d <= 15*60:
-                        problems.append(name+" short export. Check for incomplete film.")
+                    notes.extend(duration_notes(name, d))
             elif f.suffix == ".srt":
                 count, stop = timing(f.read_text(encoding="utf-8-sig"))
                 runtime = times.get(f.parent.name)
@@ -134,12 +162,18 @@ def audit(mode, decode=False, root=ROOT):
                     rows = list(csv.DictReader(stream))
                 if not rows or not any(any((v or "").strip() for v in r.values() if isinstance(v,str)) for r in rows):
                     raise ValueError("empty register")
-                if f.name=="claims.csv" and any(any(not (row.get(k) or "").strip() for k in CLAIMS) for row in rows):
-                    raise ValueError("missing claim fields. See RESEARCH.md")
+                if f.name=="claims.csv":
+                    problems.extend(name+" — "+issue for issue in claim_issues(rows, mode))
             else:
                 data = f.read_text(encoding="utf-8-sig").strip()
                 if not data:
                     raise ValueError("empty text")
+                if f.name in ("review.md", "HANDOFF.md"):
+                    for gate in ("SCIENCE", "CLARITY"):
+                        verdicts = [line.strip() for line in data.splitlines()
+                                    if line.strip().startswith(gate+"=")]
+                        if verdicts != [gate+"=PASS"]:
+                            raise ValueError(f"expected one {gate}=PASS after independent review")
                 if f.name=="title.txt":
                     if len(data)>100 or "\n" in data:
                         raise ValueError("expected one title up to 100 characters")
@@ -178,7 +212,7 @@ def main():
     for x in notes: print("REVIEW",x)
     for x in failures: print("FAIL",x)
     if failures: return 1
-    print("File checks passed. Read ACCEPTANCE.md and the editorial reviews before release.")
+    print("File and review-record checks passed. Scientific accuracy, clarity and completeness still require independent review. See ACCEPTANCE.md.")
     return 0
 
 if __name__=="__main__":

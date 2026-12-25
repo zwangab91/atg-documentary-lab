@@ -1,10 +1,10 @@
-﻿film,scope,owner,opening,narrative,status,brief_version,seconds,central_reveal_time,review_path,master_hash,notes
+﻿film,scope,owner,opening,narrative,status,brief_version,seconds,key_comprehension_time,review_path,master_hash,notes
 O1N1,FULL3 and FULL9,N1,Reported discovery,News,Unproduced,,,,,,
 O1N2,FULL9 only,N2,Reported discovery,Mystery,Unproduced,,,,,,
 O1N3,FULL9 only,N3,Reported discovery,Framework,Unproduced,,,,,,
-O2N1,FULL9 only,N1,Prediction puzzle,News,Unproduced,,,,,,
-O2N2,FULL9 only,N2,Prediction puzzle,Mystery,Unproduced,,,,,,
-O2N3,FULL3 and FULL9,N3,Prediction puzzle,Framework,Unproduced,,,,,,
-O3N1,FULL9 only,N1,Two investigations,News,Unproduced,,,,,,
-O3N2,FULL3 and FULL9,N2,Two investigations,Mystery,Unproduced,,,,,,
-O3N3,FULL9 only,N3,Two investigations,Framework,Unproduced,,,,,,
+O2N1,FULL9 only,N1,Viewer participation,News,Unproduced,,,,,,
+O2N2,FULL9 only,N2,Viewer participation,Mystery,Unproduced,,,,,,
+O2N3,FULL3 and FULL9,N3,Viewer participation,Framework,Unproduced,,,,,,
+O3N1,FULL9 only,N1,Investigation,News,Unproduced,,,,,,
+O3N2,FULL3 and FULL9,N2,Investigation,Mystery,Unproduced,,,,,,
+O3N3,FULL9 only,N3,Investigation,Framework,Unproduced,,,,,,

@@ -1,57 +1,58 @@
-# Three ways into the same discovery
+# How much of the film is up to the director?
 
-**Commission** • Build three original English documentaries, then the six additional full-length versions in FULL9. All requested cuts must be release quality. Aim for about 25 minutes each, ordinarily 22–28 minutes. Keep runtimes close enough that a longer film does not win simply by offering much more material. A two-minute spread is a useful editing target. An excellent, justified exception beats padding. No forced scene count or narration quota.
+**All of the creative execution.** The assignment defines the audience experience and how the films will be compared. It leaves the treatment open. A cut can succeed without using any of the sample images, puzzles, titles or sequences in this repository.
 
-## The three directors
+## The audience starts from zero
 
-### A · O1N1 · The news investigation
+Scientific accuracy and the [Feynman standard for clarity](ACCEPTANCE.md) apply to every experiment arm. The opening may create a mystery. Understanding the question itself must require no specialist background. You can choose any way of making the reasoning accessible. Leave viewers curious about the answer, never lost about what is being asked.
 
-**What did the researchers actually establish?** Open with a documented finding and a date. An especially strong lead is an independent check on a surprising statement about π and e. Follow the paper trail backward. A page that seems to concern computers starts to explain why geometry belongs in a story about numbers. Show how a claim, a proof file and a reader’s explanation differ. Return to the evidence at the end and give a precise verdict on the opening claim.
+## The experimental variables
 
-The danger is a list of institutional announcements. Put a specific piece of evidence on screen, ask what it can tell us, then use the next scene to settle that question. Draw on clear science journalism. Use original graphics and reporting.
+The opening is what first engages a stranger. The narrative is what sustains their interest through the whole film. A cut must be recognizable on both dimensions. The director decides how to achieve that.
 
-### B · O2N3 · The participatory discovery
+| Opening | What the viewer experiences |
+|---|---|
+| O1 · Reported discovery | A documented development gives me a reason to care about the evidence. |
+| O2 · Viewer participation | I get to reason about something myself and develop an intuition. |
+| O3 · Investigation | I want to know how apparently unrelated discoveries could be connected. |
 
-**Which number is closer to zero, 3 or 1,024?** Give the audience enough time to make a prediction. Show what changes when the ruler counts factors of two. Tie the puzzle to the news early. Build a small geometric model viewers can operate in their heads, then complicate it with two different kinds of approximation. After the viewer has a working intuition, name the method and put it to work in two fields.
+| Narrative | What carries the film |
+|---|---|
+| N1 · News | Understanding what changed, how we know and why it matters. |
+| N2 · Mystery | Resolving a question whose answer changes how I understand the evidence. |
+| N3 · Framework | Understanding a powerful idea well enough to recognize its use in a different field. |
 
-The danger is a lecture. A prediction, an understandable mistake and a second try can replace a paragraph of terminology. The final example must let the viewer apply something learned earlier. Do not suggest that this puzzle alone proves a statement about π.
-
-### C · O3N2 · The investigation across two fields
-
-**Why would a paper about computation and a paper about π need the same picture?** Start with a split screen or another clean juxtaposition of two concrete questions. Make the link to AI research visible in the first minute. Follow both threads far enough that their common structure can come as a genuine discovery. Let the shared geometry resolve the mystery, then revisit the opening images so their meaning changes.
-
-The danger is an arbitrary late reveal. Give early evidence of a real connection, and make a viewer capable of spotting it before the narrator names it. The ending must show why the result about matrix multiplication was never a necessary premise of the π result.
-
-**Editorial fallback** • If there is no way to test multiple cuts and all three pass review, C best expresses the channel’s cross-field promise. Treat this as a predeclared editorial choice, never as an observed winner.
-
-## What stays the same
-
-- Same question, evidence cutoff, scientific scope, verdict, accessibility and educational payoff. Introduce the news quickly in all three films. Let the intensity and order vary.
-- Same narrator and recording quality, visual identity, animation resources, aspect ratio, caption quality, credits, final invitation and comparable mix. No sponsor, variable promotion or outside call to action across versions. Each director can choose different pacing, wording, transitions and sequences.
-- Reuse source material without reusing explanations twice within one film. Diagrams should change when the reasoning changes. An image of a formula is rarely enough for a viewer encountering it for the first time.
-- Treat the references as lessons in journalism, visual problem solving and human stakes. Keep expression, narration, visual design and branding original. Use no imitated narrator, borrowed footage or invented historical dialogue.
-- The director has creative latitude beyond these commitments. Deliver original scenes, a considered sound mix and a story that works with eyes and ears. Reject slides read aloud, unexplained notation, repetitive montages and synthetic filler.
-
-## Packaging supplied with each production
-
-These are initial editorial candidates. Improve the words and thumbnail art before locking a test. The producer must check all nine package–film combinations in FULL3 for an honest match.
-
-| ID | Audience promise | Working title | Thumbnail concept |
+| Opening ↓ / Narrative → | N1 · News | N2 · Mystery | N3 · Framework |
 |---|---|---|---|
-| P1 | Familiar mystery | What Does π Have to Do With Computers? | A bold π emerging from a single highlighted matrix entry. Keep the transition visually metaphorical. |
-| P2 | Unexpected connection | How AI Linked Computers, Prime Numbers and π | One 3–4–5 triangle bridges a grid, powers of two and π. Check legibility at phone size. |
-| P3 | Unified framework | The Geometry Behind Two Very Different Math Breakthroughs | One geometric construction spans two contrasting mathematical worlds. Use a clear visual match across the center. |
+| O1 · Reported discovery | **O1N1 · A** | O1N2 | O1N3 |
+| O2 · Viewer participation | O2N1 | O2N2 | **O2N3 · B** |
+| O3 · Investigation | O3N1 | **O3N2 · C** | O3N3 |
 
-Use **P2** for the first native cut comparison in all arms. For individual public releases follow the organic protocol in EXPERIMENTS.md. If an editorial correction forces a change, change the common package before testing and record it. P1 and P3 are held for the separate packaging test. Give every package a standalone title file and a legible 16:9 thumbnail. No variant codes on audience-facing material.
+**FULL3** delivers the three bold cells. **FULL9** delivers every cell as an individually reviewed, complete English-language documentary. There is no required cut order. You may share footage or build distinct treatments. Every film must be worth watching on its own.
 
-## FULL9 expansion
+## Packaging
 
-| Opening ↓ / Body → | N1 · News | N2 · Mystery | N3 · Framework |
-|---|---|---|---|
-| O1 · Reported discovery | **O1N1** | O1N2 | O1N3 |
-| O2 · Prediction puzzle | O2N1 | O2N2 | **O2N3** |
-| O3 · Two investigations | O3N1 | **O3N2** | O3N3 |
+Create one original, truthful title and thumbnail pair for each audience promise. The director owns all words and artwork.
 
-The bold cells are FULL3. FULL9 requires nine complete, individually reviewed films. Each narrative director owns a column. Maintain reusable opening and body timelines with a documented handoff of what the audience already knows. Tailor the join, remove redundant explanations, and pay off the chosen opening at the end. Log every changed scene. For a strict opening-only comparison, make the body and ending identical after a common handoff. Otherwise describe the result as the effect of the opening plus its editorial adjustments.
+| ID | Audience promise |
+|---|---|
+| P1 · Familiar mystery | A question about something I recognize makes me curious. |
+| P2 · Unexpected connection | I want to understand why apparently unrelated subjects belong together. |
+| P3 · Unified framework | I want to grasp one idea that explains progress across several problems. |
 
-No additional render is needed to change a title or thumbnail. Keep the files private for the owner’s choice of experiment.
+Each pair must honestly describe every intended film. A first-time viewer should understand the promise from the title and image alone. Replace unexplained specialist terms in packaging with everyday words. Test the legibility of the final image at phone size. No internal variant codes in audience-facing material. For the first native film comparison, keep P2 identical across arms. Compare the three packages separately on a single film. See [the release plan](EXPERIMENTS.md) and [assignment matrix](tracking/matrix.csv).
+
+## Fair comparisons
+
+- Preserve the central question, audience, scientific scope, evidence cutoff, factual conclusions and standard of craft. Keep promotion and sponsorship consistent. The delivery specifications are in [ACCEPTANCE.md](ACCEPTANCE.md).
+- Select the narrator, visual identity, sound and production methods creatively. When evaluating a particular variable, hold other relevant factors stable across the compared arms. Document material differences, including duration or changes to narration and artwork. A comparison of whole films can capture all those differences together.
+- An opening-only comparison needs a common body and ending after the opening. A narrative-only comparison needs an identical opening. If a stronger film needs special transitions or callbacks, make them and label the broader comparison honestly.
+- About 25 minutes is a planning estimate. Use the time the story earns. A shorter complete documentary or a longer justified one can pass. An opening alone, padded export or duplicate cannot.
+
+## Creative freedom
+
+The director decides whether the story needs a puzzle, character, visual metaphor, interview, historical thread, demonstration, surprise, or something absent from this list. No scene, timestamp, emotional beat, reference style or return to an opening image is mandatory. A different analogy must be accurate and understandable on its own terms.
+
+Explore the tenth concept described in [AGENTS.md](AGENTS.md) as a way to challenge the initial assumptions. Use a better idea wherever compatible with the chosen comparison. The actual test still contains nine edits and three packaging possibilities per film.
+
+**Editorial judgment.** Assess the finished films against the same evidence and viewer outcomes. Keep the original preference for C as a tie-break only if the lead films are equally strong. Record a fallback before observing audience results. Editorial judgment and observed audience preference are different kinds of evidence.

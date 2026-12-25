@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import pilot as p
 
@@ -44,6 +45,60 @@ class ProductionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             for mode in p.MODES:
                 self.assertEqual(len(p.audit(mode,root=Path(d))[0]),len(list(p.inventory(mode))))
+
+    def test_science_register(self):
+        self.assertEqual(self.read("claims-template.csv")[0], list(p.CLAIMS))
+        row = dict.fromkeys(p.CLAIMS, "test-only")
+        row.update(status="reported result", review_status="PASS",
+                   cut_timecodes=", ".join(f+"@02:08" for f in p.TRIO))
+        self.assertEqual(p.claim_issues([row], "FULL3"), [])
+        self.assertEqual(len(p.claim_issues([row], "FULL9")), 6)
+        self.assertTrue(p.claim_issues([row, row], "FULL3"))
+        for field in ("source_url", "review_evidence", "section_or_theorem", "limits"):
+            with self.subTest(field=field):
+                self.assertTrue(p.claim_issues([{**row, field:" "}], "FULL3"))
+        for status in ("OPEN", "BLOCKED", "", "unreviewed"):
+            with self.subTest(status=status):
+                self.assertTrue(p.claim_issues([{**row, "review_status":status}], "FULL3"))
+        for ref in ("O1N1@title", "O1N1@00:00:92", "P2@thumbnail"):
+            bad = {**row, "cut_timecodes":row["cut_timecodes"].replace("O1N1@02:08", ref)}
+            self.assertTrue(p.claim_issues([bad], "FULL3"))
+
+    def test_release_needs_science_and_clarity_for_film_and_packaging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("deliver/HANDOFF.md", "deliver/O1N1/review.md"):
+                f = root/name
+                f.parent.mkdir(parents=True, exist_ok=True)
+                with patch.object(p, "inventory", return_value=[name]):
+                    for gate,other in (("SCIENCE","CLARITY"),("CLARITY","SCIENCE")):
+                        for status in ("", "OPEN", "BLOCKED", "PASS\n"+gate+"=BLOCKED"):
+                            with self.subTest(name=name, gate=gate, status=status):
+                                f.write_text(other+"=PASS\n"+(gate+"="+status if status else ""))
+                                self.assertTrue(p.audit("FULL3",root=root)[0])
+                    f.write_text("Independent review fixture\nSCIENCE=PASS\nCLARITY=PASS\n")
+                    self.assertFalse(p.audit("FULL3",root=root)[0])
+
+    def test_runtime_is_advisory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            name = "deliver/O2N3/film.mp4"
+            path = Path(tmp)/name
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"test fixture")
+            for minutes in (14, 15, 25, 32):
+                with patch.object(p, "inventory", return_value=[name]), \
+                     patch.object(p, "read_media", return_value=minutes*60):
+                    errors, notes, times = p.audit("FULL3", root=Path(tmp))
+                self.assertFalse(errors)
+                self.assertEqual(bool(notes), minutes != 25)
+                self.assertEqual(times["O2N3"], minutes*60)
+
+    def test_production_labels(self):
+        prod = self.read("production.csv")[1:]
+        self.assertEqual({r[0] for r in prod}, set(p.ALL))
+        for row in prod:
+            self.assertEqual(row[3], p.OPENINGS[row[0][:2]])
+            self.assertEqual(row[4], p.STORIES[row[0][2:]])
 
     def test_captions(self):
         s="1\n00:00:00,000 --> 00:00:02,010\nThe two rulers.\n"

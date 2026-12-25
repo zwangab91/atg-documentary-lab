@@ -21,14 +21,14 @@
 <div class="scroll"><table><thead><tr><th>Film<br>Opening · Structure</th><th title="Total views for the selected window">Total<br>views</th><th>Thumbnail<br>impressions</th><th>Impression<br>CTR %</th><th title="Use only watch time from thumbnail impressions in the Reach funnel, in hours">Hours from<br>impressions</th><th>At 30s<br>% left</th><th>At 10m<br>% left</th><th>Subscribers<br>gained</th><th>Sec per<br>impr.</th><th>Subs per<br>1k views</th></tr></thead><tbody></tbody></table></div>
 <p class="note">Use <strong>watch hours from impressions</strong> from the Reach funnel. Total watch hours include other sources and would distort the rate. Enter 6.5 for 6.5%. A, B and C mark the three primary cuts.</p>
 <details open><summary>Release context and observations</summary>
-<p><label for="notes">Record each cut’s release date, packaging, traffic mix, promotion or news events. Keep notes for each time window.</label></p><textarea rows="3" id="notes" placeholder="O3N2 · Date · Actual title · Main traffic source · What changed near the reveal?"></textarea></details>
+<p><label for="notes">Record each cut’s release date, packaging, traffic mix, promotion or news events. Keep notes for each time window.</label></p><textarea rows="3" id="notes" placeholder="O3N2 · Date · Actual title · Main traffic source · Where did viewers stay or leave?"></textarea></details>
 <details><summary>Reading the numbers</summary><p>In YouTube Studio Advanced Mode, match the time since publication. Compare Browse traffic with Browse and Search with Search. For each film, use one consistent reporting window. Leave a metric blank when the report is unavailable.</p><p>Seconds per impression = 3,600 × hours attributed to impressions ÷ counted impressions. Subscribers per 1,000 views = 1,000 × subscribers gained ÷ total views. A zero denominator yields no estimate. Leaders use only recorded data, even if the sample is small. Audience selection and release order can affect every figure.</p><p>Separate public uploads give observational results. Only a randomized experiment can isolate an edit effect reliably. On a single-upload packaging test, record the platform’s result separately in a private copy of tracking/results.csv. Do not assign the entire upload’s views to one title.</p></details>
 <footer><span>Offline only. Save results as a JSON file before closing. Open that file to resume.</span><a href="https://support.google.com/youtube/answer/16766491?hl=en" target="_blank" rel="noreferrer">YouTube comparison guide ↗</a></footer>
 </main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const names=['Report','Prediction','Investigation'], structures=['News','Mystery','Framework'], letters={O1N1:'A',O2N3:'B',O3N2:'C'};
+const names=['Report','Participation','Investigation'], structures=['News','Mystery','Framework'], letters={O1N1:'A',O2N3:'B',O3N2:'C'};
 const ids=names.flatMap((x,i)=>structures.map((y,j)=>'O'+(i+1)+'N'+(j+1)));
 const fields=['views','impressions','CTR','hours from impressions','30s','10m','subscribers'];
 const spans=['24h','7d','28d'];
