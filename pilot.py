@@ -480,7 +480,7 @@ def main():
     for x in notes: print("REVIEW",x)
     for x in failures: print("FAIL",x)
     if failures: return 1
-    print("Files and review records passed. Independent judgments and recovery still require evidence. See DELIVERY.md.")
+    print("Files and review records passed. Independent judgments and recovery still require evidence. See support/DELIVERY.md.")
     return 0
 
 if __name__=="__main__":

@@ -2,13 +2,26 @@
 
 **Source review dated 25 December 2026.** This is a reporting guide, not an independent proof review. At production start and picture lock, check the live repository history and the status pages linked below. Save dated versions, material corrections and any changes in attribution. Current evidence takes precedence over this snapshot.
 
-This document is written for the production team. Its technical vocabulary is research shorthand. Before any concept reaches viewers, give it a self-contained explanation that meets the [Feynman standard](ACCEPTANCE.md). Omit technical detail that the story can do without.
+This document is written for the production team. Its technical vocabulary is research shorthand. Before any concept reaches viewers, give it a self-contained explanation that meets the [Feynman standard](../README.md). Omit technical detail that the story can do without.
 
 ## The central claim
 
 OpenAI’s history connects its November work on the Euclidean geometry of tensors with December work on arithmetic tensor geometry (ATG). One line of application concerns the resources needed for computation. Another uses an arithmetic extension of the geometry, plus additional mathematics, to study algebraic relations between numbers. Treat these as branches from a common method. The matrix multiplication result itself does **not** imply Schanuel’s conjecture.
 
-### A timeline that can open the film
+This map summarizes the reported connections. Check each arrow against current sources before using it.
+
+```mermaid
+flowchart TD
+    G["Euclidean tensor geometry"] -->|prices shared information| M["Bounds for matrix multiplication"]
+    G -->|adds arithmetic constraints| A["Arithmetic tensor geometry"]
+    A -->|compares local measures| L["Bounds across different measures of size"]
+    L -->|helps constrain| P["Relations among integrals"]
+    P -->|used in| S["Schanuel's conjecture"]
+    S -->|implies| E["Algebraic independence of e and π"]
+    A -->|different arithmetic construction| B["The abc problem"]
+```
+
+### Research chronology
 
 | When | What a reporter can show | Limits |
 |---|---|---|
@@ -71,7 +84,7 @@ The [abc manuscript](https://github.com/openai/math/blob/main/preprints/The-abc-
 
 ## Evidence handoff
 
-Copy [the claim template](tracking/claims-template.csv) to `shared/claims.csv`. Keep it private. Maintain one row for each material assertion, with the exact wording or visual implication and every place that uses it. Include the latest source version available at final review. If an earlier working copy has only nine fields, append `review_status` and `review_evidence` and review each existing row.
+Copy [the claim template](../tracking/claims-template.csv) to `shared/claims.csv`. Keep it private. Maintain one row for each material assertion, with the exact wording or visual implication and every place that uses it. Include the latest source version available at final review. If an earlier working copy has only nine fields, append `review_status` and `review_evidence` and review each existing row.
 
 | Fields | What to record |
 |---|---|

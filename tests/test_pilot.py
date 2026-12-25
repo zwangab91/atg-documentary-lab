@@ -33,12 +33,12 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(len(self.read("production.csv")),10)
 
     def test_links(self):
-        for f in p.ROOT.glob("*.md"):
+        for f in [*p.ROOT.glob("*.md"), *(p.ROOT/"support").glob("*.md")]:
             txt=f.read_text(encoding="utf-8")
             self.assertNotIn(chr(167),txt)
             for link in re.findall(r'\]\(([^)]+)\)',txt):
                 if not link.startswith('https://'):
-                    self.assertTrue((p.ROOT/link).exists(),link)
+                    self.assertTrue((f.parent/link).exists(), (f.name, link))
 
     def test_modes(self):
         a,b = [set(p.inventory(mode)) for mode in p.MODES]

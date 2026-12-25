@@ -1,8 +1,8 @@
 # Owner’s YouTube test plan
 
-**For the owner after private handoff.** The producer stops at delivery. Nine cuts and three title–thumbnail packages give you [27 candidate pairings](tracking/matrix.csv). You can learn from a single public release. No upload, audience test or wait for results is part of production.
+**For the owner after private handoff.** The producer stops at delivery. Nine cuts and three title–thumbnail packages give you [27 candidate pairings](../tracking/matrix.csv). You can learn from a single public release. No upload, audience test or wait for results is part of production.
 
-**Choose your editorial fallback before seeing any traffic.** Consider every eligible cut, including those outside A, B and C. Use the producer’s recommendation and [quality criteria](ACCEPTANCE.md). Which film earns a stranger’s attention, delivers a discovery and makes the connection memorable? Record your choice and why it beats its strongest rival. Every candidate needs independent passes for science and clarity, successful creative review, resolved rights and a finished export.
+**Choose your editorial fallback before seeing any traffic.** Consider every eligible cut, including those outside A, B and C. Use the producer’s recommendation and [quality criteria](../README.md). Which film earns a stranger’s attention, delivers a discovery and makes the connection memorable? Record your choice and why it beats its strongest rival. Every candidate needs independent passes for science and clarity, successful creative review, resolved rights and a finished export.
 
 ## Organic first • The owner’s nine-upload option
 
@@ -70,3 +70,18 @@ Only an explicitly chosen single-variable study calls for identical sections. Ch
 ## After release
 
 Log actual export references and dates. Missing values stay blank. Do not substitute guesses. For the published film, review gained subscribers per 1,000 views, end-screen click rate where applicable and actual production cost against 28-day and 90-day performance. Evaluate production efficiency at the project level, counting the cost of all edits. Apply lessons to the next topic only after checking whether the same pattern repeats.
+
+[Organic-Tracker.html](Organic-Tracker.html) runs locally. Save results as JSON before closing. Keep exports and working copies of [production](../tracking/production.csv) and [results](../tracking/results.csv) in `private/`. The public files are blank templates.
+
+Possible extensions include a Chinese RedNote carousel, a localized full film and a Substack essay with sources, examples and corrections. Test a promising storytelling choice on another discovery before adopting it across a channel.
+
+## The four channels
+
+The broader plan explored 156 candidate briefs across 24 viewing paths. Science comes first. These commercial ideas remain hypotheses.
+
+| Channel | A question a newcomer might ask | What the film connects | Commercial idea to test |
+|---|---|---|---|
+| AI economics | If I spend a dollar on AI, who keeps it? | Customer price, inference cost, chip suppliers, electricity and financing. Separate measured costs from estimates. | A sourced cost model readers can update |
+| AI for science | How did a geometric idea connect computation with π? | A discovery, its mathematical intuition, independent checks and uses in another field | Reader-supported explainers and annotated diagrams |
+| Entrepreneurship in the age of AI | Will anyone pay before the product exists? | A customer problem, a manual service, automation, margins and the second purchase | Practical operating guides based on observed experiments |
+| Content creation in the age of AI | How did the same letter end up back in the wrong hand after a cut? | A failed scene, continuity, a repair and the cost of getting a usable result | Production tools and templates demonstrated on real work |
