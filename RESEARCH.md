@@ -80,12 +80,12 @@ Applied to the rationally independent arguments 1 and iπ, the complex Schanuel 
 
 ### The separate connection to abc
 
-For 1 + 8 = 9, the product 1 × 8 × 9 is 72. Multiplying its distinct prime factors once each gives 2 × 3 = 6, called the radical. This example already shows why the simple inequality $c \leq \operatorname{rad}(abc)$ fails.
+For 1 + 8 = 9, the product 1 × 8 × 9 is 72. Multiplying its distinct prime factors once each gives 2 × 3 = 6, called the radical. This example already shows why the simple inequality $c \leq \mathrm{rad}(abc)$ fails.
 
 The abc conjecture allows both a constant factor and a slightly larger exponent. For every $\varepsilon>0$, there is a constant $K_{\varepsilon}$ such that all coprime positive integers satisfying $a+b=c$ obey
 
 $$
-c \leq K_{\varepsilon} \operatorname{rad}(abc)^{1+\varepsilon}.
+c \leq K_{\varepsilon} \mathrm{rad}(abc)^{1+\varepsilon}.
 $$
 
 The [abc manuscript](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/README.md) follows a different route from the argument about periods. A [comparison of proofs](https://arxiv.org/html/2612.39031v1) identifies a shared type of inequality used with different arithmetic constructions. This connection supplies no direct implication from Schanuel to abc. [Family 383](https://github.com/openai/math/blob/main/lean/docs/383.md) and [Sutherland’s checks](https://math.mit.edu/~drew/abc/index.html) describe the scope of the formal evidence.
