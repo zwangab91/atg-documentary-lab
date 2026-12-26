@@ -8,7 +8,7 @@ Research extensively, pursue original insights and uphold uncompromising scienti
 
 Launch independent subagents to watch and critically evaluate intermediate cuts and the finished film with sound, each evaluating one dimension. Verify factual claims against original sources. Independently scrutinize the logic and validity of all mathematical reasoning and original deductions. Clearly distinguish established results, unverified claims and speculation. Evaluate explanatory clarity, storytelling, visual reasoning and cinematic quality against the strongest examples of each dimension among the 11 Quanta and 3Blue1Brown reference films. Relentlessly improve, render, review and iterate until the film passes independent evaluation across every dimension.
 
-> **Private production** · This repository is public. Keep production files and credentials private. Leave publication to the owner and obtain approval before incurring any expense. Use [private checkpoints](#private-checkpoints) to preserve each cut and resume work.
+> **Private production** · Preserve all production artifacts, intermediate cuts and finished films in the configured private [Google Cloud Storage bucket](https://console.cloud.google.com/storage/browser/gen-lang-client-0687362599-atg-documentary?project=gen-lang-client-0687362599) using [versioned checkpoints](#private-checkpoints). Verify storage access before production and preserve recoverable progress throughout. Keep credentials and production materials private. Leave publication to the owner and obtain approval before incurring expenses.
 
 ## Reference Films
 
