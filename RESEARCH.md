@@ -1,96 +1,91 @@
-# Research foundation | Arithmetic tensor geometry
+# Arithmetic Tensor Geometry
 
-**Source review dated 25 December 2026.** This is a reporting guide, not an independent proof review. At production start and picture lock, check the live repository history and the status pages linked below. Save dated versions, material corrections and any changes in attribution. Current evidence takes precedence over this snapshot.
+**Research snapshot · 25 December 2026**
 
-This document is written for the production team. Its technical vocabulary is research shorthand. Before any concept reaches viewers, give it a self-contained explanation that meets the [Feynman standard](ACCEPTANCE.md). Omit technical detail that the story can do without.
+These notes summarize the cited manuscripts and verification reports. The dates and commit IDs identify the versions under discussion. Later corrections may change the picture. The underlying proofs have not been independently reviewed for these notes.
 
-## The central claim
+## What connects matrix multiplication and π?
 
-OpenAI’s history connects its November work on the Euclidean geometry of tensors with December work on arithmetic tensor geometry (ATG). One line of application concerns the resources needed for computation. Another uses an arithmetic extension of the geometry, plus additional mathematics, to study algebraic relations between numbers. Treat these as branches from a common method. The matrix multiplication result itself does **not** imply Schanuel’s conjecture.
+[OpenAI’s research history](https://github.com/openai/math/blob/main/history.md) traces two uses of the same geometric idea. One concerns the cost of performing a computation. The other adds arithmetic constraints and, with further results about integrals, leads to questions about relations between numbers. The matrix multiplication result alone does **not** imply Schanuel’s conjecture.
 
-### A timeline that can open the film
+The arrows show how the authors relate these ideas. Only the last step from Schanuel’s conjecture to the statement about e and π is labeled as a direct implication.
 
-| When | What a reporter can show | Limits |
+```mermaid
+flowchart TD
+    G["Euclidean tensor geometry"] -->|measures computational cost| M["Matrix multiplication bounds"]
+    G -->|adds arithmetic constraints| A["Arithmetic tensor geometry"]
+    A -->|compares measures of size| L["Bounds across different measures"]
+    L -->|help constrain| P["Relations among integrals"]
+    P -->|used in the argument for| S["Schanuel’s conjecture"]
+    S -->|implies| E["Algebraic independence of e and π"]
+    A -->|separate arithmetic construction| B["The abc conjecture"]
+```
+
+## Research chronology and evidence
+
+| Date in 2026 | Source and reported result | Scope |
 |---|---|---|
-| Nov 24 | OpenAI’s Euclidean tensor geometry manuscript and the matrix multiplication application. [History](https://github.com/openai/math/blob/main/history.md) · [geometry](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md) · [application](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) | The manuscript concerns an asymptotic mathematical cost model. Avoid treating an exponent as a benchmark for a laptop or a GPU. |
-| Dec 11–12 | Manuscript editions dated Dec 11, listed in the Dec 12 [release notes](https://github.com/openai/math/blob/main/history.md). OpenAI describes its move from the earlier geometry to ATG and transcendence. | Distinguish an edition date from the release entry. The notes acknowledge parallel work by Levent Alpöge and a colleague on some other problems. Avoid priority claims. |
-| Dec 15 | [Andrew Sutherland’s abc checks](https://math.mit.edu/~drew/abc/index.html) report passing formal challenges at commit `d8a83e95f278`. | The report covers specific definitions and formal statements. |
-| Dec 19 | [Sutherland’s Schanuel report](https://math.mit.edu/~drew/schanuel/) lists the Schanuel and e,π challenges as passing at commit `0a7d702ba75d`. | Sutherland reports using Claude Code. One supplementary whole-build replay ran out of memory. A different whole-build replay passed. Distinguish those from challenge-level results. |
+| Nov 24 | OpenAI’s [Euclidean tensor geometry manuscript](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md) and [matrix multiplication application](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) | The reported 9/4 exponent describes how mathematical cost scales with problem size. It gives no direct timing for a laptop or GPU. |
+| Dec 11–12 | The [arithmetic tensor geometry manuscript](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md) is dated Dec 11. The [Dec 12 release notes](https://github.com/openai/math/blob/main/history.md) describe the move from Euclidean geometry to arithmetic and transcendence. | The notes acknowledge parallel work by Levent Alpöge and a colleague on some other problems. The dates alone cannot settle priority. |
+| Dec 15 | [Andrew Sutherland’s abc report](https://math.mit.edu/~drew/abc/index.html) records passing formal challenges at commit `d8a83e95f278`. | The report covers the specific definitions and formal statements tested. |
+| Dec 19 | [Sutherland’s Schanuel report](https://math.mit.edu/~drew/schanuel/) records passing challenges for Schanuel and the pair e, π at commit `0a7d702ba75d`. | Sutherland reports using Claude Code. Of two supplementary replays of the whole build, one ran out of memory and another passed. These are separate from the individual challenges. |
 
-Use Sutherland’s name and the exact check. His affiliation alone does not imply institutional certification. OpenAI [describes the collection](https://github.com/openai/math/blob/main/README.md) as research material at varying stages of verification. Credit humans, model assistance and independent evaluators separately. A commercial product name, a statement of sole authorship or a human reaction needs its own evidence.
+[OpenAI’s collection](https://github.com/openai/math/blob/main/README.md) describes research at varying stages of verification. A successful check of a formal statement leaves a separate question about how closely that statement captures the manuscript’s claims. Sutherland’s affiliation alone does not establish institutional endorsement of the work.
 
-## Optional examples and explanatory routes
+## Mathematical background
 
-These are worked ideas and fact-checking notes. Any of the ideas may be replaced or omitted. The numbered order is for reference. Keep the scientific conditions and evidence limits for any claim you use. Check alternative explanations just as carefully.
+### The geometric cost of sharing information
 
-### 1 • A price measured in geometry
+Three sites share a single bit. The possible patterns are 000 and 111. In a table with one index per site, those two entries have value 1 and the other six have value 0. This table gives the tensor’s coordinates in a chosen basis.
 
-One possible visual uses three lamps. All show 0 or all show 1. A three-index table marks those two patterns. The entries record which combinations occur. A tensor is the mathematical object being represented, and the table shows it in chosen coordinates. The three index positions can be assigned to points in a plane. Ask how costly it is, within the model, to reproduce the shared bit.
+In the [Euclidean manuscript, Theorem 1.1](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md), the cost of sharing a bit between two sites equals the distance between them. For three sites it equals half the perimeter of the triangle. Sites at (0, 0), (3, 0) and (0, 4) give side lengths 3, 4 and 5, so the cost is 6. That number measures a resource in the model. It has no direct interpretation in seconds or as the length of a shortest cable network.
 
-The paper gives a two-site cost equal to distance. With three sites it gives half the perimeter. For instance, put points at (0,0), (3,0), (0,4). The sides are 3, 4, 5, so the price for the shared bit is 6. An animation could halve the displayed perimeter and label the result “mathematical cost.” Six is neither seconds nor the literal length of a shortest cable network.
+A cost compatible with the allowed operations can rule out a proposed construction that uses too few resources. Matrix multiplication is a separate application of this approach. The [formal scope of family 379](https://github.com/openai/math/blob/main/lean/docs/379.md) distinguishes finite-dimensional results from the extension to infinite-dimensional Hilbert spaces. An [independent mathematical discussion](https://arxiv.org/abs/2612.34058) gives additional context.
 
-Why care? Prices compatible with allowed ways of building things can certify that a proposed construction uses too few resources. Matrix multiplication is a separate application of this machinery. If including the reported 9/4 exponent, explain the model and scaling and check the latest version first. It is dispensable to the story.
+### Ordinary size and divisibility
 
-**Check** [Euclidean manuscript and Theorem 1.1](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md) · [formal scope, family 379](https://github.com/openai/math/blob/main/lean/docs/379.md) · [independent mathematical discussion](https://arxiv.org/abs/2612.34058). The formal scope distinguishes finite-dimensional results from the extension to infinite-dimensional Hilbert spaces.
+Ordinary distance puts 3 closer to zero than 1,024. The 2-adic distance reverses that order. For a nonzero integer n, let v₂(n) count how many times n can be divided by 2 while remaining an integer. Its 2-adic distance from zero is 2 raised to the power −v₂(n).
 
-### 2 • Two rulers for the same integer
+| Integer | Factors of 2, counted with repetition | 2-adic distance from zero |
+|---|---|---|
+| 3 | 0 | 1 |
+| 12 | 2 | 1/4 |
+| 1,024 | 10 | 1/1024 |
 
-For example, compare 3 and 1,024 on a number line. On the ordinary ruler, 3 is closer to zero. For a nonzero integer n, let v₂(n) count how many times it can be divided by 2 while remaining an integer. On a 2-adic ruler its distance to zero is 2 raised to −v₂(n). Three gives 1 and 1,024 gives 1/1,024. Now make a prediction for 12. Two factors of 2 give a distance of 1/4.
+The two measurements constrain each other. For example, a nonzero integer divisible by 1,024 has ordinary magnitude at least 1,024.
 
-The decisive fact is even simpler. A nonzero integer divisible by 1,024 must have ordinary magnitude at least 1,024. The two measurements constrain each other. Images of a line and a nested set of divisibility classes should have different labels. Avoid suggesting there is a single “correct” distance.
+### What arithmetic tensor geometry adds
 
-### 3 • What ATG adds
+The [ATG manuscript](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md) allows two distinct error terms. One is small in ordinary Euclidean size. The other is divisible by a high power of two. The authors report a geometric lower bound as the problem grows. For a binary shared index at three planar sites, the half-perimeter factor reappears.
 
-The arithmetic manuscript allows two error terms, one small under the ordinary Euclidean norm and a second highly divisible by two. **Those are distinct pieces of error.** The paper still obtains a geometric lower bound in an asymptotic regime. For a binary shared index at three planar sites the familiar half-perimeter factor reappears. A repeated picture could help viewers recognize the shared factor.
+The integer example illustrates the tension between two measurements. It cannot establish the uniform bounds needed as tensors grow. An [independent exposition, sections 1 and 9](https://arxiv.org/html/2612.39031v1) compares approaches and applications.
 
-For an expert review, check the exact hypotheses, size limits and normalizations in the paper before animating a quantitative claim. The integer example motivates the challenge. It cannot by itself prove uniform bounds as the tensors grow.
+### From geometric bounds to exponentials
 
-**Check** [ATG, introduction and manuscript](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md) · [independent exposition, sections 1 and 9](https://arxiv.org/html/2612.39031v1). The latter compares approaches and applications. It does not certify all manuscripts.
+Three additional mathematical steps appear in the authors’ account.
 
-### 4 • The missing steps between a triangle and π
+- **Comparison across measures.** The [comparison manuscript](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/README.md) uses ATG to bound a sum of local discrepancies in terms of a global measure. For individual numbers it recovers a balance of sizes known as the product formula.
+- **Relations among integrals.** In the [manuscript on periods](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/README.md), the relevant numbers arise from integrating algebraic expressions over suitable paths or domains. The authors use comparison estimates to constrain polynomial relations among these numbers.
+- **Exponentials.** The [Schanuel manuscript, introduction and Theorem 1.1](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026) studies z as the integral of du/u along the path u = exp(sz), with s running from 0 to 1. For z = iπ the path follows the upper half-circle from 1 to −1. Along that path du/u = z ds, so the integral equals z. This calculation explains where exponentials enter. The full argument requires further results.
 
-Why can a geometric bound say something about numbers? Why do integrals enter? Where does the exponential function appear?
+### What would follow for e and π?
 
-1. [Comparison across different ways of measuring](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/README.md). ATG helps bound an aggregate of local discrepancies in terms of a global measure. For single numbers the comparison recovers a familiar balance of sizes called the product formula. The scalar analogy is a guide.
-2. [Relations among periods](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/README.md). In this part of the story, periods are numbers obtained by integrating algebraic expressions over suitable paths or domains. The authors use comparison estimates to constrain polynomial relations among such numbers. State that there are further theorems here. A single drawing cannot establish them.
-3. [Schanuel manuscript, introduction and Theorem 1.1](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026). The authors study z as an integral of du/u along the path u = exp(sz), with s running from 0 to 1. The path matters. For z = iπ the point travels along the upper half-circle from 1 to −1. This lets the film show the exponential and the integral in a single moving image. Along that path du/u = z ds, so the accumulated value is z. This is the entrance to the argument, not the whole proof.
+Two numbers are algebraically independent over the rationals if no nonzero polynomial in two variables with rational coefficients vanishes at the pair.
 
-### 5 • A payoff a viewer can check
+Applied to the rationally independent arguments 1 and iπ, the complex Schanuel conjecture would require at least two algebraically independent numbers among 1, iπ and their exponentials e and −1. Since 1 and −1 are rational and i is algebraic, this would imply that e and π are algebraically independent.
 
-“Algebraically independent over the rationals” means that no nonzero polynomial in two variables with rational coefficients vanishes at the pair. Distinguish this from independence in probability. If π + e were a rational number r, the simple polynomial X + Y − r would vanish. Even if the sum were merely algebraic, a nonzero polynomial Q vanishing at the sum would give a forbidden relation Q(X + Y). The claimed independence thus implies transcendence of the sum. Euler’s identity uses an exponential and does not supply such a polynomial relation.
+**A conditional deduction.** If e and π are algebraically independent, their sum must be transcendental. Otherwise a nonzero polynomial Q with rational coefficients would vanish at their sum, making Q(X + Y) a forbidden relation. The rational case is especially simple. If π + e = r for rational r, the polynomial X + Y − r would vanish. Euler’s identity involves an exponential and supplies no such polynomial relation.
 
-For the mathematical reviewer, apply complex Schanuel to the rationally independent arguments 1 and iπ. The exponentials are e and −1. The required two independent quantities force independence of e and π, since 1 and −1 are rational and i is algebraic. [Family 382](https://github.com/openai/math/blob/main/lean/docs/382.md) lists the results covered by formal challenges and explicitly excludes several general intermediate theorems. [Sutherland’s challenge results](https://math.mit.edu/~drew/schanuel/) give a separate check for the pair.
+[Family 382](https://github.com/openai/math/blob/main/lean/docs/382.md) lists the formal challenges and excludes several general intermediate theorems. [Sutherland’s report](https://math.mit.edu/~drew/schanuel/) includes a separate check for the pair e and π.
 
-**Useful wording** — “Sutherland independently checked formal statements including the one about e and π. Checking that the statements capture every assertion in the papers is a separate task.” Avoid saying that an institution endorsed every step, or that an AI verification score establishes mathematical consensus.
+### The separate connection to abc
 
-### 6 • A brief second application
+For 1 + 8 = 9, the product 1 × 8 × 9 is 72. Multiplying its distinct prime factors once each gives 2 × 3 = 6, called the radical. This example already shows why the simple inequality $c \leq \operatorname{rad}(abc)$ fails.
 
-Consider 1 + 8 = 9. Multiply 1 × 8 × 9 = 72. Count each distinct prime factor once and multiply them to get 2 × 3 = 6, called the radical. How big can the sum be compared with this compressed record of its factors? The abc conjecture says that for every positive ε there is a constant depending on ε that bounds c divided by rad(abc) to the power 1 + ε for coprime positive a + b = c. It does not claim c ≤ rad(abc).
+The abc conjecture allows both a constant factor and a slightly larger exponent. For every $\varepsilon>0$, there is a constant $K_{\varepsilon}$ such that all coprime positive integers satisfying $a+b=c$ obey
 
-The [abc manuscript](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/README.md) takes a different route from the periods argument. [This comparison of proofs](https://arxiv.org/html/2612.39031v1) identifies a shared kind of inequality, applied with different arithmetic constructions. [Family 383](https://github.com/openai/math/blob/main/lean/docs/383.md) and [Sutherland’s check](https://math.mit.edu/~drew/abc/index.html) delimit the formal evidence. Use this as a short transfer example if it strengthens the central explanation, consistently across cuts. Never draw an implication arrow from Schanuel to abc.
+$$
+c \leq K_{\varepsilon} \operatorname{rad}(abc)^{1+\varepsilon}.
+$$
 
-## Evidence handoff
-
-Copy [the claim template](tracking/claims-template.csv) to `shared/claims.csv`. Keep it private. Maintain one row for each material assertion, with the exact wording or visual implication and every place that uses it. Include the latest source version available at final review. If an earlier working copy has only nine fields, append `review_status` and `review_evidence` and review each existing row.
-
-| Fields | What to record |
-|---|---|
-| `claim_id`, `wording` | A unique identifier and the assertion the audience will take away. Split a compound claim if its parts require different evidence. |
-| `source_url`, `section_or_theorem`, `version_or_date` | Cite the source, location and version of the factual premise. For a conclusion drawn from multiple sources, identify the supporting premises and their locators in the review. For original evidence, provide a traceable private source reference. |
-| `verified_on`, `status`, `limits` | Date actually checked, kind of claim, assumptions and limits. Examples include a report, an independently checked formal statement, a deduction, an interpretation or a hypothesis. |
-| `cut_timecodes` | Separate uses with commas. Use an exact ID and MM:SS or HH:MM:SS within that film, e.g. `O1N1@02:08`. Also mark uses such as `O3N2@description`, `O3N2@captions`, `P2@title` or `P2@thumbnail`. Include a timestamp in every film where the claim appears. |
-| `review_status`, `review_evidence` | Use OPEN until reviewed, BLOCKED if disputed or unsupported as presented, and PASS only after checking the exact presentation. Record what was verified and how, or link to the relevant evidence in the private review. |
-
-A PASS certifies the reviewer's judgment about the accuracy of the presentation. A carefully attributed report can pass even when the underlying mathematics is still under discussion. Keep removed material and its correction history in the private review, outside the active release register. Reopen affected rows if any wording, imagery or sources change. The release check expects all active rows in the submitted register to pass and all requested films to have timestamped evidence.
-
-### How to record an original deduction
-
-Suppose the film asks what follows **if** π and e are algebraically independent over the rational numbers.
-
-- **Premise A.** Record the precise statement about the pair and the evidence for its status. A report that someone checked a formal statement is a separate factual claim.
-- **Conclusion B.** Give “If A holds, π + e is irrational” a separate row with `status` set to `deduction`. Use the premise's source and locator. In `limits`, name A and preserve the condition. No publication needs to state B.
-- **Independent check.** If the sum were a rational number r, the nonzero polynomial X + Y − r would have rational coefficients and vanish at the pair, contradicting A. Use `review_evidence` to point to the private calculation or proof and the reviewer's independent check. Confirm that the narration, visuals and packaging preserve the conditional claim.
-
-For an interpretation or hypothesis, cite the observations it draws on, describe the uncertainty in `limits` and record the strongest competing explanation or a test in `review_evidence`. The review passes when the presentation accurately conveys the evidence and its limits. It cannot establish a conjecture by editorial judgment.
-
-**Example of a failed inference.** [The scope notes](https://github.com/openai/math/blob/main/lean/docs/382.md) and [Sutherland’s report](https://math.mit.edu/~drew/schanuel/) support a claim about checks on particular formal statements. They do not justify a headline saying that MIT certified every step of ATG. Fix that implication wherever it appears, including thumbnails and diagrams, before reconsidering the affected cuts.
+The [abc manuscript](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/README.md) follows a different route from the argument about periods. A [comparison of proofs](https://arxiv.org/html/2612.39031v1) identifies a shared type of inequality used with different arithmetic constructions. This connection supplies no direct implication from Schanuel to abc. [Family 383](https://github.com/openai/math/blob/main/lean/docs/383.md) and [Sutherland’s checks](https://math.mit.edu/~drew/abc/index.html) describe the scope of the formal evidence.
