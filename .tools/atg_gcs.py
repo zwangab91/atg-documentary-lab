@@ -113,10 +113,14 @@ def checkout():
 
 def cloud(*args):
     # Composite uploads require temporary objects, deletion and extra permissions.
-    env = dict(os.environ, CLOUDSDK_STORAGE_PARALLEL_COMPOSITE_UPLOAD_ENABLED="False",
-               CLOUDSDK_CORE_DISABLE_PROMPTS="1")
-    result = subprocess.run(["gcloud", "storage", *args], env=env,
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    # Codex mounts the OIDC configuration read-only. Keep transfer state separate.
+    with tempfile.TemporaryDirectory(prefix="atg-tracker-") as tracker:
+        env = dict(os.environ, TMPDIR=tracker, CLOUDSDK_STORAGE_TRACKER_FILES_DIRECTORY=tracker,
+                   CLOUDSDK_STORAGE_PROCESS_COUNT="1", CLOUDSDK_STORAGE_THREAD_COUNT="1",
+                   CLOUDSDK_STORAGE_PARALLEL_COMPOSITE_UPLOAD_ENABLED="False",
+                   CLOUDSDK_CORE_DISABLE_PROMPTS="1")
+        result = subprocess.run(["gcloud", "storage", *args], env=env,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if result.returncode:
         error = result.stderr.decode(errors="replace").strip()
         if args[:2] == ("objects", "list") and re.fullmatch(
