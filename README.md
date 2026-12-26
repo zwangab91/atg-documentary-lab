@@ -31,4 +31,4 @@ Launch independent subagents to watch and critically evaluate intermediate cuts 
 
 ## Research Foundation
 
-[RESEARCH.md](RESEARCH.md) contains preliminary research, sources and verification notes. Independently verify and extend them.
+[RESEARCH.md](RESEARCH.md) is an optional research resource. Independently verify, challenge and extend its contents. Its scope, organization and examples carry no creative or editorial authority.
